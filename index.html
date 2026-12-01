@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#030507">
 <meta name="robots" content="noindex">
@@ -30,7 +30,7 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid 
 
 /* ---------- 背景 ---------- */
 .sky{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
-.sky img{position:absolute;left:50%;top:-20px;height:110vh;transform:translateX(-50%);opacity:.17}
+.sky img{position:absolute;left:50%;top:-20px;height:110vh;transform:translateX(-50%);opacity:.07}
 .sky i{position:absolute;border-radius:50%;width:150vw;height:150vw;max-width:900px;max-height:900px;will-change:transform}
 .sky .a{right:-70vw;top:-55vw;background:radial-gradient(circle,#139AA647 0,#139AA600 66%);animation:drift 16s ease-in-out infinite alternate}
 .sky .b{left:-85vw;bottom:-60vw;background:radial-gradient(circle,#3146B838 0,#3146B800 66%);animation:drift 21s ease-in-out infinite alternate-reverse}
@@ -330,6 +330,325 @@ input{font:inherit;font-size:16px;width:100%;padding:12px;background:#030507;col
 
 @media(min-width:560px){.tabbar{border:1px solid #FFFFFF2E;bottom:14px;height:var(--tab);padding:0}.sheet{bottom:0}}
 @media(max-height:740px){#h-num{font-size:84px}.hmeta{margin-top:8px;padding-top:7px}}
+/* ---------- 手机版不显示的电脑元素 ---------- */
+#statusbar,#dh-sym,#hours,#scanlog,#cksum,.rail em,.accs em,.tile .more{display:none}
+@media(hover:hover){
+  button:not(:disabled):hover{filter:brightness(1.22)}
+  .rail button:hover,.accs button:hover,.quick button:hover,.tfs button:hover,.opt:hover,.tools button:hover,.pxbox:hover,.stepper button:hover,.keys button:hover{border-color:#5CE1E6AA}
+  .accs button:hover,.tools button:hover,.tile:hover,.pxbox:hover{transform:translateY(-2px)}
+  .bignum:hover #h-num{filter:drop-shadow(0 0 34px #5CE1E699)}
+}
+
+/* ---------- 电脑版（宽 1100 以上）：一页一个功能，整个屏幕为它排版 ---------- */
+body.wide{height:100vh;min-height:0;overflow:hidden;--head:70px;--foot:46px}
+body.wide .sky img{top:0;height:120vh;opacity:.05}
+body.wide .sky i{max-width:1100px;max-height:1100px}
+
+/* 顶部：品牌 + 导航 + 现在开着的市场 */
+body.wide header{position:relative;top:0;max-width:none;height:var(--head);padding:0 26px;gap:14px;border-bottom:1px solid #FFFFFF17;background:#05090DCC}
+body.wide .mark{width:56px;height:25px}body.wide .mark img{width:152px;left:-15.2px;top:-63.6px}
+body.wide .word{font-size:28px}
+body.wide .hr b{font-size:16px}body.wide .hr small{font-size:12px}
+body.wide .tabbar{top:0;bottom:auto;left:50%;transform:translateX(-50%);width:max-content;height:var(--head);grid-template-columns:repeat(4,128px);padding:0;border:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.wide .tabbar button{flex-direction:row;gap:9px;font-size:15.5px;font-weight:700}
+body.wide .tabbar button:hover{color:var(--white);background:#FFFFFF0A}
+body.wide .tabbar svg{width:19px;height:19px}
+body.wide .tabbar button.on{background:linear-gradient(180deg,#5CE1E600,#5CE1E624)}
+body.wide .tabbar button.on svg{transform:scale(1.12)}
+body.wide .tabbar em{position:static;margin-left:-2px}
+body.wide .tabbar em.on{display:inline-block}
+body.wide .ind{top:auto;bottom:0}body.wide .ind::after{left:12%;right:12%}
+
+/* 底部状态栏 */
+body.wide #statusbar{display:flex;align-items:center;gap:20px;position:fixed;z-index:35;left:0;right:0;bottom:0;height:var(--foot);padding:0 26px;background:#05090DF5;border-top:1px solid #FFFFFF17}
+#hstrip{display:flex;gap:28px;flex:1;min-width:0}
+#hstrip>div{display:flex;align-items:center;gap:9px;white-space:nowrap;min-width:0;padding-left:11px;border-left:3px solid var(--cyan);height:24px}
+#hstrip>div.shut{border-left-color:#5B6773}#hstrip>div.hot{border-left-color:var(--alert)}#hstrip>div.hot b{color:var(--alert)}
+#hstrip small{font-size:12px;color:var(--sub);overflow:hidden;text-overflow:ellipsis}
+#hstrip b{font-family:Anton,sans-serif;font-weight:400;font-size:19px;font-variant-numeric:tabular-nums}
+#hstrip .nw{flex:1}#hstrip .nw small{flex:none}#hstrip .nw b{font-family:Arimo,"PingFang SC","Microsoft YaHei",sans-serif;font-weight:700;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#statusbar .disc{font-size:10.5px;color:#6E7F8E;white-space:nowrap}
+body.wide footer{display:none}
+
+/* 页面骨架 */
+body.wide main{max-width:1880px;height:calc(100vh - var(--head) - var(--foot));padding:12px 26px}
+body.wide .screen{height:100%;animation:none}
+body.wide .screen.on{display:grid;grid-template-rows:minmax(0,1fr);gap:18px;animation:deskin .35s var(--ease) both}
+@keyframes deskin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+body.wide .dc{display:flex;flex-direction:column;min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#5CE1E64D transparent}
+body.wide .dc>*{flex-shrink:0}
+body.wide .dc>.fine{margin-top:10px}
+body.wide .dhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:0 0 7px}
+.dhead b{font-size:13.5px}.dhead span{font-size:11.5px;color:var(--sub)}
+
+/* ===== 手数页：左 品种和风险，中 大数字和尺子，右 各账户 ===== */
+body.wide #s-lot{grid-template-columns:clamp(240px,19vw,310px) minmax(0,1fr) clamp(270px,22vw,380px)}
+body.wide .rail{display:flex;flex-direction:column;gap:4px;overflow:visible;margin:0;padding:0;scroll-snap-type:none}
+body.wide .rail button{display:flex;align-items:center;justify-content:space-between;width:100%;min-width:0;height:clamp(28px,4.2vh,46px);padding:0 14px;font-size:clamp(14px,2vh,18px);clip-path:none}
+body.wide .rail em{display:block;font-style:normal;font-size:.95em;color:var(--cyan);font-variant-numeric:tabular-nums}
+body.wide .rail button.on em{color:var(--night)}
+body.wide .rail button[data-s=more]{justify-content:center;font-family:Arimo,"PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;border-style:dashed}
+body.wide #riskpanel{margin-top:auto;padding:8px 12px 9px}
+body.wide #s-lot .rail+#riskpanel{margin-top:auto}
+body.wide #riskpanel .seg button{min-height:34px}
+body.wide #lottools{margin-top:8px}body.wide #lottools button{padding:7px}body.wide #lottools small{display:none}
+
+body.wide .hero{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;min-height:280px;padding:16px 34px}
+body.wide .htop{position:absolute;left:24px;right:24px;top:16px;font-size:13px}
+body.wide #h-num{font-size:clamp(104px,min(16vw,calc(40vh - 115px)),300px)}
+body.wide #h-num.money{font-size:clamp(76px,min(9vw,19vh),180px);padding:10px 0}
+body.wide #h-num.msg{font-size:34px;padding:60px 0}
+body.wide .bignum{margin-top:14px}
+body.wide .hunit{font-size:13px;margin-top:0}
+body.wide .hmeta{margin-top:clamp(8px,2.4vh,28px);padding-top:clamp(8px,1.8vh,18px)}
+body.wide .hmeta>div{text-align:center}body.wide .hmeta>div+div{padding-left:0}
+body.wide .hmeta small{font-size:13px}body.wide .hmeta b{font-size:clamp(20px,3.6vh,34px);font-family:Anton,sans-serif;font-weight:400}
+body.wide .hwarn{text-align:center;font-size:14px}
+
+body.wide #modepanel{margin-top:12px;padding:10px 20px 14px}
+body.wide .seg.modes{margin-bottom:8px}body.wide .seg.modes button{min-height:36px;font-size:14px}
+body.wide .valbtn b{font-size:30px}
+body.wide .ruler{height:clamp(54px,9vh,96px);margin:4px -20px 0}
+body.wide .ruler canvas{cursor:ew-resize}
+body.wide #modepanel .quick button{height:36px}
+body.wide .pxbox{height:clamp(74px,11vh,100px)}body.wide .pxbox b{font-size:32px}
+body.wide .stepper>button{height:clamp(58px,9vh,80px)}
+
+body.wide .accs{display:flex;flex-direction:column;gap:8px;margin:0;flex:1 0 auto}
+body.wide .accs button,body.wide .accs.many button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:12px;text-align:left;flex:1 1 0;min-height:60px;max-height:128px;padding:6px 20px 6px 18px}
+body.wide .accs small{grid-column:1;grid-row:1;font-size:clamp(13px,2vh,17px);color:var(--text)}
+body.wide .accs em{display:block;grid-column:1;grid-row:2;font-style:normal;font-size:12px;color:var(--sub);white-space:nowrap}
+body.wide .accs b{grid-column:2;grid-row:1/3;text-align:right;font-size:clamp(30px,6vh,62px)}
+body.wide .accs button::after{right:auto;top:0;width:4px;height:auto;transform:scaleY(0)}
+body.wide .accs button.on::after,body.wide .accs button.over::after{transform:scaleY(1)}
+body.wide .accs button.over em{color:var(--alert)}
+body.wide .accs button:hover{transform:translateX(-3px)}
+body.wide #perlot{color:var(--text)}
+body.wide #specnote{margin-top:4px;font-size:11px}
+
+/* ===== 清单页：左 总分和结果，右 四栏全部摊开 ===== */
+body.wide #s-check{grid-template-columns:clamp(260px,21vw,340px) minmax(0,1fr)}
+body.wide #s-check>.dl{overflow:hidden}
+body.wide .scorebar{position:relative;top:0;gap:14px;padding:12px 14px}
+body.wide .ring{width:clamp(84px,14vh,128px);height:clamp(84px,14vh,128px)}
+body.wide .ring b{font-size:clamp(32px,5.4vh,50px)}
+body.wide .verdict{font-size:clamp(28px,4.6vh,40px)}
+body.wide .mini3{grid-template-columns:1fr;gap:4px}
+body.wide .dirs button{height:clamp(42px,6.4vh,58px);display:flex;align-items:center;justify-content:center;gap:8px}
+body.wide #cksum{display:flex;flex-direction:column;flex:1 1 0;min-height:0}
+body.wide #cksum .res{display:flex;flex-direction:column;flex:1;min-height:0;margin-top:0}
+body.wide #cksum .banner{margin-top:8px;padding:6px 10px;font-size:12px}
+body.wide #cksum .q{margin-top:10px}body.wide #cksum .q>h4{font-size:12.5px;margin-bottom:4px}
+body.wide #cksum .q.grow{display:flex;flex-direction:column;flex:1;min-height:0}
+body.wide #cksum .reslist{flex:1;min-height:0;overflow-y:auto;margin-top:0;scrollbar-width:thin;scrollbar-color:#5CE1E64D transparent}
+body.wide #cksum .reslist div{padding:5px 4px 5px 0}
+body.wide #cksum .stepnav{margin-top:8px}body.wide #cksum .stepnav button{height:42px}
+body.wide #steps,body.wide #cknav{display:none}
+body.wide #s-check>.dm{overflow:hidden}
+body.wide #stepbody{flex:1 1 0;min-height:0;overflow-y:auto;animation:none;scrollbar-width:thin;scrollbar-color:#5CE1E64D transparent}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.3fr);gap:10px;align-items:start}
+.btimes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(8,auto);column-gap:10px}
+.btimes>.bcol{display:grid;grid-template-rows:subgrid;grid-row:span 8;align-content:start}
+.bcol{min-width:0;background:#070D13CC;border:1px solid #FFFFFF17;padding:0 9px 10px}
+.bcol h3{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;margin:0 -9px;padding:8px 11px;font-size:14px;background:#0B141C;border-bottom:1px solid #FFFFFF1F;box-shadow:inset 0 3px 0 var(--cyan)}
+.bcol h3 em{font-style:normal;color:var(--cyan)}
+.bcol .q{margin-top:10px}.bcol .q>h4{font-size:12.5px;margin-bottom:5px}.bcol .q>h4 small{font-size:10.5px}
+.bcol .opts{gap:5px}.bcol .opts.col2{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
+.bcol .opt{min-height:36px;padding:5px 8px;font-size:12.3px;gap:5px}.bcol .opt em{font-size:13px}
+.bcol .tfs{gap:5px;grid-template-columns:repeat(4,minmax(0,1fr))}.bcol .tfs button{height:31px;font-size:12px}
+
+/* ===== 市场页：左 大表盘，中 倒数和下一条新闻，右 新闻列表 ===== */
+body.wide #s-market{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1.1fr)}
+body.wide #s-market>.dl{justify-content:center}
+body.wide .toggle button{height:48px}
+body.wide .dialwrap{width:100%;max-width:min(100%,calc(100vh - 290px));margin:18px auto 0}
+body.wide .dialmid b{font-size:clamp(40px,7.4vh,78px)}
+body.wide .dialmid small{font-size:14px}body.wide .dialmid small.dim{font-size:12.5px}
+body.wide .legend{margin-top:20px}
+body.wide .duo{margin-top:0}body.wide .duo>div{padding:12px 16px}
+body.wide .duo b{font-size:clamp(26px,4.4vh,38px)}
+body.wide .nextnews{padding:clamp(12px,2.4vh,22px) 18px;gap:18px}
+body.wide .nring{width:86px;height:86px}body.wide .nextnews h4{font-size:19px}
+body.wide #hours{display:block;margin-top:12px;padding:12px 16px 4px;background:#FFFFFF08;border:1px solid #FFFFFF1A}
+.hrow{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:center;padding:clamp(5px,1.1vh,11px) 0;border-top:1px solid #FFFFFF14}
+.hrow:first-of-type{margin-top:6px}
+.hrow b{font-size:13px}.hrow span{font-weight:700;font-variant-numeric:tabular-nums;font-size:14px}.hrow small{color:var(--sub);font-size:11.5px}
+body.wide #s-market>.dr{padding:0 14px 14px;background:#070D13B3;border:1px solid #FFFFFF17}
+body.wide #nfil{position:sticky;top:0;z-index:5;margin:0 -14px;padding:10px 14px;border:0;background:#080F15;gap:6px}
+body.wide #nfil button{border:1px solid var(--line)}
+
+/* ===== 背离页：左 雷达，右 13 个周期卡片和记录表 ===== */
+body.wide #s-scan{grid-template-columns:clamp(270px,22vw,380px) minmax(0,1fr)}
+body.wide #s-scan>.dl{justify-content:center}
+body.wide .radar{width:min(100%,38vh,340px)}
+body.wide .core b{font-size:clamp(46px,8vh,72px)}body.wide .core small{font-size:13px}
+body.wide .scanhead{font-size:20px;margin-top:18px}
+body.wide #sctools{margin-top:16px}
+body.wide #tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:0}
+body.wide .tile{height:auto;min-height:clamp(92px,14vh,134px);align-items:flex-start;justify-content:flex-start;text-align:left;padding:9px 12px}
+body.wide .tile b{font-size:clamp(22px,3.4vh,30px)}body.wide .tile small{font-size:13px;font-weight:700}
+body.wide .tile .more{display:block;margin-top:auto;padding-top:5px}
+.tile .more i{display:block;font-style:normal;font-size:11px;line-height:1.45;color:var(--sub);font-variant-numeric:tabular-nums}
+.tile.bull .more i,.tile.bear .more i{color:var(--night)}
+body.wide #sclegend{justify-content:flex-start;margin-top:10px}
+body.wide #scanlog{display:flex;flex-direction:column;flex:1 0 190px;min-height:190px;margin-top:12px;background:#070D13B3;border:1px solid #FFFFFF17;overflow:auto;position:relative;scrollbar-width:thin;scrollbar-color:#5CE1E64D transparent;flex-basis:0;flex-shrink:0}
+.loghead{display:flex;justify-content:space-between;align-items:baseline;padding:10px 14px 6px}
+.loghead small{color:var(--sub);font-size:11.5px}
+#scanlog>.fine{padding:0 14px 14px;margin-top:2px}
+#scanlog table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+#scanlog th{position:sticky;top:0;background:#0B141C;text-align:left;padding:6px 14px;font-size:11.5px;font-weight:400;color:var(--cyan)}
+#scanlog td{padding:6px 14px;border-top:1px solid #FFFFFF14}
+#scanlog td.up{color:var(--cyan);font-weight:700}
+#scanlog tr.dead td{color:#6E7F8E;font-weight:400}
+#scanlog tbody tr:hover td{background:#5CE1E612}
+
+/* 弹窗放中间 */
+body.wide #toast{bottom:calc(var(--foot) + 12px)}
+body.wide .sheet{top:50%;bottom:auto;width:480px;max-height:min(760px,92vh);transform:translate(-50%,-46%) scale(.96);opacity:0;transition:transform .3s var(--ease),opacity .25s,visibility 0s .3s;box-shadow:0 30px 90px #000C;padding-bottom:0}
+body.wide .sheet.on{transform:translate(-50%,-50%) scale(1);opacity:1;transition:transform .35s var(--spring),opacity .2s,visibility 0s}
+body.wide .grab{display:none}body.wide .shead{padding-top:10px}
+body.wide .keys button{height:48px}
+
+/* 窄一点的电脑屏幕 */
+@media(min-width:1100px) and (max-width:1439px){
+  body.wide .tabbar{left:232px;transform:none;grid-template-columns:repeat(4,112px)}
+  body.wide #statusbar .disc{display:none}
+  body.wide #tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .board{grid-template-columns:minmax(0,1.05fr) minmax(0,3fr)}
+}
+@media(min-width:1100px) and (max-height:700px){
+  body.wide{--head:58px;--foot:40px}
+  body.wide main{padding:10px 22px}
+  body.wide .hero{min-height:230px}
+}
+
+/* ---------- 账户大小要一眼看到 + 版面留白（手机和电脑） ---------- */
+#dh-acc{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#dh-acc b{font-size:15px;color:var(--white);border-left:4px solid var(--cyan);padding-left:9px;line-height:1.2}
+#dh-acc span{font-size:12px;color:var(--sub)}
+#h-acc{font-family:Anton,sans-serif;font-size:17px;letter-spacing:.04em;line-height:1;text-transform:none;background:var(--cyan);color:var(--night);padding:6px 12px 7px}
+.htop{align-items:center}
+.hero.danger #h-acc{background:var(--alert);color:var(--night)}
+
+.accs{gap:10px}
+.accs button{padding:0 0 9px;background:#FFFFFF06;border:1px solid #FFFFFF2B}
+.accs small{font-family:Anton,sans-serif;font-size:26px;letter-spacing:.03em;line-height:1.2;color:var(--white);background:#FFFFFF12;padding:5px 2px 6px;margin-bottom:5px}
+.accs b{display:inline;font-size:26px;color:var(--cyan)}
+.accs u{text-decoration:none;font-size:11px;color:var(--sub);margin-left:4px}
+.accs button.on{background:#5CE1E614;border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 8px 28px #5CE1E626}
+.accs button.on small{background:var(--cyan);color:var(--night)}
+.accs button::after{display:none}
+.accs button.over b{color:var(--alert)}
+.accs button.over{border-color:#FF5C6C99}
+.accs button.on.over{border-color:var(--alert);box-shadow:0 0 0 1px var(--alert)}
+.accs button.on.over small{background:var(--alert)}
+
+/* 主卡只留两个数字 */
+.hmeta{grid-template-columns:1fr 1fr}
+.hero:not(.lotsmode) .hmeta>div:nth-child(3),.hero.lotsmode .hmeta>div:nth-child(1){display:none}
+.hero.lotsmode .hmeta>div:nth-child(2){border-left:0;padding-left:0}
+#riskpanel:not(.near) .meter,#riskpanel:not(.near) .mlab{display:none}
+
+#lotmore{margin-top:18px;border-top:1px solid #FFFFFF1A}
+#lotmore summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 2px;cursor:pointer;list-style:none}
+#lotmore summary::-webkit-details-marker{display:none}
+#lotmore summary b{font-size:13px;white-space:nowrap}
+#lotmore summary b::after{content:" ＋";color:var(--cyan)}
+#lotmore[open] summary b::after{content:" －"}
+#lotmore summary span{font-size:11.5px;color:var(--sub);text-align:right}
+#lotmore .fine{margin-top:0;margin-bottom:8px}
+
+/* 手机：每一块之间多留一点空间，边框更淡 */
+body:not(.wide) .rail{padding-bottom:12px}
+body:not(.wide) #dh-acc{margin:20px 0 9px}
+body:not(.wide) #modepanel,body:not(.wide) #riskpanel{margin-top:18px;padding:12px 14px 14px;border-color:#FFFFFF12}
+body:not(.wide) #lottools{margin-top:18px}
+body:not(.wide) .q{margin-top:28px}
+body:not(.wide) .q>h4{margin-bottom:11px}
+body:not(.wide) .opts{gap:10px}
+body:not(.wide) .tfs{gap:9px}
+body:not(.wide) .opt{border-color:#FFFFFF17}
+body:not(.wide) .duo{margin-top:22px}
+body:not(.wide) .nextnews{margin-top:14px}
+body:not(.wide) #nfil{margin-top:22px}
+body:not(.wide) .tiles{gap:10px;margin-top:20px}
+
+/* ---------- 电脑：栏距加大、边框减少 ---------- */
+body.wide main{padding:18px 34px 14px}
+body.wide .screen.on{gap:30px}
+
+body.wide .dhead{padding-bottom:11px}
+body.wide #s-lot{grid-template-columns:clamp(240px,19vw,300px) minmax(0,1fr) clamp(280px,23vw,380px)}
+body.wide .rail{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+body.wide .rail button,body.wide .rail button[data-s]{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;height:clamp(46px,7.6vh,68px);padding:0 13px;font-size:13px;border-color:#FFFFFF14;background:#FFFFFF07}
+body.wide .rail button.on{background:linear-gradient(160deg,var(--ice),var(--cyan) 45%,var(--deep));border-color:transparent}
+body.wide .rail em{font-size:clamp(19px,3.1vh,27px);line-height:1.15;color:var(--white)}
+body.wide .rail button[data-s=more]{align-items:center;border:1px dashed var(--line);background:none}
+body.wide #riskpanel{border-color:#FFFFFF12;padding:12px}
+body.wide #lottools{margin-top:10px}
+
+body.wide .accs{gap:14px;flex:0 1 auto}
+body.wide .accs button,body.wide .accs.many button{grid-template-columns:auto 1fr auto;column-gap:6px;row-gap:3px;flex:0 0 auto;height:clamp(84px,15vh,128px);max-height:none;min-height:0;padding:0 20px 0 0;overflow:hidden}
+body.wide .accs.many{gap:10px}body.wide .accs.many button{height:clamp(70px,11vh,96px)}
+body.wide .accs small{grid-column:1;grid-row:1/3;align-self:stretch;display:flex;align-items:center;justify-content:center;min-width:clamp(104px,8.4vw,138px);margin:0 10px 0 0;padding:0 8px;font-size:clamp(28px,4.8vh,44px);color:var(--white)}
+body.wide .accs button.on small{color:var(--night)}
+body.wide .accs b{grid-column:2;grid-row:1/2;align-self:end;display:block;font-size:clamp(34px,6vh,58px);line-height:1.1}
+body.wide .accs u{grid-column:3;grid-row:1/2;align-self:end;margin:0 0 8px;font-size:12px}
+body.wide .accs em{grid-column:2/4;grid-row:2;align-self:start;text-align:right}
+body.wide #lotmore{margin-top:auto}
+body.wide #lotmore summary{flex-wrap:wrap}
+
+body.wide #modepanel{border-color:#FFFFFF12}
+
+/* 清单：两页切换，每页宽松 */
+body.wide #steps{display:flex;grid-template-columns:none;gap:10px;margin:0 0 14px}
+body.wide #steps button{display:flex;align-items:center;gap:10px;height:42px;padding:0 24px;font-size:14.5px;font-weight:700;border:1px solid #FFFFFF1F;background:#FFFFFF07}
+body.wide #steps button.on{background:#5CE1E61F;border-color:var(--cyan);box-shadow:inset 0 -3px 0 var(--cyan)}
+body.wide #steps em{font-style:normal;font-size:12px;color:var(--cyan)}
+.basics{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.basics .q{margin:0;padding:16px 18px 18px;background:#070D13CC;border:1px solid #FFFFFF12}
+.basics .q>h4{font-size:15px;margin-bottom:12px}
+.basics .opts{grid-template-columns:1fr 1fr;gap:10px}
+.basics .opt{min-height:46px}
+body.wide #totimes{display:block;width:min(360px,100%);height:46px;margin:18px 0 6px auto;font-weight:700}
+.btimes{column-gap:20px}
+.bcol{border-color:#FFFFFF12;padding:0 14px 16px}
+.bcol h3{margin:0 -14px;padding:10px 16px;font-size:15px}
+.bcol .q{margin-top:18px}.bcol .q>h4{font-size:13px;margin-bottom:9px}.bcol .q>h4 small{font-size:11px}
+.bcol .opts{gap:8px}.bcol .opts.col2{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.bcol .opt{min-height:42px;padding:7px 10px;font-size:13px;border-color:#FFFFFF17}
+.bcol .opt.on{border-color:var(--cyan)}.bcol .opt.bad.on{border-color:var(--alert)}
+.bcol .tfs{gap:8px}.bcol .tfs button{height:36px;border-color:#FFFFFF17}.bcol .tfs button.on{border-color:var(--cyan)}
+
+/* 市场和背离 */
+body.wide #sess{gap:14px}
+body.wide .nextnews{margin-top:18px}
+body.wide #hours{margin-top:18px;border-color:#FFFFFF12}
+body.wide #s-market>.dr{border-color:#FFFFFF12}
+body.wide #tiles{gap:14px}
+body.wide .tile{border-color:#FFFFFF14}
+body.wide #scanlog{margin-top:18px;border-color:#FFFFFF12}
+
+@media(min-width:1100px) and (max-width:1439px){
+  body.wide main{padding-left:22px;padding-right:22px}
+  body.wide .screen.on{gap:18px}
+  .btimes{column-gap:10px}
+  .bcol{padding-left:10px;padding-right:10px}.bcol h3{margin:0 -10px;padding-left:12px}
+}
+@media(min-width:1100px) and (max-height:700px){
+  body.wide main{padding-top:10px;padding-bottom:8px}
+  body.wide #lotmore{margin-top:8px}
+}
+
+/* ---------- 语言按钮 ---------- */
+.langbtn{position:relative;width:auto;min-width:36px;padding:0 7px;display:flex;align-items:center;justify-content:center;gap:5px;color:var(--cyan);border-color:#5CE1E680}
+.langbtn b{font-size:11.5px;line-height:1;color:var(--white)}
+header .hr+.langbtn{flex:none}
+@media(max-width:379px){header{gap:7px}.word{font-size:19px}.langbtn{padding:0 5px;gap:3px}}
+body.en .hmeta small{white-space:nowrap}
+body.en.wide .tabbar button{font-size:14.5px}
+body.en .bcol .opt{font-size:12.5px}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -341,12 +660,14 @@ input{font:inherit;font-size:16px;width:100%;padding:12px;background:#030507;col
   <div class="mark"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAB9AAAAfQCAYAAACaOMR5AAAAtGVYSWZJSSoACAAAAAYAEgEDAAEAAAABAAAAGgEFAAEAAABWAAAAGwEFAAEAAABeAAAAKAEDAAEAAAACAAAAEwIDAAEAAAABAAAAaYcEAAEAAABmAAAAAAAAAGAAAAABAAAAYAAAAAEAAAAGAACQBwAEAAAAMDIxMAGRBwAEAAAAAQIDAACgBwAEAAAAMDEwMAGgAwABAAAA//8AAAKgBAABAAAA0AcAAAOgBAABAAAA0AcAAAAAAADXwCqTAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAF3mlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSfvu78nIGlkPSdXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQnPz4KPHg6eG1wbWV0YSB4bWxuczp4PSdhZG9iZTpuczptZXRhLyc+CjxyZGY6UkRGIHhtbG5zOnJkZj0naHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyc+CgogPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9JycKICB4bWxuczpBdHRyaWI9J2h0dHA6Ly9ucy5hdHRyaWJ1dGlvbi5jb20vYWRzLzEuMC8nPgogIDxBdHRyaWI6QWRzPgogICA8cmRmOlNlcT4KICAgIDxyZGY6bGkgcmRmOnBhcnNlVHlwZT0nUmVzb3VyY2UnPgogICAgIDxBdHRyaWI6Q3JlYXRlZD4yMDI2LTExLTE2PC9BdHRyaWI6Q3JlYXRlZD4KICAgICA8QXR0cmliOkRhdGE+eyZxdW90O2RvYyZxdW90OzomcXVvdDtEQUhhcjNpQ3BMWSZxdW90OywmcXVvdDt1c2VyJnF1b3Q7OiZxdW90O1VBRTRsOXVlTFJjJnF1b3Q7LCZxdW90O2JyYW5kJnF1b3Q7OiZxdW90O0JyaWFuIFN0ZXdhcnQmIzM5O3MgQ2xhc3MmcXVvdDssJnF1b3Q7dGVtcGxhdGUmcXVvdDs6JnF1b3Q7UmVkIEJsYWNrIGFuZCBXaGl0ZSBCb2xkIFR5cG9ncmFwaGljIFN0dWRpbyBMb2dvJnF1b3Q7fTwvQXR0cmliOkRhdGE+CiAgICAgPEF0dHJpYjpFeHRJZD5jYzgzNTExOS00YWEzLTQwNGItYmU5NC01OGFiNjBhOGJiMjY8L0F0dHJpYjpFeHRJZD4KICAgICA8QXR0cmliOkZiSWQ+NTI1MjY1OTE0MTc5NTgwPC9BdHRyaWI6RmJJZD4KICAgICA8QXR0cmliOlRvdWNoVHlwZT4yPC9BdHRyaWI6VG91Y2hUeXBlPgogICAgPC9yZGY6bGk+CiAgIDwvcmRmOlNlcT4KICA8L0F0dHJpYjpBZHM+CiA8L3JkZjpEZXNjcmlwdGlvbj4KCiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0nJwogIHhtbG5zOmRjPSdodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyc+CiAgPGRjOnRpdGxlPgogICA8cmRmOkFsdD4KICAgIDxyZGY6bGkgeG1sOmxhbmc9J3gtZGVmYXVsdCc+bWFnaWN0cmFkZSAtIDI8L3JkZjpsaT4KICAgPC9yZGY6QWx0PgogIDwvZGM6dGl0bGU+CiA8L3JkZjpEZXNjcmlwdGlvbj4KCiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0nJwogIHhtbG5zOnBkZj0naHR0cDovL25zLmFkb2JlLmNvbS9wZGYvMS4zLyc+CiAgPHBkZjpBdXRob3I+ZW1lcjwvcGRmOkF1dGhvcj4KIDwvcmRmOkRlc2NyaXB0aW9uPgoKIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PScnCiAgeG1sbnM6eG1wPSdodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvJz4KICA8eG1wOkNyZWF0b3JUb29sPkNhbnZhIGRvYz1EQUhhcjNpQ3BMWSB1c2VyPVVBRTRsOXVlTFJjIGJyYW5kPUJyaWFuIFN0ZXdhcnQmIzM5O3MgQ2xhc3MgdGVtcGxhdGU9UmVkIEJsYWNrIGFuZCBXaGl0ZSBCb2xkIFR5cG9ncmFwaGljIFN0dWRpbyBMb2dvPC94bXA6Q3JlYXRvclRvb2w+CiA8L3JkZjpEZXNjcmlwdGlvbj4KPC9yZGY6UkRGPgo8L3g6eG1wbWV0YT4KPD94cGFja2V0IGVuZD0ncic/PqY/SVMAACAASURBVHic7MEBAQAAAICQ/q/uCAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIDZu/dYS8+qgMOJfxiwtoQ0kthGDDYgqBHQBI2KETHeMLHhkhALIhYaxEq5CbWgbREwhWoFpBBAEC8gDbQxRQGRIHLREoJQC14COL3MmenMtNN2Op22M53l2ue0MNThzJnvst/1nvM8yUr6B5x5v+t8e3777A0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID/xx4cCAAAAAAA+b82gqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqkp7cEACAAAAIOj/63YEKgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACsBWwiAgda8Hc6AAAAAElFTkSuQmCC" alt=""></div>
   <div class="word">MAGIC<b>LOT</b></div>
   <button class="hr" id="mktchip" aria-label="现在开着的市场，点一下看详细"><b><i id="sess-dot"></i><span id="sess-now">…</span></b><small><span id="now">--:--</span> MYT</small></button>
+  <button id="lang" class="icbtn langbtn" aria-label="切换语言 Change language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9S14.6 18.400 12 21c-2.6-2.600-3.800-5.600-3.800-9S9.400 5.600 12 3z"/></svg><b id="langnow">中</b></button>
   <button id="sound" class="icbtn" aria-label="按键声音"></button>
 </header>
 
 <main id="app">
   <!-- ========== 手数 ========== -->
   <section class="screen on" id="s-lot" aria-label="手数计算">
+    <div class="dhead" id="dh-sym"><b>品种</b><span id="dh-symsub"></span></div>
     <div class="rail" id="rail" role="listbox" aria-label="品种"></div>
 
     <div class="hero cut" id="hero">
@@ -362,9 +683,10 @@ input{font:inherit;font-size:16px;width:100%;padding:12px;background:#030507;col
       <div class="hwarn" id="h-warn" role="alert"></div>
     </div>
 
+    <div class="dhead" id="dh-acc"><b>账户大小</b><span id="dh-accsub"></span></div>
     <div class="accs" id="accs"></div>
 
-    <div class="panel">
+    <div class="panel" id="modepanel">
       <div class="seg modes" id="modes" role="tablist" aria-label="计算方式"><button role="tab" data-mode="dist">止损距离</button><button role="tab" data-mode="price">进场 + CL</button><button role="tab" data-mode="lots">用手数</button></div>
 
       <div id="pane-dist">
@@ -388,35 +710,38 @@ input{font:inherit;font-size:16px;width:100%;padding:12px;background:#030507;col
       </div>
     </div>
 
-    <div class="panel">
+    <div class="panel" id="riskpanel">
       <div class="phead"><span class="px cy" id="risktitle">Risk</span><b class="rusd" id="riskusd">$250</b></div>
       <div class="seg" id="risks"></div>
       <div class="meter" id="meter"><i id="mfill"></i><u id="mcap"></u></div>
       <div class="mlab"><span id="mleft"></span><span id="mright"></span></div>
     </div>
 
-    <div class="tools two">
+    <div class="tools two" id="lottools">
       <button data-open="table"><b>速查表</b><small>全部品种</small></button>
       <button data-open="set"><b>设置</b><small>账号 / 汇率</small></button>
     </div>
-    <p class="fine" id="perlot"></p>
-    <p class="fine">合约规格 2026-12-01 读自 FundedElite MT5。点差、滑点、跳空、手续费没算，<b>实际亏损可能超过这里的数字</b>。</p>
+    <details id="lotmore"><summary><b>详细资料</b><span>实际亏损可能超过计算的数字</span></summary>
+      <p class="fine" id="perlot"></p>
+      <p class="fine" id="specnote">合约规格 2026-12-01 读自 FundedElite MT5。点差、滑点、跳空、手续费没算，<b>实际亏损可能超过这里的数字</b>。</p>
+    </details>
   </section>
 
   <!-- ========== 市场 ========== -->
   <section class="screen" id="s-market" aria-label="市场时间和新闻">
     <div class="toggle" id="mksym"></div>
-    <div class="dialwrap">
+    <div class="dialwrap" id="dialwrap">
       <svg id="dial" viewBox="0 0 320 320" role="img" aria-label="今天 24 小时的交易时段"></svg>
       <div class="dialmid"><span class="tag" id="mk-state">—</span><b id="mk-count">--:--:--</b><small id="mk-label"></small><small id="mk-at" class="dim"></small></div>
     </div>
-    <div class="legend px"><span><i class="l1"></i>亚洲</span><span><i class="l2"></i>伦敦</span><span><i class="l3"></i>纽约美股</span><span><i class="l4"></i>暂停</span></div>
+    <div class="legend px" id="mklegend"><span><i class="l1"></i>亚洲</span><span><i class="l2"></i>伦敦</span><span><i class="l3"></i>纽约美股</span><span><i class="l4"></i>暂停</span></div>
     <div class="duo" id="sess"></div>
     <div class="nextnews cut" id="nextnews"></div>
+    <div class="hours" id="hours"></div>
     <div class="seg small" id="nfil"></div>
     <div id="news" class="timeline"></div>
     <p class="fine" id="ninfo"></p>
-    <p class="fine">开收市按平时规律和过去假期行情推算，实际以 MT5 为准。</p>
+    <p class="fine" id="mknote">开收市按平时规律和过去假期行情推算，实际以 MT5 为准。</p>
   </section>
 
   <!-- ========== 清单 ========== -->
@@ -427,9 +752,10 @@ input{font:inherit;font-size:16px;width:100%;padding:12px;background:#030507;col
       <div id="floats"></div>
     </div>
     <div class="dirs" id="dirs"><button data-dir="long"><b>▲ LONG</b><small>做多</small></button><button data-dir="short"><b>▼ SHORT</b><small>做空</small></button></div>
+    <div id="cksum"></div>
     <div class="steps" id="steps"></div>
     <div id="stepbody"></div>
-    <div class="stepnav"><button id="prev">上一步</button><button id="next" class="primary">下一步</button></div>
+    <div class="stepnav" id="cknav"><button id="prev">上一步</button><button id="next" class="primary">下一步</button></div>
   </section>
 
   <!-- ========== 扫描 ========== -->
@@ -442,12 +768,22 @@ input{font:inherit;font-size:16px;width:100%;padding:12px;background:#030507;col
     <h3 class="scanhead" id="scanhead">XAUUSD 背离扫描</h3>
     <p class="fine center" id="scanstate"></p>
     <div class="tiles" id="tiles"></div>
-    <div class="legend px"><span><i class="g1"></i>底背离</span><span><i class="g2"></i>顶背离</span><span><i class="g3"></i>没有新的</span></div>
-    <div class="tools two"><button id="autobtn"></button><button data-open="key"><b>数据设置</b><small>API key</small></button></div>
-    <p class="fine">规则和 Magictrade 一样。数据来自 Twelve Data 的 XAU/USD，和 FundedElite 价格不完全相同。只用已收盘 K 线；进场前回 MT5 看图确认。</p>
+    <div class="legend px" id="sclegend"><span><i class="g1"></i>底背离</span><span><i class="g2"></i>顶背离</span><span><i class="g3"></i>没有新的</span></div>
+    <div id="scanlog"></div>
+    <div class="tools two" id="sctools"><button id="autobtn"></button><button data-open="key"><b>数据设置</b><small>API key</small></button></div>
+    <p class="fine" id="scnote">规则和 Magictrade 一样。数据来自 Twelve Data 的 XAU/USD，和 FundedElite 价格不完全相同。只用已收盘 K 线；进场前回 MT5 看图确认。</p>
   </section>
   <footer class="fine center">For education only. Not financial advice. Losses can exceed the plan.</footer>
 </main>
+
+<div id="statusbar" aria-hidden="true">
+  <div id="hstrip">
+    <div><small id="st-nas-l">纳指 NAS100</small><b id="st-nas">—</b></div>
+    <div><small id="st-xau-l">黄金 XAUUSD</small><b id="st-xau">—</b></div>
+    <div class="nw" id="st-news-box"><small id="st-news-l">下一条新闻</small><b id="st-news">—</b></div>
+  </div>
+  <span class="disc">For education only. Not financial advice. Losses can exceed the plan.</span>
+</div>
 
 <nav class="tabbar" id="tabbar">
   <i class="ind" id="ind"></i>
@@ -472,7 +808,38 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {get(k, d){ try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+/* ---------- 语言：中文 / English ---------- */
+const EN = store.get('ml_lang', 'zh') === 'en';
+const T = (zh, en) => EN ? en : zh;
+/* 写在 index.html 里的固定文字：[位置, 英文, 属性名(没有就换内容)] */
+const STATIC_EN = [
+  ['#s-lot', 'Lot size', 'aria-label'], ['#dh-sym b', 'Symbols'], ['#rail', 'Symbols', 'aria-label'], ['#h-lots', 'Copy lot size', 'aria-label'], ['#h-hint', 'Tap to copy'],
+  ['#dh-acc b', 'Account size'], ['#modes', 'Calculation mode', 'aria-label'], ['#modes [data-mode=dist]', 'Stop distance'], ['#modes [data-mode=price]', 'Entry + SL'], ['#modes [data-mode=lots]', 'By lots'],
+  ['#distval em', 'Edit'], ['#ruler', 'Stop distance, drag left or right', 'aria-label'], ['#b-entry small', 'ENTRY price'], ['#b-stop small', 'Stop loss (CL)'], ['#pxclear', 'Clear'],
+  ['#lotminus', 'Fewer lots', 'aria-label'], ['#lotplus', 'More lots', 'aria-label'], ['#lotval small', 'Lots I want to open'], ['#lotdist span', 'Stop distance (tap to edit)'],
+  ['#lottools [data-open=table] b', 'Lot table'], ['#lottools [data-open=table] small', 'All symbols'], ['#lottools [data-open=set] b', 'Settings'], ['#lottools [data-open=set] small', 'Accounts / FX'],
+  ['#lotmore summary b', 'Details'], ['#lotmore summary span', 'Actual loss can be bigger'],
+  ['#specnote', 'Contract specs read from FundedElite MT5 on 2026-12-01. Spread, slippage, gaps and fees are not included. <b>Your actual loss can be bigger than shown here.</b>'],
+  ['#s-market', 'Market hours and news', 'aria-label'], ['#dial', "Today's 24-hour trading sessions", 'aria-label'],
+  ['#mklegend', '<span><i class="l1"></i>Asia</span><span><i class="l2"></i>London</span><span><i class="l3"></i>New York</span><span><i class="l4"></i>Break</span>'],
+  ['#mknote', 'Open and close times are estimated from the usual schedule and past holidays. MT5 is the final reference.'],
+  ['#s-check', 'Pre-entry checklist', 'aria-label'], ['#vsub', 'Checklist score, not win rate'], ['#dirs [data-dir=long] small', 'Buy'], ['#dirs [data-dir=short] small', 'Sell'], ['#prev', 'Back'], ['#next', 'Next'],
+  ['#s-scan', 'Gold divergence scanner', 'aria-label'], ['#rlabel', 'Tap to scan'], ['#scanhead', 'XAUUSD divergence scan'],
+  ['#sclegend', '<span><i class="g1"></i>Bullish</span><span><i class="g2"></i>Bearish</span><span><i class="g3"></i>Nothing new</span>'],
+  ['#sctools [data-open=key] b', 'Data setup'],
+  ['#scnote', 'Same rules as Magictrade. Data is XAU/USD from Twelve Data, so prices differ slightly from FundedElite. Closed candles only. Check your MT5 chart before you enter.'],
+  ['[data-tab=lot] span', 'Lots'], ['[data-tab=market] span', 'Market'], ['[data-tab=check] span', 'Checklist'], ['[data-tab=scan] span', 'Scan'],
+  ['#mktchip', 'Markets open now, tap for details', 'aria-label'], ['#sheetx', 'Close', 'aria-label'], ['#sound', 'Button sounds', 'aria-label'],
+  ['#st-nas-l', 'NAS100'], ['#st-xau-l', 'Gold XAUUSD'], ['#st-news-l', 'Next news']];
+document.documentElement.lang = EN ? 'en' : 'zh-CN';
+$('#langnow').textContent = EN ? 'EN' : '中';
+if (EN){
+  document.body.classList.add('en');
+  for (const [sel, text, attr] of STATIC_EN){ const e = $(sel); if (!e) continue; if (attr) e.setAttribute(attr, text); else e.innerHTML = text; }
+}
+$('#lang').onclick = () => { dispatchEvent(new Event('ml:beforelang')); store.set('ml_lang', EN ? 'zh' : 'en'); location.reload(); };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const WIDE = matchMedia('(min-width:1100px)');     // 电脑版：一页一个功能，整个屏幕重新排版
 
 /* ---------- 反馈 ---------- */
 const FX = (() => {
@@ -526,11 +893,11 @@ document.addEventListener('click', e => { const b = e.target.closest('button'); 
 
 const drawSound = () => { const b = $('#sound'); b.className = 'icbtn' + (FX.on ? ' on' : ''); b.setAttribute('aria-pressed', FX.on);
   b.innerHTML = `<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/>${FX.on ? '<path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>' : '<path d="M17 10l4 4M21 10l-4 4"/>'}</svg>`; };
-$('#sound').onclick = () => { FX.toggle(); drawSound(); toast(FX.on ? '按键声音：开' : '按键声音：关'); };
+$('#sound').onclick = () => { FX.toggle(); drawSound(); toast(FX.on ? T('按键声音：开', 'Sounds on') : T('按键声音：关', 'Sounds off')); };
 drawSound();
 
 function toast(t){ const m = $('#toast'); m.textContent = t; m.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => m.classList.remove('on'), 1900); }
-async function copyText(t, ok){ try { await navigator.clipboard.writeText(t); toast(ok || '已复制'); return true; } catch (e) { toast('这个浏览器不让复制'); return false; } }
+async function copyText(t, ok){ try { await navigator.clipboard.writeText(t); toast(ok || T('已复制', 'Copied')); return true; } catch (e) { toast(T('这个浏览器不让复制', 'This browser blocked copying')); return false; } }
 
 /* 老虎机式数字滚动 */
 function rollTo(el, text){
@@ -572,7 +939,7 @@ const Sheet = (() => {
 /* 自己的数字键盘（不会弹出手机键盘盖住画面） */
 function askNumber(o){
   let v = o.value != null && o.value !== '' ? String(o.value) : '', fresh = true;
-  Sheet.open(o.title, `<div class="padval" id="padval"></div><div class="padsub" id="padsub"></div><div class="keys">${['1','2','3','4','5','6','7','8','9','.','0','⌫'].map(k => `<button data-k="${k}">${k}</button>`).join('')}</div><button class="primary" id="padok">确定</button>`, el => {
+  Sheet.open(o.title, `<div class="padval" id="padval"></div><div class="padsub" id="padsub"></div><div class="keys">${['1','2','3','4','5','6','7','8','9','.','0','⌫'].map(k => `<button data-k="${k}">${k}</button>`).join('')}</div><button class="primary" id="padok">${T('确定', 'OK')}</button>`, el => {
     const show = () => { const p = el.querySelector('#padval'); p.textContent = v || (o.placeholder || '0'); p.classList.toggle('ph', !v); el.querySelector('#padsub').textContent = o.hint ? o.hint(parseFloat(v)) : ''; };
     const press = k => {
       if (k === '⌫') v = fresh ? '' : v.slice(0, -1);
@@ -580,7 +947,7 @@ function askNumber(o){
       fresh = false; show();
     };
     el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => press(b.dataset.k));
-    el.querySelector('#padok').onclick = () => { const n = parseFloat(v); if (o.allowEmpty && !v){ o.done(null); return; } if (!(n > 0)){ FX.bad(); toast('请输入大过 0 的数字'); return; } o.done(n); };
+    el.querySelector('#padok').onclick = () => { const n = parseFloat(v); if (o.allowEmpty && !v){ o.done(null); return; } if (!(n > 0)){ FX.bad(); toast(T('请输入大过 0 的数字', 'Enter a number above 0')); return; } o.done(n); };
     onkeydown = e => { if (!el.querySelector('#padok') || !Sheet.isOpen) return; if (/^[\d.]$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('⌫'); else if (e.key === 'Enter'){ e.preventDefault(); el.querySelector('#padok').click(); } };
     show();
   });
@@ -590,6 +957,30 @@ function askNumber(o){
 const TABS = ['lot', 'market', 'check', 'scan'];
 let curTab = 'lot';
 const onTab = {};
+const isShown = name => curTab === name;
+/* 电脑版分栏：把同一批元素搬进左中右栏；窗口缩窄时按原来的顺序放回去 */
+const DESK = {
+  lot: [['dl', ['#dh-sym', '#rail', '#riskpanel', '#lottools']], ['dm', ['#hero', '#modepanel']], ['dr', ['#dh-acc', '#accs', '#lotmore']]],
+  market: [['dl', ['#mksym', '#dialwrap', '#mklegend']], ['dm', ['#sess', '#nextnews', '#hours', '#mknote']], ['dr', ['#nfil', '#news', '#ninfo']]],
+  check: [['dl', ['#scorebar', '#dirs', '#cksum']], ['dm', ['#steps', '#stepbody', '#cknav']]],
+  scan: [['dl', ['#radar', '#scanhead', '#scanstate', '#sctools', '#scnote']], ['dm', ['#tiles', '#sclegend', '#scanlog']]]};
+const ORDER = {};
+function arrange(wide){
+  for (const [name, cols] of Object.entries(DESK)){
+    const screen = $('#s-' + name);
+    ORDER[name] = ORDER[name] || [...screen.children];
+    if (wide && !screen.querySelector(':scope>.dc')){
+      for (const [cls, ids] of cols){ const col = document.createElement('div'); col.className = 'dc ' + cls; ids.forEach(i => col.appendChild($(i))); screen.appendChild(col); }
+    } else if (!wide && screen.querySelector(':scope>.dc')){
+      const wraps = [...screen.querySelectorAll(':scope>.dc')]; ORDER[name].forEach(e => screen.appendChild(e)); wraps.forEach(w => w.remove());
+    }
+  }
+}
+function layout(){
+  document.body.classList.toggle('wide', WIDE.matches);
+  arrange(WIDE.matches);
+  requestAnimationFrame(() => { if (onTab[curTab]) onTab[curTab](); });
+}
 function goTab(name){
   if (!TABS.includes(name)) name = 'lot';
   const from = TABS.indexOf(curTab), to = TABS.indexOf(name);
@@ -602,8 +993,13 @@ function goTab(name){
   if (onTab[name]) onTab[name]();
 }
 $$('.tabbar button').forEach(b => b.onclick = () => goTab(b.dataset.tab));
+WIDE.addEventListener('change', () => { layout(); for (const n of TABS) if (n !== curTab && onTab[n]) onTab[n](); });
+addEventListener('keydown', e => {                       // 电脑：按 1–4 换页
+  if (!WIDE.matches || Sheet.isOpen || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  const i = ['1', '2', '3', '4'].indexOf(e.key); if (i >= 0) goTab(['lot', 'market', 'check', 'scan'][i]);
+});
 function badge(tab, text, red){ const e = $('#b-' + tab); if (!e) return; e.textContent = text || ''; e.className = (text ? 'on ' : '') + (red ? 'red' : ''); }
-addEventListener('DOMContentLoaded', () => goTab(location.hash.slice(1) || 'lot'));
+addEventListener('DOMContentLoaded', () => { const h = location.hash.slice(1) || 'lot'; layout(); goTab(h); });
 </script>
 <script>
 /* 手数：一手亏损 = 止损价格距离 × 合约大小 ÷ 该品种报价货币的汇率（1 美元换多少）。手数向下取整到最小一档。 */
@@ -630,17 +1026,22 @@ const SPEC = {};
 [...MAIN, ...MORE].forEach(r => SPEC[r[0]] = {id: r[0], name: r[1], size: r[2], step: r[3], max: r[4], digits: r[5], ccy: r[6], def: r[7], quick: r[8], tick: r[9], lo: r[10], hi: r[11]});
 const isPip = id => SPEC[id].size === 100000;
 const pip = id => id.endsWith('JPY') ? .01 : .0001;
-const unitName = id => isPip(id) ? 'pip' : (['XAUUSD', 'XAGUSD', 'WTI', 'BRENT'].includes(id) ? '美元价差' : '点');
+const unitName = id => isPip(id) ? 'pip' : (['XAUUSD', 'XAGUSD', 'WTI', 'BRENT'].includes(id) ? T('美元价差', 'USD move') : T('点', 'points'));
 
-const FX_FALLBACK = {rates: {USD: 1, EUR: .918265, GBP: .766688, AUD: 1.511942, CAD: 1.427587, CHF: .841278, JPY: 159.631828}, at: '2026-12-01', src: '内置备用值'};
+const FX_FALLBACK = {rates: {USD: 1, EUR: .918265, GBP: .766688, AUD: 1.511942, CAD: 1.427587, CHF: .841278, JPY: 159.631828}, at: '2026-12-01', src: 'builtin'};
 const CCYS = ['EUR', 'GBP', 'AUD', 'CAD', 'CHF', 'JPY'];
+/* 账户大小预设换成 10K / 25K / 100K（每部设备只换一次，之后自己改的会保留） */
+if (store.get('ml_accsv', 0) < 2){ store.set('ml_accs', [10000, 25000, 100000]); store.set('ml_accsv', 2); }
 const L = {
-  sym: store.get('ml_sym', 'XAUUSD'), risk: store.get('ml_risk', 1), accs: store.get('ml_accs', [25000, 100000, 200000]), acc: store.get('ml_acc', 25000),
+  sym: store.get('ml_sym', 'XAUUSD'), risk: store.get('ml_risk', 1), accs: store.get('ml_accs', [10000, 25000, 100000]), acc: store.get('ml_acc', 25000),
   dists: store.get('ml_dists', {}), mode: store.get('ml_mode', 'dist'), lotsIn: store.get('ml_lotsin', {}), daily: store.get('ml_daily', 3), cap: store.get('ml_cap', true),
   fx: store.get('ml_fx', FX_FALLBACK), manual: store.get('ml_fxmanual', {}), prices: {entry: null, stop: null}};
 if (!SPEC[L.sym]) L.sym = 'XAUUSD';
 if (!['dist', 'price', 'lots'].includes(L.mode)) L.mode = 'dist';
-if (!L.accs.includes(L.acc)) L.acc = L.accs[0];
+if (!L.accs.includes(L.acc)) L.acc = L.accs.includes(25000) ? 25000 : L.accs[0];
+/* 换语言会重新载入页面：填到一半的进场价和 CL 先记住 */
+try { const k = JSON.parse(sessionStorage.getItem('ml_keepprices')); sessionStorage.removeItem('ml_keepprices'); if (k) L.prices = k; } catch (e) {}
+addEventListener('ml:beforelang', () => { try { sessionStorage.setItem('ml_keepprices', JSON.stringify(L.prices)); } catch (e) {} });
 const rate = c => c === 'USD' ? 1 : (+L.manual[c] || L.fx.rates[c]);
 const money = v => '$' + v.toLocaleString('en-US', {minimumFractionDigits: v < 1000 ? 2 : 0, maximumFractionDigits: v < 1000 ? 2 : 0});
 const kfmt = n => n >= 1000 ? +(n / 1000).toFixed(1) + 'K' : String(n);
@@ -674,34 +1075,36 @@ const isMoney = () => L.mode === 'lots';
 function heroMsg(text){ const num = $('#h-num'); num.className = 'msg ask'; num.dataset.shape = ''; num.textContent = text; num.setAttribute('aria-label', text); }
 function drawHero(quiet){
   const s = SPEC[L.sym], d = L.mode === 'price' ? priceDist() : distOf(L.sym), hero = $('#hero'), num = $('#h-num'), warns = [];
-  const labels = isMoney() ? ['手数', '占账号', `每动 1 ${isPip(L.sym) ? 'pip' : '点'}`] : ['打到止损亏', '占账号', '高一档会亏'];
+  const one = isPip(L.sym) ? 'pip' : T('点', 'point');
+  const labels = isMoney() ? [T('手数', 'Lots'), T('占账号', 'Of account'), T(`每动 1 ${one}`, `Per 1 ${one}`)] : [T('打到止损亏', 'Loss at stop'), T('占账号', 'Of account'), T('高一档会亏', 'One step up')];
   ['#h-l1', '#h-l2', '#h-l3'].forEach((e, i) => $(e).textContent = labels[i]);
-  $('#h-acc').textContent = `${kfmt(L.acc)} account`;
+  $('#h-acc').textContent = T(`$${kfmt(L.acc)} 账户`, `$${kfmt(L.acc)} account`);
+  hero.classList.toggle('lotsmode', isMoney());
   $('#h-sym').textContent = d ? `${s.name} · ${d} ${unitName(L.sym)}` : s.name;
-  $('.hunit span').textContent = isMoney() ? '打到止损亏' : 'LOTS';
+  $('.hunit span').textContent = isMoney() ? T('打到止损亏', 'Loss at stop') : 'LOTS';
   num.classList.toggle('money', isMoney());
   let r = null, per = d ? perLot(L.sym, d) : null, pctNow = 0;
 
   if (!d){                                          // 价格还没填完：绝对不显示旧的手数
-    heroMsg('填进场价和 CL'); $('#h-hint').textContent = '';
+    heroMsg(T('填进场价和 CL', 'Enter price and SL')); $('#h-hint').textContent = '';
     ['#h-loss', '#h-pct', '#h-next'].forEach(e => $(e).textContent = '—');
   } else if (isMoney()){
     const lots = lotsOf(L.sym), x = lossOf(L.sym, d, lots, L.acc); pctNow = x.pct;
-    rollTo(num, money(x.loss)); $('#h-hint').textContent = '点金额复制';
+    rollTo(num, money(x.loss)); $('#h-hint').textContent = T('点金额复制', 'Tap to copy');
     $('#h-loss').textContent = lots.toFixed(decOf(L.sym)); $('#h-pct').textContent = x.pct.toFixed(2) + '%'; $('#h-next').textContent = money(perUnit(L.sym, lots));
-    if (x.overMax) warns.push(`超过单笔最大 ${s.max} 手，要分单。`);
-    if (x.overCap) warns.push(`超过单一品种提醒线 ${money(x.capUsd)}（funded）。`);
+    if (x.overMax) warns.push(T(`超过单笔最大 ${s.max} 手，要分单。`, `Above the ${s.max}-lot max per order. Split it.`));
+    if (x.overCap) warns.push(T(`超过单一品种提醒线 ${money(x.capUsd)}（funded）。`, `Above the funded one-symbol line ${money(x.capUsd)}.`));
   } else {
     r = calcLot(L.sym, d, L.acc, L.risk);
-    if (r.tooSmall){ num.className = 'msg'; num.dataset.shape = ''; num.textContent = '不到最小手数'; num.setAttribute('aria-label', '不到最小手数'); $('#h-hint').textContent = ''; warns.push(`最小 ${s.step} 手会亏 ${money(r.minLoss)}，比你设的多。缩小风险或换账号。`); }
-    else { rollTo(num, lotText(r)); $('#h-hint').textContent = '点数字复制'; }
-    if (r.overMax) warns.push(`超过单笔最大 ${r.max} 手，要分单（算出来是 ${r.lots.toFixed(r.dec)}）。`);
-    if (r.overCap && !r.tooSmall) warns.push(`超过单一品种提醒线 ${money(r.capUsd)}（funded）。`);
+    if (r.tooSmall){ num.className = 'msg'; num.dataset.shape = ''; num.textContent = T('不到最小手数', 'Below minimum lot'); num.setAttribute('aria-label', num.textContent); $('#h-hint').textContent = ''; warns.push(T(`最小 ${s.step} 手会亏 ${money(r.minLoss)}，比你设的多。缩小风险或换账号。`, `The ${s.step}-lot minimum loses ${money(r.minLoss)}, more than your risk. Use a tighter stop, more risk or a bigger account.`)); }
+    else { rollTo(num, lotText(r)); $('#h-hint').textContent = T('点数字复制', 'Tap to copy'); }
+    if (r.overMax) warns.push(T(`超过单笔最大 ${r.max} 手，要分单（算出来是 ${r.lots.toFixed(r.dec)}）。`, `Above the ${r.max}-lot max per order (result is ${r.lots.toFixed(r.dec)}). Split it.`));
+    if (r.overCap && !r.tooSmall) warns.push(T(`超过单一品种提醒线 ${money(r.capUsd)}（funded）。`, `Above the funded one-symbol line ${money(r.capUsd)}.`));
     $('#h-loss').textContent = r.tooSmall ? '—' : money(r.real);
     $('#h-pct').textContent = r.tooSmall ? '—' : (r.real / L.acc * 100).toFixed(2) + '%';
     $('#h-next').textContent = money(r.nextLoss);
   }
-  if (L.mode === 'price' && d && Math.abs(L.prices.entry - L.prices.stop) / L.prices.entry > .1) warns.push('进场价和 CL 差超过 10%，请检查有没有打错。');
+  if (L.mode === 'price' && d && Math.abs(L.prices.entry - L.prices.stop) / L.prices.entry > .1) warns.push(T('进场价和 CL 差超过 10%，请检查有没有打错。', 'Entry and SL are more than 10% apart. Check for a typo.'));
   const danger = !!warns.length;
   $('#h-warn').textContent = warns.join(' '); $('#h-warn').classList.toggle('on', danger); hero.classList.toggle('danger', danger);
   if (danger && !wasDanger && !quiet){ hero.classList.remove('shake'); hero.offsetWidth; hero.classList.add('shake'); FX.bad(); }
@@ -709,24 +1112,30 @@ function drawHero(quiet){
 
   $('#accs').className = 'accs' + (L.accs.length > 3 ? ' many' : '');
   if ($('#accs').children.length !== L.accs.length || [...$('#accs').children].some((b, i) => +b.dataset.a !== L.accs[i])){
-    $('#accs').innerHTML = L.accs.map(a => `<button data-a="${a}"><small>${kfmt(a)}</small><b></b></button>`).join('');
+    $('#accs').innerHTML = L.accs.map(a => `<button data-a="${a}" aria-label="${T('账户', 'Account')} $${a.toLocaleString('en-US')}"><small>$${kfmt(a)}</small><em></em><b></b><u></u></button>`).join('');
     $$('#accs button').forEach(b => b.onclick = () => { L.acc = +b.dataset.a; store.set('ml_acc', L.acc); drawLot(); sweep(); });
   }
   $$('#accs button').forEach(b => {
-    const a = +b.dataset.a; let text = '—', over = false;
-    if (d && isMoney()){ const x = lossOf(L.sym, d, lotsOf(L.sym), a); text = x.pct.toFixed(2) + '%'; over = x.overCap || x.overMax; }
-    else if (d){ const x = calcLot(L.sym, d, a, L.risk); text = lotText(x); over = x.overCap || x.tooSmall || x.overMax; }
-    b.querySelector('b').textContent = text; b.className = (a === L.acc ? 'on ' : '') + (over ? 'over' : '');
+    const a = +b.dataset.a; let text = '—', sub = '', over = false;
+    if (d && isMoney()){ const x = lossOf(L.sym, d, lotsOf(L.sym), a); text = x.pct.toFixed(2) + '%'; over = x.overCap || x.overMax; sub = T(`亏 ${money(x.loss)}`, `Loss ${money(x.loss)}`) + (over ? T(' · 超线', ' · over') : ''); }
+    else if (d){ const x = calcLot(L.sym, d, a, L.risk); text = lotText(x); over = x.overCap || x.tooSmall || x.overMax; sub = x.tooSmall ? T('不到最小手数', 'Below min lot') : T(`亏 ${money(x.real)}`, `Loss ${money(x.real)}`) + (x.overMax ? T(' · 要分单', ' · split') : x.overCap ? T(' · 超线', ' · over') : ''); }
+    b.querySelector('em').textContent = sub; b.querySelector('b').textContent = text; b.querySelector('u').textContent = isMoney() ? T('占账户', 'of acct') : T('手', 'lots'); b.className = (a === L.acc ? 'on ' : '') + (over ? 'over' : '');
   });
 
+  const ln = lotsOf(L.sym).toFixed(decOf(L.sym));
+  $('#dh-accsub').textContent = isMoney() ? T(`开 ${ln} 手占账号几 %`, `% of account at ${ln} lots`) : T(`风险 ${L.risk}%`, `Risk ${L.risk}%`);
+  drawRailLots();
   const capPct = L.daily / 2, shown = isMoney() ? pctNow : L.risk, scale = Math.max(2, capPct * 1.34, Math.min(shown, 10) * 1.1);
-  $('#risktitle').textContent = isMoney() ? 'Risk 结果' : 'Risk';
+  $('#risktitle').textContent = isMoney() ? T('Risk 结果', 'Risk result') : 'Risk';
   $('#risks').style.display = isMoney() ? 'none' : '';
   $('#riskusd').textContent = isMoney() ? (d ? money(lossOf(L.sym, d, lotsOf(L.sym), L.acc).loss) : '—') : money(L.acc * L.risk / 100);
   $('#mfill').style.width = Math.min(100, shown / scale * 100) + '%'; $('#mcap').style.left = (capPct / scale * 100) + '%'; $('#mcap').style.display = L.cap ? '' : 'none';
   $('#meter').classList.toggle('over', L.cap && shown > capPct + 1e-9);
-  $('#mleft').textContent = `这单 ${+shown.toFixed(2)}%`; $('#mright').textContent = L.cap ? `红线 ${capPct}% = ${money(L.acc * capPct / 100)}（同品种合计）` : 'funded 提醒已关';
-  $('#perlot').textContent = (per ? `1 手打到止损亏 ${money(per)} · ` : '') + `合约 ${s.size.toLocaleString('en-US')} · 最小 ${s.step} 手${r ? ` · 精确值 ${r.exact.toFixed(3)}` : ''}${s.ccy !== 'USD' ? ` · 1 USD = ${+rate(s.ccy).toFixed(4)} ${s.ccy}` : ''}`;
+  $('#riskpanel').classList.toggle('near', L.cap && shown > capPct + 1e-9);       // 红线的长条只在超过时才出现
+  const redline = T(`红线 ${capPct}% = ${money(L.acc * capPct / 100)}（同品种合计）`, `Limit ${capPct}% = ${money(L.acc * capPct / 100)} (same symbol total)`);
+  $('#mleft').textContent = T(`这单 ${+shown.toFixed(2)}%`, `This trade ${+shown.toFixed(2)}%`); $('#mright').textContent = L.cap ? redline : T('funded 提醒已关', 'Funded warning off');
+  $('#perlot').textContent = [r && !r.tooSmall ? T(`高一档 ${r.next} 手会亏 ${money(r.nextLoss)}`, `One step up (${r.next} lots) loses ${money(r.nextLoss)}`) : '', L.cap ? redline : '', per ? T(`1 手打到止损亏 ${money(per)}`, `1 lot loses ${money(per)} at stop`) : '',
+    T(`合约 ${s.size.toLocaleString('en-US')}`, `Contract ${s.size.toLocaleString('en-US')}`), T(`最小 ${s.step} 手`, `Min ${s.step} lot`), r ? T(`精确值 ${r.exact.toFixed(3)}`, `Exact ${r.exact.toFixed(3)}`) : '', s.ccy !== 'USD' ? `1 USD = ${+rate(s.ccy).toFixed(4)} ${s.ccy}` : ''].filter(Boolean).join(' · ');
 }
 const sweep = () => { const e = $('#hero .sheen'); e.classList.remove('go'); e.offsetWidth; e.classList.add('go'); };
 
@@ -734,8 +1143,8 @@ function drawModes(){
   $$('#modes button').forEach(b => { const on = b.dataset.mode === L.mode; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
   for (const m of ['dist', 'price', 'lots']) $('#pane-' + m).style.display = L.mode === m ? '' : 'none';
   const {entry, stop} = L.prices, d = priceDist();
-  for (const [k, v] of [['entry', entry], ['stop', stop]]){ const e = $('#v-' + k); e.textContent = v != null ? v : '点这里填'; e.classList.toggle('ph', v == null); }
-  $('#pxinfo').innerHTML = d ? `<span class="tag ${stop < entry ? '' : 'off'}">${stop < entry ? '▲ BUY 买单' : '▼ SELL 卖单'}</span> 距离 <b>${d}</b> ${unitName(L.sym)}` : (entry != null && stop != null ? '进场价和 CL 不能一样。' : '两个价格填好，手数马上算出来。');
+  for (const [k, v] of [['entry', entry], ['stop', stop]]){ const e = $('#v-' + k); e.textContent = v != null ? v : T('点这里填', 'Tap to enter'); e.classList.toggle('ph', v == null); }
+  $('#pxinfo').innerHTML = d ? `<span class="tag ${stop < entry ? '' : 'off'}">${stop < entry ? T('▲ BUY 买单', '▲ BUY') : T('▼ SELL 卖单', '▼ SELL')}</span> ${T('距离', 'Distance')} <b>${d}</b> ${unitName(L.sym)}` : (entry != null && stop != null ? T('进场价和 CL 不能一样。', 'Entry and SL cannot be the same.') : T('两个价格填好，手数马上算出来。', 'Fill both prices to get the lot size.'));
   const lots = lotsOf(L.sym), dg = decOf(L.sym);
   $('#lotnum').textContent = lots.toFixed(dg); $('#lotdistnum').textContent = `${distOf(L.sym)} ${isPip(L.sym) ? 'pip' : ''}`;
   const q = SPEC[L.sym].step >= .1 ? [.1, .5, 1, 2] : [.05, .1, .5, 1];
@@ -744,7 +1153,7 @@ function drawModes(){
 }
 function setLots(v){
   const s = SPEC[L.sym], snapped = +(Math.max(1, Math.floor(v / s.step + 1e-9)) * s.step).toFixed(decOf(L.sym));
-  if (Math.abs(snapped - v) > 1e-9) toast(`这个品种最小一档 ${s.step}，用 ${snapped} 手`);
+  if (Math.abs(snapped - v) > 1e-9) toast(T(`这个品种最小一档 ${s.step}，用 ${snapped} 手`, `Lot step is ${s.step}, using ${snapped} lots`));
   L.lotsIn[L.sym] = snapped; store.set('ml_lotsin', L.lotsIn); drawLot();
 }
 function setPrice(k, v){
@@ -752,11 +1161,11 @@ function setPrice(k, v){
   const d = priceDist(); if (d){ L.dists[L.sym] = d; store.set('ml_dists', L.dists); }     // 切到别的方式时沿用这个距离
 }
 function askPrice(k){
-  askNumber({title: `${L.sym} ${k === 'entry' ? '进场价' : 'CL 止损价'}`, value: L.prices[k], hint: v => {
+  askNumber({title: `${L.sym} ${k === 'entry' ? T('进场价', 'entry price') : T('CL 止损价', 'stop loss')}`, value: L.prices[k], hint: v => {
       const e = k === 'entry' ? v : L.prices.entry, c = k === 'stop' ? v : L.prices.stop;
       if (!(e > 0 && c > 0) || e === c) return '';
       const dist = +(Math.abs(e - c) / (isPip(L.sym) ? pip(L.sym) : 1)).toFixed(isPip(L.sym) ? 1 : Math.max(2, SPEC[L.sym].digits)), r = calcLot(L.sym, dist, L.acc, L.risk);
-      return `${c < e ? 'BUY' : 'SELL'} · 距离 ${dist} → ${kfmt(L.acc)} · ${L.risk}% = ${r.tooSmall ? '不到最小手数' : lotText(r) + ' 手'}`;
+      return `${c < e ? 'BUY' : 'SELL'} · ${T('距离', 'distance')} ${dist} → ${kfmt(L.acc)} · ${L.risk}% = ${r.tooSmall ? T('不到最小手数', 'below min lot') : lotText(r) + T(' 手', ' lots')}`;
     }, done: v => {
       setPrice(k, v);
       const other = k === 'entry' ? 'stop' : 'entry';
@@ -772,17 +1181,27 @@ function drawControls(){
   $('#quick').innerHTML = s.quick.map(v => `<button class="${v === d ? 'on' : ''}" data-q="${v}">${v}</button>`).join('');
   $$('#quick button').forEach(b => b.onclick = () => { setDist(+b.dataset.q); sweep(); });
   const opts = [.25, .5, 1], own = !opts.includes(L.risk);
-  $('#risks').innerHTML = opts.map(v => `<button class="${L.risk === v ? 'on' : ''}" data-r="${v}">${v}%</button>`).join('') + `<button class="${own ? 'on' : ''}" data-r="own">${own ? L.risk + '%' : '自填'}</button>`;
+  $('#risks').innerHTML = opts.map(v => `<button class="${L.risk === v ? 'on' : ''}" data-r="${v}">${v}%</button>`).join('') + `<button class="${own ? 'on' : ''}" data-r="own">${own ? L.risk + '%' : T('自填', 'Custom')}</button>`;
   $$('#risks button').forEach(b => b.onclick = () => {
     if (b.dataset.r !== 'own'){ L.risk = +b.dataset.r; store.set('ml_risk', L.risk); drawLot(); return; }
-    askNumber({title: '每单风险 %', value: own ? L.risk : '', placeholder: '0.75', hint: v => v > 0 ? `${kfmt(L.acc)} 账号 = ${money(L.acc * v / 100)}` : '', done: v => { if (v > 10){ FX.bad(); return toast('最多 10%'); } L.risk = v; store.set('ml_risk', v); Sheet.close(); drawLot(); }});
+    askNumber({title: T('每单风险 %', 'Risk per trade %'), value: own ? L.risk : '', placeholder: '0.75', hint: v => v > 0 ? T(`${kfmt(L.acc)} 账号 = ${money(L.acc * v / 100)}`, `${kfmt(L.acc)} account = ${money(L.acc * v / 100)}`) : '', done: v => { if (v > 10){ FX.bad(); return toast(T('最多 10%', '10% maximum')); } L.risk = v; store.set('ml_risk', v); Sheet.close(); drawLot(); }});
   });
 }
 function drawRail(){
   const ids = [...MAIN.map(m => m[0])]; if (!ids.includes(L.sym)) ids.unshift(L.sym);
-  $('#rail').innerHTML = ids.map(id => `<button role="option" aria-selected="${id === L.sym}" class="${id === L.sym ? 'on' : ''}" data-s="${id}">${id}</button>`).join('') + '<button data-s="more">更多 +</button>';
+  $('#rail').innerHTML = ids.map(id => `<button role="option" aria-selected="${id === L.sym}" class="${id === L.sym ? 'on' : ''}" data-s="${id}">${id}<em></em></button>`).join('') + `<button data-s="more">${T('更多 +', 'More +')}</button>`;
   $$('#rail button').forEach(b => b.onclick = () => b.dataset.s === 'more' ? openMore() : setSym(b.dataset.s));
-  const on = $('#rail .on'), rail = $('#rail'); if (on) rail.scrollTo({left: on.offsetLeft - rail.clientWidth / 2 + on.offsetWidth / 2, behavior: calm ? 'auto' : 'smooth'});
+  drawRailLots();
+  const on = $('#rail .on'), rail = $('#rail'); if (on && !WIDE.matches) rail.scrollTo({left: on.offsetLeft - rail.clientWidth / 2 + on.offsetWidth / 2, behavior: calm ? 'auto' : 'smooth'});
+}
+/* 电脑版左边的品种表：每个品种用它自己记住的止损，直接显示手数 */
+function drawRailLots(){
+  $('#dh-symsub').textContent = L.mode === 'lots' ? '' : T(`${kfmt(L.acc)} 手数`, `${kfmt(L.acc)} lots`);
+  $$('#rail button[data-s]').forEach(b => {
+    const id = b.dataset.s, e = b.querySelector('em'); if (!e) return;
+    const d = L.mode === 'price' && id === L.sym ? priceDist() : distOf(id), r = L.mode !== 'lots' && d ? calcLot(id, d, L.acc, L.risk) : null;
+    e.textContent = r ? lotText(r) : '';
+  });
 }
 function drawLot(quiet){ drawControls(); drawHero(quiet); Ruler.set(distOf(L.sym)); }
 function setMode(m){ if (m === L.mode) return; L.mode = m; store.set('ml_mode', m); wasDanger = false; drawLot(true); Ruler.paint(); sweep(); }
@@ -836,13 +1255,19 @@ const Ruler = (() => {
   };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   cv.addEventListener('keydown', e => { const k = {ArrowLeft: -1, ArrowRight: 1, ArrowDown: -1, ArrowUp: 1}[e.key]; if (!k) return; e.preventDefault(); val = snap(distOf(L.sym) + k * SPEC[L.sym].tick); live(val); settle(); });
+  let wheel = 0;
+  cv.addEventListener('wheel', e => {                  // 电脑：鼠标放在尺子上滚轮调整
+    e.preventDefault(); cancelAnimationFrame(anim); wheel += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    const n = Math.trunc(wheel / 40); if (!n) return; wheel -= n * 40;
+    val = snap(distOf(L.sym) + n * SPEC[L.sym].tick); live(val); settle();
+  }, {passive: false});
   addEventListener('resize', paint);
   return {set(v){ if (!drag){ cancelAnimationFrame(anim); val = v; } paint(); cv.setAttribute('aria-valuenow', v); }, paint};
 })();
 
 /* ---------- 面板：更多品种 / 价格 / 速查表 / 设置 ---------- */
 function openMore(){
-  Sheet.open('更多品种', `<div class="chips">${[...MAIN, ...MORE].map(m => `<button class="${m[0] === L.sym ? 'on' : ''}" data-s="${m[0]}">${m[0]}</button>`).join('')}</div>`, el => el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { Sheet.close(); setSym(b.dataset.s); }));
+  Sheet.open(T('更多品种', 'More symbols'), `<div class="chips">${[...MAIN, ...MORE].map(m => `<button class="${m[0] === L.sym ? 'on' : ''}" data-s="${m[0]}">${m[0]}</button>`).join('')}</div>`, el => el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { Sheet.close(); setSym(b.dataset.s); }));
 }
 function priceDist(){
   const {entry, stop} = L.prices;
@@ -850,38 +1275,38 @@ function priceDist(){
   return +(Math.abs(entry - stop) / (isPip(L.sym) ? pip(L.sym) : 1)).toFixed(isPip(L.sym) ? 1 : Math.max(2, SPEC[L.sym].digits));
 }
 function openTable(){
-  const html = `<div class="padsub">风险 ${L.risk}% · 点手数 = 选这个品种和账号 · 点止损可以改</div><table class="matrix"><tr><th>品种 / 止损</th>${L.accs.map(a => `<th>${kfmt(a)}</th>`).join('')}</tr>${MAIN.map(m => {
+  const html = `<div class="padsub">${T(`风险 ${L.risk}% · 点手数 = 选这个品种和账号 · 点止损可以改`, `Risk ${L.risk}% · tap a lot size to select it · tap a stop to edit`)}</div><table class="matrix"><tr><th>${T('品种 / 止损', 'Symbol / Stop')}</th>${L.accs.map(a => `<th>${kfmt(a)}</th>`).join('')}</tr>${MAIN.map(m => {
     const id = m[0], d = distOf(id);
-    return `<tr class="${id === L.sym ? 'sel' : ''}"><td><span class="n">${id}</span><br><button class="d" data-d="${id}">${d} ${isPip(id) ? 'pip' : ''}</button></td>${L.accs.map(a => { const r = calcLot(id, d, a, L.risk); return `<td><button class="v ${r.tooSmall ? 'no' : r.overCap || r.overMax ? 'over' : ''}" data-s="${id}" data-a="${a}">${r.tooSmall ? '太小' : r.lots.toFixed(r.dec)}</button></td>`; }).join('')}</tr>`; }).join('')}</table>`;
-  Sheet.open('全部品种速查表', html, el => {
+    return `<tr class="${id === L.sym ? 'sel' : ''}"><td><span class="n">${id}</span><br><button class="d" data-d="${id}">${d} ${isPip(id) ? 'pip' : ''}</button></td>${L.accs.map(a => { const r = calcLot(id, d, a, L.risk); return `<td><button class="v ${r.tooSmall ? 'no' : r.overCap || r.overMax ? 'over' : ''}" data-s="${id}" data-a="${a}">${r.tooSmall ? T('太小', 'Small') : r.lots.toFixed(r.dec)}</button></td>`; }).join('')}</tr>`; }).join('')}</table>`;
+  Sheet.open(T('全部品种速查表', 'Lot size table'), html, el => {
     el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { L.acc = +b.dataset.a; store.set('ml_acc', L.acc); Sheet.close(); setSym(b.dataset.s); scrollTo({top: 0}); });
-    el.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const id = b.dataset.d; Sheet.setBack(openTable); askNumber({title: `${id} 止损距离（${unitName(id)}）`, value: distOf(id), done: v => { L.dists[id] = v; store.set('ml_dists', L.dists); Sheet.setBack(null); openTable(); drawLot(true); }}); });
+    el.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const id = b.dataset.d; Sheet.setBack(openTable); askNumber({title: T(`${id} 止损距离（${unitName(id)}）`, `${id} stop distance (${unitName(id)})`), value: distOf(id), done: v => { L.dists[id] = v; store.set('ml_dists', L.dists); Sheet.setBack(null); openTable(); drawLot(true); }}); });
   });
 }
 function openSet(){
-  const html = `<span class="lbl px">账号大小（点一下拿掉）</span><div class="chips">${L.accs.map(a => `<button data-del="${a}">${a.toLocaleString('en-US')} ×</button>`).join('')}<button class="on" id="addacc">+ 加账号</button></div>
-  <span class="lbl px">FundedElite 账号规则</span><div class="pfields"><button class="pf" id="setdaily"><span>每日亏损上限</span><b>${L.daily}%</b></button><button class="pf" id="setcap"><span>funded 单一品种提醒（上限的一半）</span><b>${L.cap ? '开' : '关'}</b></button></div>
-  <span class="lbl px">汇率（1 美元换多少）</span><div class="fxg">${CCYS.map(c => `<button data-fx="${c}"><small>${c}${L.manual[c] ? ' 手动' : ''}</small><b>${+rate(c).toFixed(4)}</b></button>`).join('')}</div>
-  <p class="fine">自动汇率：${esc(L.fx.src)}，${esc(L.fx.at)}。公开中间价，和券商会有一点差别。</p><button class="primary" id="fxreload">重新读取汇率</button>`;
-  Sheet.open('设置', html, el => {
+  const html = `<span class="lbl px">${T('账号大小（点一下拿掉）', 'Account sizes (tap to remove)')}</span><div class="chips">${L.accs.map(a => `<button data-del="${a}">${a.toLocaleString('en-US')} ×</button>`).join('')}<button class="on" id="addacc">${T('+ 加账号', '+ Add account')}</button></div>
+  <span class="lbl px">${T('FundedElite 账号规则', 'FundedElite rules')}</span><div class="pfields"><button class="pf" id="setdaily"><span>${T('每日亏损上限', 'Daily loss limit')}</span><b>${L.daily}%</b></button><button class="pf" id="setcap"><span>${T('funded 单一品种提醒（上限的一半）', 'Funded one-symbol warning (half the limit)')}</span><b>${L.cap ? T('开', 'On') : T('关', 'Off')}</b></button></div>
+  <span class="lbl px">${T('汇率（1 美元换多少）', 'FX rates (per 1 USD)')}</span><div class="fxg">${CCYS.map(c => `<button data-fx="${c}"><small>${c}${L.manual[c] ? T(' 手动', ' manual') : ''}</small><b>${+rate(c).toFixed(4)}</b></button>`).join('')}</div>
+  <p class="fine">${T('自动汇率：', 'Auto rates: ')}${esc(L.fx.src === 'builtin' || L.fx.src === '内置备用值' ? T('内置备用值', 'built-in fallback') : L.fx.src)}, ${esc(L.fx.at)}. ${T('公开中间价，和券商会有一点差别。', 'Public mid rates; your broker may differ slightly.')}</p><button class="primary" id="fxreload">${T('重新读取汇率', 'Reload FX rates')}</button>`;
+  Sheet.open(T('设置', 'Settings'), html, el => {
     const sub = (o) => { Sheet.setBack(openSet); askNumber(o); }, done = () => { Sheet.setBack(null); openSet(); drawLot(true); };
-    el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (L.accs.length < 2) return toast('至少要留一个'); L.accs = L.accs.filter(a => a !== +b.dataset.del); if (!L.accs.includes(L.acc)) L.acc = L.accs[0]; store.set('ml_accs', L.accs); store.set('ml_acc', L.acc); openSet(); drawLot(true); });
-    el.querySelector('#addacc').onclick = () => sub({title: '账号大小（USD）', placeholder: '50000', done: v => { v = Math.round(v); if (v < 1000 || v > 5000000){ FX.bad(); return toast('请填 1000 到 5000000'); } if (!L.accs.includes(v)){ L.accs = [...L.accs, v].sort((a, b) => a - b); store.set('ml_accs', L.accs); } done(); }});
-    el.querySelector('#setdaily').onclick = () => sub({title: '每日亏损上限 %', value: L.daily, done: v => { if (v > 20){ FX.bad(); return toast('最多 20%'); } L.daily = v; store.set('ml_daily', v); done(); }});
+    el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (L.accs.length < 2) return toast(T('至少要留一个', 'Keep at least one')); L.accs = L.accs.filter(a => a !== +b.dataset.del); if (!L.accs.includes(L.acc)) L.acc = L.accs[0]; store.set('ml_accs', L.accs); store.set('ml_acc', L.acc); openSet(); drawLot(true); });
+    el.querySelector('#addacc').onclick = () => sub({title: T('账号大小（USD）', 'Account size (USD)'), placeholder: '50000', done: v => { v = Math.round(v); if (v < 1000 || v > 5000000){ FX.bad(); return toast(T('请填 1000 到 5000000', 'Enter 1000 to 5000000')); } if (!L.accs.includes(v)){ L.accs = [...L.accs, v].sort((a, b) => a - b); store.set('ml_accs', L.accs); } done(); }});
+    el.querySelector('#setdaily').onclick = () => sub({title: T('每日亏损上限 %', 'Daily loss limit %'), value: L.daily, done: v => { if (v > 20){ FX.bad(); return toast(T('最多 20%', '20% maximum')); } L.daily = v; store.set('ml_daily', v); done(); }});
     el.querySelector('#setcap').onclick = () => { L.cap = !L.cap; store.set('ml_cap', L.cap); openSet(); drawLot(true); };
-    el.querySelectorAll('[data-fx]').forEach(b => b.onclick = () => { const c = b.dataset.fx; sub({title: `1 USD = ? ${c}（清空 = 自动）`, value: +rate(c).toFixed(4), allowEmpty: true, done: v => { if (v) L.manual[c] = v; else delete L.manual[c]; store.set('ml_fxmanual', L.manual); done(); }}); });
+    el.querySelectorAll('[data-fx]').forEach(b => b.onclick = () => { const c = b.dataset.fx; sub({title: T(`1 USD = ? ${c}（清空 = 自动）`, `1 USD = ? ${c} (empty = auto)`), value: +rate(c).toFixed(4), allowEmpty: true, done: v => { if (v) L.manual[c] = v; else delete L.manual[c]; store.set('ml_fxmanual', L.manual); done(); }}); });
     el.querySelector('#fxreload').onclick = async () => { await loadFxRates(true); openSet(); };
   });
 }
 $$('[data-open]').forEach(b => { const f = {table: openTable, set: openSet}[b.dataset.open]; if (f) b.onclick = f; });
-$('#distval').onclick = () => askNumber({title: `止损距离（${unitName(L.sym)}）`, value: distOf(L.sym), hint: v => { if (!(v > 0)) return ''; const r = calcLot(L.sym, v, L.acc, L.risk); return `${kfmt(L.acc)} · ${L.risk}% → ${r.tooSmall ? '不到最小手数' : lotText(r) + ' 手'}`; }, done: v => { Sheet.close(); setDist(v); sweep(); }});
+$('#distval').onclick = () => askNumber({title: T(`止损距离（${unitName(L.sym)}）`, `Stop distance (${unitName(L.sym)})`), value: distOf(L.sym), hint: v => { if (!(v > 0)) return ''; const r = calcLot(L.sym, v, L.acc, L.risk); return `${kfmt(L.acc)} · ${L.risk}% → ${r.tooSmall ? T('不到最小手数', 'below min lot') : lotText(r) + T(' 手', ' lots')}`; }, done: v => { Sheet.close(); setDist(v); sweep(); }});
 
 $('#h-lots').onclick = async e => {
   const d = L.mode === 'price' ? priceDist() : distOf(L.sym);
   if (!d){ askPrice(L.prices.entry == null ? 'entry' : 'stop'); return; }
   let t, msg, over = false;
-  if (isMoney()){ const x = lossOf(L.sym, d, lotsOf(L.sym), L.acc); t = x.loss.toFixed(2); msg = `已复制 $${t}`; over = x.overCap; }
-  else { const r = calcLot(L.sym, d, L.acc, L.risk); if (r.tooSmall){ FX.bad(); return; } t = lotText(r); msg = `已复制 ${t} 手`; over = r.overCap; }
+  if (isMoney()){ const x = lossOf(L.sym, d, lotsOf(L.sym), L.acc); t = x.loss.toFixed(2); msg = T(`已复制 $${t}`, `Copied $${t}`); over = x.overCap; }
+  else { const r = calcLot(L.sym, d, L.acc, L.risk); if (r.tooSmall){ FX.bad(); return; } t = lotText(r); msg = T(`已复制 ${t} 手`, `Copied ${t} lots`); over = r.overCap; }
   if (await copyText(t, msg)){
     FX.good(); const h = $('#hero'); h.classList.remove('copied'); h.offsetWidth; h.classList.add('copied');
     const box = $('#h-lots').getBoundingClientRect(); FX.burst(e.clientX || box.x + box.width / 2, e.clientY || box.y + box.height / 2, over ? '#FF5C6C' : '#5CE1E6'); sweep();
@@ -894,13 +1319,13 @@ $('#b-stop').onclick = () => askPrice('stop');
 $('#pxclear').onclick = () => { L.prices = {entry: null, stop: null}; drawLot(true); };
 const nudge = k => { const s = SPEC[L.sym], v = +(lotsOf(L.sym) + k * s.step).toFixed(decOf(L.sym)); if (v < s.step - 1e-9) return; FX.tick(); setLots(v); };
 $('#lotminus').onclick = () => nudge(-1); $('#lotplus').onclick = () => nudge(1);
-$('#lotval').onclick = () => askNumber({title: `${L.sym} 我要开几手`, value: lotsOf(L.sym), hint: v => v > 0 ? `${distOf(L.sym)} ${unitName(L.sym)}止损 → 亏 ${money(v * perLot(L.sym, distOf(L.sym)))}` : '', done: v => { Sheet.close(); setLots(v); sweep(); }});
+$('#lotval').onclick = () => askNumber({title: T(`${L.sym} 我要开几手`, `${L.sym} lots to open`), value: lotsOf(L.sym), hint: v => v > 0 ? T(`${distOf(L.sym)} ${unitName(L.sym)}止损 → 亏 ${money(v * perLot(L.sym, distOf(L.sym)))}`, `${distOf(L.sym)} ${unitName(L.sym)} stop → loss ${money(v * perLot(L.sym, distOf(L.sym)))}`) : '', done: v => { Sheet.close(); setLots(v); sweep(); }});
 $('#lotdist').onclick = () => $('#distval').click();
 
 /* 卡片跟着手指轻轻倾斜 */
 if (!calm){
   const h = $('#hero');
-  const tilt = e => { const r = h.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; h.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`; };
+  const tilt = e => { const r = h.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; h.style.transform = `perspective(900px) rotateY(${x * (WIDE.matches ? 1.6 : 5)}deg) rotateX(${-y * (WIDE.matches ? 1.6 : 5)}deg)`; };
   const flat = () => { h.style.transform = ''; };
   h.addEventListener('pointermove', tilt, {passive: true}); h.addEventListener('pointerdown', tilt, {passive: true});
   ['pointerleave', 'pointerup', 'pointercancel'].forEach(n => h.addEventListener(n, flat));
@@ -914,8 +1339,8 @@ async function loadFxRates(force){
     const r = await fetch('https://open.er-api.com/v6/latest/USD'); const j = await r.json();
     if (!CCYS.every(c => j.rates && j.rates[c] > 0)) throw 0;
     L.fx = {rates: {USD: 1, ...Object.fromEntries(CCYS.map(c => [c, j.rates[c]]))}, at: new Date(j.time_last_update_unix * 1000).toISOString().slice(0, 10), src: 'open.er-api.com', ts: Date.now()};
-    store.set('ml_fx', L.fx); if (force){ L.manual = {}; store.set('ml_fxmanual', {}); toast('汇率已更新'); } drawLot(true);
-  } catch (e) { if (force) toast('读不到汇率，继续用上一次的'); }
+    store.set('ml_fx', L.fx); if (force){ L.manual = {}; store.set('ml_fxmanual', {}); toast(T('汇率已更新', 'FX rates updated')); } drawLot(true);
+  } catch (e) { if (force) toast(T('读不到汇率，继续用上一次的', 'Could not load FX rates; using the last ones')); }
 }
 onTab.lot = () => { drawRail(); Ruler.paint(); };
 drawRail(); drawLot(true); loadFxRates(false);
@@ -936,11 +1361,13 @@ const dayOf = (ms, tz) => { const p = partsIn(ms, tz); return `${p.year}-${p.mon
 const shiftDay = (date, n) => { const d = new Date(date + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const weekdayOf = date => new Date(date + 'T00:00:00Z').getUTCDay();
 const hm12 = ms => new Intl.DateTimeFormat('en-US', {timeZone: MYT, hour: 'numeric', minute: '2-digit', hour12: true}).format(new Date(ms));
-const dayZh = ms => { const d = dayOf(ms, MYT), t = dayOf(Date.now(), MYT); return d === t ? '今天' : d === shiftDay(t, 1) ? '明天' : `${+d.slice(5, 7)}月${+d.slice(8)}日 周${'日一二三四五六'[weekdayOf(d)]}`; };
-const left = ms => { const s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60); return d ? `${d}天 ${h}小时` : h ? `${h}小时 ${m}分` : `${m}分 ${s % 60}秒`; };
-const clockLeft = ms => { const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), p = n => String(n).padStart(2, '0'); return h >= 48 ? `${Math.floor(h / 24)}天 ${h % 24}时` : `${p(h)}:${p(m)}:${p(s % 60)}`; };
+const dayZh = ms => { const d = dayOf(ms, MYT), t = dayOf(Date.now(), MYT); return d === t ? T('今天', 'Today') : d === shiftDay(t, 1) ? T('明天', 'Tomorrow') : T(`${+d.slice(5, 7)}月${+d.slice(8)}日 周${'日一二三四五六'[weekdayOf(d)]}`, `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][weekdayOf(d)]} ${+d.slice(8)} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+d.slice(5, 7) - 1]}`); };
+const left = ms => { const s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60); return d ? T(`${d}天 ${h}小时`, `${d}d ${h}h`) : h ? T(`${h}小时 ${m}分`, `${h}h ${m}m`) : T(`${m}分 ${s % 60}秒`, `${m}m ${s % 60}s`); };
+const clockLeft = ms => { const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), p = n => String(n).padStart(2, '0'); return h >= 48 ? T(`${Math.floor(h / 24)}天 ${h % 24}时`, `${Math.floor(h / 24)}d ${h % 24}h`) : `${p(h)}:${p(m)}:${p(s % 60)}`; };
 
 let HOL = {};
+const HOL_EN = {'元旦': "New Year's Day", '马丁路德金日': 'MLK Day', '总统日': "Presidents' Day", '耶稣受难日': 'Good Friday', '阵亡将士纪念日': 'Memorial Day', '六月节（解放日）': 'Juneteenth', '独立日前一天': 'Day before July 4th', '美国独立日': 'Independence Day', '劳动节': 'Labor Day', '感恩节': 'Thanksgiving', '感恩节隔天': 'Day after Thanksgiving', '平安夜': 'Christmas Eve', '圣诞节': 'Christmas'};
+const holName = zh => EN ? HOL_EN[zh] || 'US holiday' : zh;
 function sessions(sym, now){
   const out = [], base = dayOf(now, NY);
   for (let i = -2; i <= 12; i++){
@@ -1012,13 +1439,13 @@ function drawDial(now){
 /* 现在开着哪个盘（亚洲按马来西亚早上 8 点到下午 3 点；伦敦、美股按当地开盘时间） */
 function openSessions(now){
   const out = [], d = dayOf(now, MYT), wd = weekdayOf(d);
-  if (wd !== 0 && wd !== 6 && now >= wall(d, '08:00', MYT) && now < wall(d, '15:00', MYT)) out.push('亚洲');
-  for (const [name, tz, a, b] of [['伦敦', LON, '08:00', '16:30'], ['美股', NY, '09:30', '16:00']]){ const s = cashSession(tz, a, b, now); if (s && s.live) out.push(name); }
+  if (wd !== 0 && wd !== 6 && now >= wall(d, '08:00', MYT) && now < wall(d, '15:00', MYT)) out.push(T('亚洲', 'Asia'));
+  for (const [name, tz, a, b] of [[T('伦敦', 'London'), LON, '08:00', '16:30'], [T('美股', 'US'), NY, '09:30', '16:00']]){ const s = cashSession(tz, a, b, now); if (s && s.live) out.push(name); }
   return out;
 }
 function drawChip(now, gold){
   const list = gold.open ? openSessions(now) : [];
-  const text = !gold.open ? '休市中' : list.length ? list.join(' · ') + '盘' : '盘间时段';
+  const text = !gold.open ? T('休市中', 'Closed') : list.length ? list.join(' · ') + T('盘', '') : T('盘间时段', 'Off-session');
   const el = $('#sess-now'); if (el.textContent !== text) el.textContent = text;
   $('#sess-dot').className = !gold.open ? 'off' : list.length ? 'live' : 'quiet';
 }
@@ -1030,29 +1457,53 @@ function drawMarkets(){
   const both = {NAS100: marketState('NAS100', now), XAUUSD: marketState('XAUUSD', now)};
   drawChip(now, both.XAUUSD);
   const soonClose = Object.values(both).some(m => m.open && m.cur.close - now < 3600000);
-  if (curTab === 'market'){
+  if (isShown('market')){
     const tg = $('#mksym');
     if (!tg.children.length){ tg.innerHTML = ['NAS100', 'XAUUSD'].map(s => `<button data-m="${s}"><i></i>${s}</button>`).join(''); $$('#mksym button').forEach(b => b.onclick = () => { MSYM = b.dataset.m; store.set('ml_msym', MSYM); dialKey = ''; drawMarkets(); }); }
     $$('#mksym button').forEach(b => { b.classList.toggle('on', b.dataset.m === MSYM); b.querySelector('i').className = both[b.dataset.m].open ? 'live' : ''; });
     const m = both[MSYM]; drawDial(now);
     if (m.open){
       const c = m.cur, soon = c.close - now < 3600000;
-      $('#mk-state').textContent = soon ? '快收市了' : '开市中'; $('#mk-state').className = 'tag' + (soon ? ' red' : '');
+      $('#mk-state').textContent = soon ? T('快收市了', 'Closing soon') : T('开市中', 'Open'); $('#mk-state').className = 'tag' + (soon ? ' red' : '');
       $('#mk-count').textContent = clockLeft(c.close - now);
-      $('#mk-label').textContent = '后' + (m.kind === 'weekend' ? '周末收市' : c.hol ? `提早暂停（${c.hol}）` : '每日暂停');
+      $('#mk-label').textContent = m.kind === 'weekend' ? T('后周末收市', 'until weekend close') : c.hol ? T(`后提早暂停（${c.hol}）`, `until early close (${holName(c.hol)})`) : T('后每日暂停', 'until daily break');
       $('#mk-at').textContent = `${dayZh(c.close)} ${hm12(c.close)}`;
     } else {
-      $('#mk-state').textContent = '休市中'; $('#mk-state').className = 'tag off';
+      $('#mk-state').textContent = T('休市中', 'Closed'); $('#mk-state').className = 'tag off';
       $('#mk-count').textContent = m.next ? clockLeft(m.next.open - now) : '—';
-      $('#mk-label').textContent = '后开市'; $('#mk-at').textContent = m.next ? `${dayZh(m.next.open)} ${hm12(m.next.open)}` : '';
+      $('#mk-label').textContent = T('后开市', 'until open'); $('#mk-at').textContent = m.next ? `${dayZh(m.next.open)} ${hm12(m.next.open)}` : '';
     }
-    $('#sess').innerHTML = [['伦敦', cashSession(LON, '08:00', '16:30', now)], ['美股', cashSession(NY, '09:30', '16:00', now)]].map(([n, s]) => !s ? '' : s.live
-      ? `<div class="live"><small>${n}时段进行中 · ${hm12(s.c)} 结束</small><b>${clockLeft(s.c - now)}</b><u style="width:${Math.round((now - s.o) / (s.c - s.o) * 100)}%"></u></div>`
-      : `<div><small>${n}开盘 · ${dayZh(s.o)} ${hm12(s.o)}</small><b>${clockLeft(s.o - now)}</b></div>`).join('');
+    $('#sess').innerHTML = [[T('伦敦', 'London'), cashSession(LON, '08:00', '16:30', now)], [T('美股', 'US'), cashSession(NY, '09:30', '16:00', now)]].map(([n, s]) => !s ? '' : s.live
+      ? `<div class="live"><small>${T(`${n}时段进行中 · ${hm12(s.c)} 结束`, `${n} live · ends ${hm12(s.c)}`)}</small><b>${clockLeft(s.c - now)}</b><u style="width:${Math.round((now - s.o) / (s.c - s.o) * 100)}%"></u></div>`
+      : `<div><small>${T(`${n}开盘`, `${n} opens`)} · ${dayZh(s.o)} ${hm12(s.o)}</small><b>${clockLeft(s.o - now)}</b></div>`).join('');
     drawNextNews(now);
+    if (WIDE.matches) drawHours(now);
   }
   const hot = hotNews(now);
   badge('market', hot ? '!' : soonClose ? '!' : '', true);
+  if (WIDE.matches) drawStrip(now, both);
+}
+/* 电脑版：下一个交易日各市场几点开几点关（马来西亚时间，夏令时和提早收市自动算） */
+function drawHours(now){
+  const span = (o, c) => `${hm12(o)} – ${hm12(c)}`, d = dayOf(now, MYT);
+  const rows = [[T('亚洲盘', 'Asia'), span(wall(d, '08:00', MYT), wall(d, '15:00', MYT)), T('大约时间', 'approx.')]];
+  for (const [n, tz, a, b] of [[T('伦敦盘', 'London'), LON, '08:00', '16:30'], [T('美股', 'US stocks'), NY, '09:30', '16:00']]){ const s = cashSession(tz, a, b, now); if (s) rows.push([n, span(s.o, s.c), s.live ? T('进行中', 'Live') : dayZh(s.o)]); }
+  for (const sym of ['NAS100', 'XAUUSD']){ const m = marketState(sym, now), s = m.cur || m.next; if (s) rows.push([sym, span(s.open, s.close), m.open ? T('开市中', 'Open') : T(dayZh(s.open) + '开', 'Opens ' + dayZh(s.open))]); }
+  const html = `<div class="px cy">${T('开收市时间 · 马来西亚', 'Trading hours · Malaysia time')}</div>${rows.map(r => `<div class="hrow"><b>${r[0]}</b><span>${r[1]}</span><small>${esc(r[2])}</small></div>`).join('')}`;
+  const box = $('#hours'); if (box.dataset.h !== html){ box.dataset.h = html; box.innerHTML = html; }
+}
+/* 电脑版底部状态栏：在任何一页都看到开收市和下一条新闻 */
+function drawStrip(now, both){
+  for (const [sym, id, name] of [['NAS100', 'st-nas', T('纳指 NAS100', 'NAS100')], ['XAUUSD', 'st-xau', T('黄金 XAUUSD', 'Gold XAUUSD')]]){
+    const m = both[sym], t = m.open ? m.cur.close : m.next ? m.next.open : 0;
+    $('#' + id + '-l').textContent = `${name} · ${!m.open ? T('距离开市', 'opens in') : m.kind === 'weekend' ? T('距离周末收市', 'weekend close in') : T('距离暂停', 'break in')}`;
+    $('#' + id).textContent = t ? clockLeft(t - now) : '—';
+    $('#' + id).parentElement.className = m.open ? (t - now < 3600000 ? 'hot' : '') : 'shut';
+  }
+  const stale = newsStale(now), e = stale ? null : hotNews(now) || allNews().find(x => x.ts > now && x.impact !== 'Holiday' && x.country === 'USD');
+  $('#st-news-box').className = 'nw' + (stale || hotNews(now) ? ' hot' : '');
+  $('#st-news-l').textContent = e ? (e.ts > now ? T(`下一条美元新闻 · 还有 ${left(e.ts - now)}`, `Next USD news · in ${left(e.ts - now)}`) : T('刚公布', 'Just released')) : T('新闻', 'News');
+  $('#st-news').textContent = stale ? T('资料过期，请看 ForexFactory', 'Data is old. Check ForexFactory') : e ? `${hm12(e.ts)} ${newsName(e)}` : T('本周后面没有美元新闻', 'No more USD news this week');
 }
 
 /* ---------- 新闻 ---------- */
@@ -1062,23 +1513,23 @@ const ZH_NEWS = {'non-farm employment change': '非农就业人数', 'unemployme
   'cpi m/m': 'CPI 通胀（月）', 'cpi y/y': 'CPI 通胀（年）', 'core cpi m/m': '核心 CPI', 'ppi m/m': 'PPI', 'core ppi m/m': '核心 PPI', 'core pce price index m/m': '核心 PCE', 'retail sales m/m': '零售销售', 'core retail sales m/m': '核心零售销售',
   'ism manufacturing pmi': 'ISM 制造业 PMI', 'ism services pmi': 'ISM 服务业 PMI', 'federal funds rate': '美联储利率决议', 'fomc statement': 'FOMC 声明', 'fomc press conference': '美联储记者会', 'fomc meeting minutes': 'FOMC 会议纪要', 'fed chair powell speaks': '美联储主席讲话',
   'cb consumer confidence': '消费者信心', 'prelim uom consumer sentiment': '密歇根信心初值', 'prelim uom inflation expectations': '密歇根通胀预期', 'crude oil inventories': '原油库存', 'advance gdp q/q': 'GDP 首次估值', 'prelim gdp q/q': 'GDP 第二次估值'};
-const newsName = e => ZH_NEWS[String(e.title).toLowerCase()] || e.title;
+const newsName = e => EN ? e.title : ZH_NEWS[String(e.title).toLowerCase()] || e.title;
 const allNews = () => !NEWS ? [] : NEWS.events.filter(e => ['High', 'Medium', 'Holiday'].includes(e.impact)).map(e => ({...e, ts: Date.parse(e.date)})).filter(e => isFinite(e.ts)).sort((a, b) => a.ts - b.ts);
 function newsStale(now){ const a = allNews(); return !NEWS || !((now - Date.parse(NEWS.fetched)) / 3600000 < 30) || !a.length || a[a.length - 1].ts < now; }
 const hotNews = now => allNews().find(e => e.country === 'USD' && e.impact === 'High' && e.ts > now - 15 * 60000 && e.ts < now + 3600000);
 function drawNextNews(now){
   const box = $('#nextnews');
-  if (newsStale(now)){ box.className = 'nextnews cut hot'; box.innerHTML = `<div><h4>${NEWS ? '新闻资料过期了' : '读不到新闻资料'}</h4><p>下面可能不完整，请自己看 ForexFactory。</p></div>`; return; }
+  if (newsStale(now)){ box.className = 'nextnews cut hot'; box.innerHTML = `<div><h4>${NEWS ? T('新闻资料过期了', 'News data is out of date') : T('读不到新闻资料', 'Could not load news')}</h4><p>${T('下面可能不完整，请自己看 ForexFactory。', 'The list may be incomplete. Check ForexFactory yourself.')}</p></div>`; return; }
   const e = hotNews(now) || allNews().find(x => x.ts > now && x.impact !== 'Holiday' && (NF.cur === 'all' || x.country === 'USD'));
-  if (!e){ box.className = 'nextnews cut'; box.innerHTML = '<div><h4>这周后面没有符合的新闻了</h4><p>只看得到本周的日历。</p></div>'; return; }
+  if (!e){ box.className = 'nextnews cut'; box.innerHTML = `<div><h4>${T('这周后面没有符合的新闻了', 'No more matching news this week')}</h4><p>${T('只看得到本周的日历。', 'Only this week is available.')}</p></div>`; return; }
   const ms = e.ts - now, hot = e.country === 'USD' && e.impact === 'High' && ms < 3600000, frac = Math.max(0, Math.min(1, 1 - ms / 86400000)), mins = Math.max(0, Math.ceil(ms / 60000));
-  const big = ms <= 0 ? '已出' : mins < 100 ? `${mins}<small>分钟</small>` : mins < 48 * 60 ? `${Math.floor(mins / 60)}<small>小时${mins % 60}分</small>` : `${Math.floor(mins / 1440)}<small>天</small>`;
+  const big = ms <= 0 ? T('已出', 'Out') : mins < 100 ? `${mins}<small>${T('分钟', 'min')}</small>` : mins < 48 * 60 ? `${Math.floor(mins / 60)}<small>${T(`小时${mins % 60}分`, `h ${mins % 60}m`)}</small>` : `${Math.floor(mins / 1440)}<small>${T('天', 'days')}</small>`;
   box.className = 'nextnews cut' + (hot ? ' hot' : '');
-  const html = `<div class="nring"><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="30"/><circle class="f" cx="35" cy="35" r="30" style="stroke-dashoffset:${(188.5 * (1 - frac)).toFixed(1)}"/></svg><b>${big}</b></div><div><span class="px ${e.impact === 'High' ? '' : 'dim'}" style="${e.impact === 'High' ? 'color:var(--alert)' : ''}">${hot ? (ms > 0 ? '先不要急着进场' : '刚公布') : e.impact === 'High' ? '下一条 · 红色' : '下一条 · 中影响'}</span><h4>${esc(e.country)} ${esc(newsName(e))}</h4><p>${dayZh(e.ts)} ${hm12(e.ts)}${e.forecast || e.previous ? ` · 预期 ${esc(e.forecast || '—')} · 前值 ${esc(e.previous || '—')}` : ''}</p></div>`;
+  const html = `<div class="nring"><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="30"/><circle class="f" cx="35" cy="35" r="30" style="stroke-dashoffset:${(188.5 * (1 - frac)).toFixed(1)}"/></svg><b>${big}</b></div><div><span class="px ${e.impact === 'High' ? '' : 'dim'}" style="${e.impact === 'High' ? 'color:var(--alert)' : ''}">${hot ? (ms > 0 ? T('先不要急着进场', 'Hold your entry') : T('刚公布', 'Just released')) : e.impact === 'High' ? T('下一条 · 红色', 'Next · high impact') : T('下一条 · 中影响', 'Next · medium')}</span><h4>${esc(e.country)} ${esc(newsName(e))}</h4><p>${dayZh(e.ts)} ${hm12(e.ts)}${e.forecast || e.previous ? ` · ${T('预期', 'Forecast')} ${esc(e.forecast || '—')} · ${T('前值', 'Previous')} ${esc(e.previous || '—')}` : ''}</p></div>`;
   if (box.dataset.h !== html){ box.dataset.h = html; box.innerHTML = html; }
 }
 function drawNews(){
-  const opt = [['cur', 'USD', '美元'], ['cur', 'all', '全部货币'], ['range', '24', '24 小时'], ['range', 'week', '整周']];
+  const opt = [['cur', 'USD', T('美元', 'USD')], ['cur', 'all', T('全部货币', 'All')], ['range', '24', T('24 小时', '24 hours')], ['range', 'week', T('整周', 'Week')]];
   $('#nfil').innerHTML = opt.map(o => `<button class="${NF[o[0]] === o[1] ? 'on' : ''}" data-k="${o[0]}" data-v="${o[1]}">${o[2]}</button>`).join('');
   $$('#nfil button').forEach(b => b.onclick = () => { NF[b.dataset.k] = b.dataset.v; store.set('ml_nf', NF); drawNews(); $('#nextnews').dataset.h = ''; drawMarkets(); });
   if (!NEWS){ $('#news').innerHTML = ''; $('#ninfo').textContent = ''; return; }
@@ -1086,9 +1537,10 @@ function drawNews(){
   const nx = rows.find(e => e.ts > now); let day = '';
   $('#news').innerHTML = rows.length ? rows.map(e => {
     const dz = dayZh(e.ts), head = dz !== day ? `<div class="dayh px">${dz}</div>` : ''; day = dz;
-    return `${head}<div class="ev ${esc(e.impact)} ${e.ts < now ? 'past' : ''} ${e === nx ? 'nx' : ''}"><div class="t">${hm12(e.ts)}</div><div class="ln"></div><div class="c"><b>${esc(e.country)}</b> ${esc(newsName(e))}${e.forecast || e.previous ? `<small>预期 ${esc(e.forecast || '—')}　前值 ${esc(e.previous || '—')}</small>` : ''}${e.ts > now && e.ts - now < 86400000 ? `<small>还有 ${left(e.ts - now)}</small>` : ''}</div></div>`;
-  }).join('') : `<p class="fine center">${NF.range === '24' ? '24 小时内没有符合的红色 / 白色新闻。' : '这周没有符合的新闻。'}</p>`;
-  $('#ninfo').textContent = `红点 = 高影响，白点 = 中影响。ForexFactory 每周日历，更新于 ${dayZh(Date.parse(NEWS.fetched))} ${hm12(Date.parse(NEWS.fetched))}。只有本周的。`;
+    return `${head}<div class="ev ${esc(e.impact)} ${e.ts < now ? 'past' : ''} ${e === nx ? 'nx' : ''}"><div class="t">${hm12(e.ts)}</div><div class="ln"></div><div class="c"><b>${esc(e.country)}</b> ${esc(newsName(e))}${e.forecast || e.previous ? `<small>${T('预期', 'Forecast')} ${esc(e.forecast || '—')}　${T('前值', 'Previous')} ${esc(e.previous || '—')}</small>` : ''}${e.ts > now && e.ts - now < 86400000 ? `<small>${T('还有', 'In')} ${left(e.ts - now)}</small>` : ''}</div></div>`;
+  }).join('') : `<p class="fine center">${NF.range === '24' ? T('24 小时内没有符合的红色 / 白色新闻。', 'No high or medium news in the next 24 hours.') : T('这周没有符合的新闻。', 'No matching news this week.')}</p>`;
+  const at = `${dayZh(Date.parse(NEWS.fetched))} ${hm12(Date.parse(NEWS.fetched))}`;
+  $('#ninfo').textContent = T(`红点 = 高影响，白点 = 中影响。ForexFactory 每周日历，更新于 ${at}。只有本周的。`, `Red = high impact, white = medium. ForexFactory weekly calendar, updated ${at}. This week only.`);
 }
 async function loadNews(){
   try { const r = await fetch('news.json?t=' + Math.floor(Date.now() / 600000)); if (!r.ok) throw 0; NEWS = await r.json(); } catch (e) {}
@@ -1099,7 +1551,7 @@ onTab.market = () => { dialKey = ''; $('#nextnews').dataset.h = ''; drawNews(); 
   HOL = {"2026-01-01":{"zh":"元旦","NAS100":"closed","XAUUSD":"closed"},"2026-01-19":{"zh":"马丁路德金日","NAS100":"13:00","XAUUSD":"13:45"},"2026-02-16":{"zh":"总统日","NAS100":"13:00","XAUUSD":"14:30"},"2026-04-03":{"zh":"耶稣受难日","NAS100":"closed","XAUUSD":"closed"},"2026-05-25":{"zh":"阵亡将士纪念日","NAS100":"13:00","XAUUSD":"14:30"},"2026-06-19":{"zh":"六月节（解放日）","NAS100":"13:00","XAUUSD":"14:30"},"2026-07-03":{"zh":"美国独立日","NAS100":"13:00","XAUUSD":"13:45"},"2026-09-07":{"zh":"劳动节","NAS100":"13:00","XAUUSD":"14:30"},"2026-11-26":{"zh":"感恩节","NAS100":"13:00","XAUUSD":"14:30"},"2026-11-27":{"zh":"感恩节隔天","NAS100":"13:15","XAUUSD":"13:45"},"2026-12-24":{"zh":"平安夜","NAS100":"13:15","XAUUSD":"13:45"},"2026-12-25":{"zh":"圣诞节","NAS100":"closed","XAUUSD":"closed"},"2027-01-01":{"zh":"元旦","NAS100":"closed","XAUUSD":"closed"},"2027-01-18":{"zh":"马丁路德金日","NAS100":"13:00","XAUUSD":"13:45"},"2027-02-15":{"zh":"总统日","NAS100":"13:00","XAUUSD":"14:30"},"2027-03-26":{"zh":"耶稣受难日","NAS100":"closed","XAUUSD":"closed"},"2027-05-31":{"zh":"阵亡将士纪念日","NAS100":"13:00","XAUUSD":"14:30"},"2027-06-18":{"zh":"六月节（解放日）","NAS100":"13:00","XAUUSD":"14:30"},"2027-07-05":{"zh":"美国独立日","NAS100":"13:00","XAUUSD":"13:45"},"2027-09-06":{"zh":"劳动节","NAS100":"13:00","XAUUSD":"14:30"},"2027-11-25":{"zh":"感恩节","NAS100":"13:00","XAUUSD":"14:30"},"2027-11-26":{"zh":"感恩节隔天","NAS100":"13:15","XAUUSD":"13:45"},"2027-12-24":{"zh":"圣诞节","NAS100":"closed","XAUUSD":"closed"},"2028-01-17":{"zh":"马丁路德金日","NAS100":"13:00","XAUUSD":"13:45"},"2028-02-21":{"zh":"总统日","NAS100":"13:00","XAUUSD":"14:30"},"2028-04-14":{"zh":"耶稣受难日","NAS100":"closed","XAUUSD":"closed"},"2028-05-29":{"zh":"阵亡将士纪念日","NAS100":"13:00","XAUUSD":"14:30"},"2028-06-19":{"zh":"六月节（解放日）","NAS100":"13:00","XAUUSD":"14:30"},"2028-07-03":{"zh":"独立日前一天","NAS100":"13:15","XAUUSD":null},"2028-07-04":{"zh":"美国独立日","NAS100":"13:00","XAUUSD":"13:45"},"2028-09-04":{"zh":"劳动节","NAS100":"13:00","XAUUSD":"14:30"},"2028-11-23":{"zh":"感恩节","NAS100":"13:00","XAUUSD":"14:30"},"2028-11-24":{"zh":"感恩节隔天","NAS100":"13:15","XAUUSD":"13:45"},"2028-12-25":{"zh":"圣诞节","NAS100":"closed","XAUUSD":"closed"}};
   dialKey = ''; drawMarkets(); setInterval(() => { if (!document.hidden) drawMarkets(); }, 1000);
 })();
-loadNews(); setInterval(loadNews, 10 * 60000); setInterval(() => { if (!document.hidden && curTab === 'market') drawNews(); }, 60000);
+loadNews(); setInterval(loadNews, 10 * 60000); setInterval(() => { if (!document.hidden && isShown('market')) drawNews(); }, 60000);
 </script>
 <script>
 /* 进场前检查清单（一步一步）。选项、权重、打分和原来的 EMER MACD 网站一样；同一网址改过的选项会沿用。 */
@@ -1112,6 +1564,16 @@ loadNews(); setInterval(loadNews, 10 * 60000); setInterval(() => { if (!document
   const TF_COUNT_THRESHOLD = 3, TF_COUNT_BONUS = 3, CONFLUENCE_BIG_BONUS = 2, TRIPLE_BONUS_WEIGHT = 10, TRIPLE_BONUS_IDS = ['zeroenergy'];
   const CONFLUENCE_OPTS = [{id: 'yes', label: '有', w: 10}, {id: 'no', label: '没有', w: -5}];
   const o = (id, label, w) => ({id, label, w});
+  /* 英文版：只换显示的文字，选项和分数不变（自己改过的选项照原样显示） */
+  const CK_EN = {'大时间': 'High TF', '中时间': 'Mid TF', '小时间': 'Low TF', '有': 'Yes', '没有': 'No', '潜在': 'Potential',
+    '零轴状态': 'Zero line', '靠近零轴': 'Near zero line', '零轴有效支撑': 'Zero line holds', '零轴反弹 + 能量柱': 'Zero bounce + histogram', '零轴无效': 'Zero line invalid', '零轴有距离': 'Far from zero line',
+    'EMA52状态': 'EMA52', '靠近EMA52': 'Near EMA52', 'EMA52有效支撑': 'EMA52 holds', 'EMA52无效': 'EMA52 invalid', 'EMA52有距离': 'Far from EMA52',
+    '单位调整之间背离': 'Divergence between adjustments', '完美走势，中间有回零轴，中间没有距离': 'Clean move: returns to zero line, no gap',
+    '单位调整之内背离': 'Divergence within adjustment', '不是完美走势，中间还有距离，没回零轴继续拉': 'Not clean: gap left, continues without returning to zero',
+    '零轴隐形': 'Hidden at zero line', '主拉升级别出现隐形 + 分时级别反弹出能力柱': 'Hidden on main TF + histogram bounce on low TF',
+    '支撑 / 阻力（SNR）': 'Support / Resistance (SNR)', '4H支撑或阻力位': '4H support or resistance', '1D支撑或阻力位': '1D support or resistance', '无支撑或阻力位': 'No support or resistance',
+    '新闻影响（请避开新闻）': 'News (avoid it)', '无重大新闻': 'No major news', '一般新闻': 'Normal news', '中影响新闻': 'Medium-impact news', '高影响新闻 CPI / NFP / FOMC': 'High impact: CPI / NFP / FOMC'};
+  const tr = s => EN ? CK_EN[s] || s : s;
   let DIMS = [
     {name: '零轴状态', adv: [o('nearzero', '靠近零轴', 3), o('zerosupport', '零轴有效支撑', 6), o('zeroenergy', '零轴反弹 + 能量柱', 10), o('zeroinvalid', '零轴无效', 6)], dis: [o('zerodistance', '零轴有距离', -6)]},
     {name: 'EMA52状态', adv: [o('nearema52', '靠近EMA52', 3), o('ema52support', 'EMA52有效支撑', 6), o('ema52invalid', 'EMA52无效', 6)], dis: [o('ema52distance', 'EMA52有距离', -6)]},
@@ -1134,30 +1596,30 @@ loadNews(); setInterval(loadNews, 10 * 60000); setInterval(() => { if (!document
   let S = blank(), step = 0, lastScore = 0, lastLevel = 'WEAK';
   const draft = store.get('ml_ck', null);
   if (draft && draft.t > Date.now() - 12 * 3600000 && draft.s && draft.s.tf){ S = {...blank(), ...draft.s}; TF_GROUPS.forEach(g => S.tf[g.key] = {...blank().tf[g.key], ...(draft.s.tf[g.key] || {})}); }
-  const STEPS = ['基础', '大时间', '中时间', '小时间', '结果'];
+  const STEPS = [T('基础', 'Basics'), tr('大时间'), tr('中时间'), tr('小时间'), T('结果', 'Result')];
 
   const bigAdjust = (w, k) => (k !== 'big' || w === 0) ? w : Math.round((w > 0 ? w + .5 : w - .5) * 100) / 100;
   const confW = (id, k) => { const c = CONFLUENCE_OPTS.find(x => x.id === id); return !c ? 0 : (k === 'big' && id === 'yes') ? c.w + CONFLUENCE_BIG_BONUS : c.w; };
   const sign = w => (w > 0 ? '+' : '') + w + '%';
   const picked = (k, isAdv) => (isAdv ? ADV : DIS).filter(x => Object.values(S.tf[k].pick).includes((isAdv ? 'a:' : 'd:') + x.id));
-  const dimName = d => !d.dynamicName ? d.name : S.direction === 'short' ? '出现上涨零轴隐形' : S.direction === 'long' ? '出现下跌零轴隐形' : '零轴隐形（请先选方向）';
+  const dimName = d => !d.dynamicName ? tr(d.name) : S.direction === 'short' ? T('出现上涨零轴隐形', 'Bullish hidden at zero line') : S.direction === 'long' ? T('出现下跌零轴隐形', 'Bearish hidden at zero line') : T('零轴隐形（请先选方向）', 'Hidden at zero line (pick direction first)');
 
   function breakdown(){
     const rows = [], sums = {};
     for (const [key, , opts] of SINGLE){
       const v = opts.find(x => x[0] === S[key]); if (!v) continue;
-      rows.push({label: (key === 'session' ? 'Session: ' : key === 'news' ? '新闻: ' : '') + v[1], w: v[2]});
+      rows.push({label: (key === 'session' ? 'Session: ' : key === 'news' ? T('新闻: ', 'News: ') : '') + tr(v[1]), w: v[2]});
     }
     const triple = [];
     for (const g of TF_GROUPS){
       const t = S.tf[g.key]; let sum = 0, bonus = false;
-      if (t.tfs.length >= TF_COUNT_THRESHOLD){ rows.push({label: `${g.name}: 已选 ${t.tfs.length} 个级别`, w: TF_COUNT_BONUS}); sum += TF_COUNT_BONUS; }
-      if (t.confluence){ const w = confW(t.confluence, g.key); rows.push({label: `${g.name}两个时间配合: ${(CONFLUENCE_OPTS.find(x => x.id === t.confluence) || {}).label}`, w}); sum += w; }
-      for (const x of picked(g.key, true)){ const w = bigAdjust(x.w, g.key); rows.push({label: `${g.name}优势: ${x.label}`, w}); sum += w; if (TRIPLE_BONUS_IDS.includes(x.id)) bonus = true; }
-      for (const x of picked(g.key, false)){ const w = bigAdjust(x.w, g.key); rows.push({label: `${g.name}劣势: ${x.label}`, w}); sum += w; }
+      if (t.tfs.length >= TF_COUNT_THRESHOLD){ rows.push({label: T(`${g.name}: 已选 ${t.tfs.length} 个级别`, `${tr(g.name)}: ${t.tfs.length} timeframes picked`), w: TF_COUNT_BONUS}); sum += TF_COUNT_BONUS; }
+      if (t.confluence){ const w = confW(t.confluence, g.key); const cl = tr((CONFLUENCE_OPTS.find(x => x.id === t.confluence) || {}).label); rows.push({label: T(`${g.name}两个时间配合: ${cl}`, `${tr(g.name)} two-TF confluence: ${cl}`), w}); sum += w; }
+      for (const x of picked(g.key, true)){ const w = bigAdjust(x.w, g.key); rows.push({label: T(`${g.name}优势: ${x.label}`, `${tr(g.name)} plus: ${tr(x.label)}`), w}); sum += w; if (TRIPLE_BONUS_IDS.includes(x.id)) bonus = true; }
+      for (const x of picked(g.key, false)){ const w = bigAdjust(x.w, g.key); rows.push({label: T(`${g.name}劣势: ${x.label}`, `${tr(g.name)} minus: ${tr(x.label)}`), w}); sum += w; }
       triple.push(bonus); sums[g.key] = sum;
     }
-    if (triple.every(Boolean)){ rows.push({label: '大 + 中 + 小时间三重共振（零轴反弹 + 能量柱）', w: TRIPLE_BONUS_WEIGHT}); TF_GROUPS.forEach(g => sums[g.key] += TRIPLE_BONUS_WEIGHT / TF_GROUPS.length); }
+    if (triple.every(Boolean)){ rows.push({label: T('大 + 中 + 小时间三重共振（零轴反弹 + 能量柱）', 'Triple confluence across High + Mid + Low TF (zero bounce + histogram)'), w: TRIPLE_BONUS_WEIGHT}); TF_GROUPS.forEach(g => sums[g.key] += TRIPLE_BONUS_WEIGHT / TF_GROUPS.length); }
     const score = Math.max(0, Math.min(100, rows.reduce((a, r) => a + r.w, 0)));
     return {rows, sums, score};
   }
@@ -1181,47 +1643,72 @@ loadNews(); setInterval(loadNews, 10 * 60000); setInterval(() => { if (!document
     $('#scorebar').style.setProperty('--lv', color);
     $('#ringf').style.strokeDashoffset = 263.9 * (1 - score / 100);
     countTo(score); $('#verdict').textContent = lv;
-    $('#mini3').innerHTML = TF_GROUPS.map(g => { const max = TF_COUNT_BONUS + 10 + ADV.reduce((a, x) => a + Math.max(0, bigAdjust(x.w, g.key)), 0), v = sums[g.key]; return `<div>${g.name} ${Math.round(v)}%<s><i class="${v < 0 ? 'neg' : ''}" style="width:${Math.min(100, Math.abs(v) / max * 100)}%"></i></s></div>`; }).join('');
+    $('#mini3').innerHTML = TF_GROUPS.map(g => { const max = TF_COUNT_BONUS + 10 + ADV.reduce((a, x) => a + Math.max(0, bigAdjust(x.w, g.key)), 0), v = sums[g.key]; return `<div>${tr(g.name)} ${Math.round(v)}%<s><i class="${v < 0 ? 'neg' : ''}" style="width:${Math.min(100, Math.abs(v) / max * 100)}%"></i></s></div>`; }).join('');
     const delta = Math.round((score - lastScore) * 10) / 10;
     if (animateDelta && delta){
       const f = document.createElement('div'); f.className = 'float' + (delta < 0 ? ' neg' : ''); f.textContent = sign(delta); $('#floats').appendChild(f); setTimeout(() => f.remove(), 1000);
       const r = $('#ring'); r.classList.remove('bump'); r.offsetWidth; r.classList.add('bump');
       if (delta < 0) FX.bad();
-      if (lv === 'STRONG' && lastLevel !== 'STRONG'){ FX.good(); const b = r.getBoundingClientRect(); FX.burst(b.x + b.width / 2, b.y + b.height / 2); toast('清单到 STRONG 了。进场前还是要确认风险。'); }
+      if (lv === 'STRONG' && lastLevel !== 'STRONG'){ FX.good(); const b = r.getBoundingClientRect(); FX.burst(b.x + b.width / 2, b.y + b.height / 2); toast(T('清单到 STRONG 了。进场前还是要确认风险。', 'Checklist reached STRONG. Still confirm your risk before entry.')); }
     }
     lastScore = score; lastLevel = lv;
     badge('check', score ? String(Math.round(score)) : '', score > 0 && score < 45);
   }
   function drawSteps(){
-    $('#steps').innerHTML = STEPS.map((n, i) => `<button class="${i === step ? 'on' : ''} ${stepDone(i) ? 'done' : ''}" data-i="${i}"><i>${stepDone(i) ? '✓' : '0' + (i + 1)}</i>${n}</button>`).join('');
+    if (WIDE.matches){                                  // 电脑版只分两页：基础条件 / 三个时间级别
+      const n = [1, 2, 3].filter(stepDone).length;
+      $('#steps').innerHTML = `<button class="${step === 0 ? 'on' : ''}" data-i="0">${T('基础条件', 'Basics')}${stepDone(0) ? '<em>✓</em>' : ''}</button><button class="${step ? 'on' : ''}" data-i="1">${T('大 · 中 · 小时间', 'High · Mid · Low TF')}<em>${n}/3</em></button>`;
+    } else $('#steps').innerHTML = STEPS.map((n, i) => `<button class="${i === step ? 'on' : ''} ${stepDone(i) ? 'done' : ''}" data-i="${i}"><i>${stepDone(i) ? '✓' : '0' + (i + 1)}</i>${n}</button>`).join('');
     $$('#steps button').forEach(b => b.onclick = () => goStep(+b.dataset.i));
     $$('#dirs button').forEach(b => { b.classList.toggle('on', b.dataset.dir === S.direction); b.setAttribute('aria-pressed', b.dataset.dir === S.direction); });
     document.body.classList.toggle('short', S.direction === 'short');
     $('#prev').style.visibility = step ? '' : 'hidden';
-    $('#next').textContent = step === 4 ? '去算手数 →' : step === 3 ? '看结果 →' : `下一步：${STEPS[step + 1]} →`;
+    $('#next').textContent = step === 4 ? T('去算手数 →', 'Go to lot size →') : step === 3 ? T('看结果 →', 'See result →') : T(`下一步：${STEPS[step + 1]} →`, `Next: ${STEPS[step + 1]} →`);
   }
-  const opt = (on, attrs, text, w) => `<button class="opt ${w < 0 ? 'bad' : ''} ${on ? 'on' : ''}" aria-pressed="${on}" ${attrs}><span>${esc(text)}</span><em>${sign(w)}</em></button>`;
+  const opt = (on, attrs, text, w) => `<button class="opt ${w < 0 ? 'bad' : ''} ${on ? 'on' : ''}" aria-pressed="${on}" ${attrs}><span>${esc(tr(text))}</span><em>${sign(w)}</em></button>`;
+  const basicHTML = () => SINGLE.map(([key, title, opts]) => `<div class="q"><h4>${tr(title)}</h4><div class="opts ${key === 'rr' || key === 'session' ? 'col2' : ''}">${opts.map(v => opt(S[key] === v[0], `data-one="${key}" data-v="${v[0]}"`, v[1], v[2])).join('')}</div></div>`).join('');
+  const tfHTML = g => {
+    const t = S.tf[g.key];
+    return `<div class="q"><h4>${T(`目前${g.name} MACD 级别`, `${tr(g.name)} MACD timeframes`)}<small>${T(`选 3 个以上 +${TF_COUNT_BONUS}%（现在 ${t.tfs.length} 个）`, `Pick 3 or more for +${TF_COUNT_BONUS}% (now ${t.tfs.length})`)}</small></h4><div class="tfs">${g.tfs.map(v => `<button class="${t.tfs.includes(v) ? 'on' : ''}" aria-pressed="${t.tfs.includes(v)}" data-tf="${g.key}" data-v="${esc(v)}">${esc(v)}</button>`).join('')}</div></div>
+        <div class="q"><h4>${T(`是否有两个${g.name}配合`, `Two ${tr(g.name)} timeframes agree?`)}</h4><div class="opts col2">${CONFLUENCE_OPTS.map(c => opt(t.confluence === c.id, `data-conf="${g.key}" data-v="${c.id}"`, c.label, confW(c.id, g.key))).join('')}</div></div>
+        ${DIMS.map((d, i) => `<div class="q"><h4>${esc(dimName(d))}${d.hint ? `<small>${esc(tr(d.hint))}</small>` : ''}</h4><div class="opts col2">${d.adv.map(x => opt(t.pick[i] === 'a:' + x.id, `data-pick="${g.key}" data-row="${i}" data-v="a:${esc(x.id)}"`, x.label, bigAdjust(x.w, g.key))).join('')}${d.dis.map(x => opt(t.pick[i] === 'd:' + x.id, `data-pick="${g.key}" data-row="${i}" data-v="d:${esc(x.id)}"`, x.label, bigAdjust(x.w, g.key))).join('')}</div></div>`).join('')}`;
+  };
+  function resultHTML(){
+    const {rows, score} = breakdown(), c = common(), miss = [!S.direction && T('方向', 'direction'), !stepDone(0) && T('基础条件', 'basics'), ...TF_GROUPS.map((g, i) => !stepDone(i + 1) && tr(g.name))].filter(Boolean);
+    return `<div class="res">${miss.length ? `<div class="banner">${T('还没选完：', 'Not finished: ')}${miss.join(T('、', ', '))}</div>` : ''}
+        <div class="q"><h4>${T('大中小时间共同 setup', 'Setup shared by all three')}</h4><div class="chiprow">${c.length ? c.map(x => `<span class="tag ${x.good ? '' : 'red'}">${esc(tr(x.label))}</span>`).join('') : `<span class="dim">${T('暂时没有', 'None yet')}</span>`}</div></div>
+        <div class="q grow"><h4>${T('加分和扣分', 'Points')}（${Math.round(score)}%）</h4><div class="reslist">${rows.length ? [...rows].sort((a, b) => a.w - b.w).map(r => `<div><span>${esc(r.label)}</span><b class="${r.w >= 0 ? 'pos' : 'neg'}">${sign(r.w)}</b></div>`).join('') : `<div><span>${T('还没选任何条件', 'Nothing selected yet')}</span></div>`}</div></div>
+        <div class="stepnav"><button id="resetck">${T('清空', 'Reset')}</button><button id="copyck" class="btn">${T('复制结果', 'Copy result')}</button></div></div>`;
+  }
+  function bindResult(){
+    const r = $('#resetck'), c = $('#copyck'); if (!r || !c) return;
+    r.onclick = () => { if (!confirm(T('清空整张清单？', 'Reset the whole checklist?'))) return; S = blank(); store.set('ml_ck', null); lastScore = 0; lastLevel = 'WEAK'; goStep(0); drawScore(false); };
+    c.onclick = () => {
+      const {rows, score} = breakdown(), now = new Date().toLocaleString('en-GB', {timeZone: 'Asia/Kuala_Lumpur', hour12: true});
+      const tfs = TF_GROUPS.map(g => S.tf[g.key].tfs.length ? `${tr(g.name)}: ${S.tf[g.key].tfs.join(', ')}` : '').filter(Boolean);
+      copyText([T(`MagicLot checklist　${now}（马来西亚）`, `MagicLot checklist  ${now} (Malaysia)`), S.direction ? (S.direction === 'long' ? T('做多 LONG', 'LONG') : T('做空 SHORT', 'SHORT')) : T('方向未选', 'No direction'), T(`清单得分：${Math.round(score)}%（不是胜率）`, `Checklist score: ${Math.round(score)}% (not win rate)`), ...tfs, '', ...rows.map(r => `${sign(r.w)}　${r.label}`)].join('\n'), T('清单结果已复制', 'Checklist copied'));
+    };
+  }
+  /* 电脑版：基础条件一页；大中小时间一页三栏并排，同一题横着对齐 */
+  function drawBoard(){
+    const body = $('#stepbody'), top = body.scrollTop;
+    body.innerHTML = step === 0
+      ? `<div class="basics">${basicHTML()}</div><button class="primary" id="totimes">${T('下一页：大 · 中 · 小时间 →', 'Next: High · Mid · Low TF →')}</button>`
+      : `<div class="btimes">${TF_GROUPS.map((g, i) => `<div class="bcol"><h3>${tr(g.name)}${stepDone(i + 1) ? '<em>✓</em>' : ''}</h3>${tfHTML(g)}</div>`).join('')}</div>`;
+    const go = body.querySelector('#totimes'); if (go) go.onclick = () => goStep(1);
+    body.scrollTop = top;
+    const sum = $('#cksum'), old = sum.querySelector('.reslist'), at = old ? old.scrollTop : 0;
+    sum.innerHTML = resultHTML();
+    sum.querySelector('.reslist').scrollTop = at;
+  }
   function drawBody(){
     const body = $('#stepbody');
-    if (step === 0) body.innerHTML = SINGLE.map(([key, title, opts]) => `<div class="q"><h4>${title}</h4><div class="opts ${key === 'rr' || key === 'session' ? 'col2' : ''}">${opts.map(v => opt(S[key] === v[0], `data-one="${key}" data-v="${v[0]}"`, v[1], v[2])).join('')}</div></div>`).join('');
-    else if (step < 4){
-      const g = TF_GROUPS[step - 1], t = S.tf[g.key];
-      body.innerHTML = `<div class="q"><h4>目前${g.name} MACD 级别<small>选 3 个以上 +${TF_COUNT_BONUS}%（现在 ${t.tfs.length} 个）</small></h4><div class="tfs">${g.tfs.map(v => `<button class="${t.tfs.includes(v) ? 'on' : ''}" aria-pressed="${t.tfs.includes(v)}" data-tf="${g.key}" data-v="${esc(v)}">${esc(v)}</button>`).join('')}</div></div>
-        <div class="q"><h4>是否有两个${g.name}配合</h4><div class="opts col2">${CONFLUENCE_OPTS.map(c => opt(t.confluence === c.id, `data-conf="${g.key}" data-v="${c.id}"`, c.label, confW(c.id, g.key))).join('')}</div></div>
-        ${DIMS.map((d, i) => `<div class="q"><h4>${esc(dimName(d))}${d.hint ? `<small>${esc(d.hint)}</small>` : ''}</h4><div class="opts col2">${d.adv.map(x => opt(t.pick[i] === 'a:' + x.id, `data-pick="${g.key}" data-row="${i}" data-v="a:${esc(x.id)}"`, x.label, bigAdjust(x.w, g.key))).join('')}${d.dis.map(x => opt(t.pick[i] === 'd:' + x.id, `data-pick="${g.key}" data-row="${i}" data-v="d:${esc(x.id)}"`, x.label, bigAdjust(x.w, g.key))).join('')}</div></div>`).join('')}`;
-    } else {
-      const {rows, score} = breakdown(), c = common(), miss = [!S.direction && '方向', !stepDone(0) && '基础条件', ...TF_GROUPS.map((g, i) => !stepDone(i + 1) && g.name)].filter(Boolean);
-      body.innerHTML = `<div class="res">${miss.length ? `<div class="banner">还没选完：${miss.join('、')}</div>` : ''}
-        <div class="q"><h4>大中小时间共同 setup</h4><div class="chiprow">${c.length ? c.map(x => `<span class="tag ${x.good ? '' : 'red'}">${esc(x.label)}</span>`).join('') : '<span class="dim">暂时没有</span>'}</div></div>
-        <div class="q"><h4>加分和扣分（${Math.round(score)}%）</h4><div class="reslist">${rows.length ? [...rows].sort((a, b) => a.w - b.w).map(r => `<div><span>${esc(r.label)}</span><b class="${r.w >= 0 ? 'pos' : 'neg'}">${sign(r.w)}</b></div>`).join('') : '<div><span>还没选任何条件</span></div>'}</div></div>
-        <div class="stepnav"><button id="resetck">清空</button><button id="copyck" class="btn">复制结果</button></div></div>`;
-      body.querySelector('#resetck').onclick = () => { if (!confirm('清空整张清单？')) return; S = blank(); store.set('ml_ck', null); lastScore = 0; lastLevel = 'WEAK'; goStep(0); drawScore(false); };
-      body.querySelector('#copyck').onclick = () => {
-        const now = new Date().toLocaleString('en-GB', {timeZone: 'Asia/Kuala_Lumpur', hour12: true});
-        const tfs = TF_GROUPS.map(g => S.tf[g.key].tfs.length ? `${g.name}：${S.tf[g.key].tfs.join('、')}` : '').filter(Boolean);
-        copyText([`MagicLot checklist　${now}（马来西亚）`, S.direction ? (S.direction === 'long' ? '做多 LONG' : '做空 SHORT') : '方向未选', `清单得分：${Math.round(score)}%（不是胜率）`, ...tfs, '', ...rows.map(r => `${sign(r.w)}　${r.label}`)].join('\n'), '清单结果已复制');
-      };
+    if (WIDE.matches) drawBoard();
+    else {
+      $('#cksum').innerHTML = '';
+      body.innerHTML = step === 0 ? basicHTML() : step < 4 ? tfHTML(TF_GROUPS[step - 1]) : resultHTML();
     }
+    bindResult();
     const changed = () => { store.set('ml_ck', {t: Date.now(), s: S}); const y = scrollY; drawBody(); drawSteps(); drawScore(true); scrollTo(0, y); };
     body.querySelectorAll('[data-one]').forEach(b => b.onclick = () => { S[b.dataset.one] = S[b.dataset.one] === b.dataset.v ? null : b.dataset.v; changed(); });
     body.querySelectorAll('[data-tf]').forEach(b => b.onclick = () => { const t = S.tf[b.dataset.tf], v = b.dataset.v; t.tfs = t.tfs.includes(v) ? t.tfs.filter(x => x !== v) : [...t.tfs, v]; changed(); });
@@ -1231,11 +1718,13 @@ loadNews(); setInterval(loadNews, 10 * 60000); setInterval(() => { if (!document
   function goStep(i){
     const back = i < step; step = Math.max(0, Math.min(4, i)); drawBody(); drawSteps();
     const b = $('#stepbody'); b.classList.remove('go', 'goback'); b.offsetWidth; b.classList.add(back ? 'goback' : 'go');
+    if (WIDE.matches){ $('#stepbody').scrollTop = 0; return; }
     const y = $('#steps').getBoundingClientRect().top + scrollY - 190; if (scrollY > y) scrollTo({top: Math.max(0, y), behavior: calm ? 'auto' : 'smooth'});
   }
   $$('#dirs button').forEach(b => b.onclick = () => { S.direction = b.dataset.dir; store.set('ml_ck', {t: Date.now(), s: S}); drawBody(); drawSteps(); });
   $('#prev').onclick = () => goStep(step - 1);
   $('#next').onclick = () => step === 4 ? goTab('lot') : goStep(step + 1);
+  onTab.check = () => { drawBody(); drawSteps(); };
   drawBody(); drawSteps(); drawScore(false);
 })();
 </script>
@@ -1336,15 +1825,17 @@ loadNews(); setInterval(loadNews, 10 * 60000); setInterval(() => { if (!document
   const cached = store.get('ml_scancache', null);
   if (cached && typeof cached === 'object') for (const g of GROUPS) if (cached[g.base] && Date.now() - cached[g.base].at < 24 * 3600000) DATA[g.base] = cached[g.base];
   const tfName = t => t >= 60 && t % 60 === 0 ? (t / 60) + 'H' : t === 90 ? '90M' : t + 'M';
-  const tfZh = t => t >= 60 && t % 60 === 0 ? (t / 60) + ' 小时' : t + ' 分钟';
-  const WHY = {中断: '两浪之间两条线都穿过零轴，这个周期的背离不成立。', 强势: '两浪之间价格回到过 52 线附近。', 潜在: '两浪之间价格没有回到 52 线附近。'};
+  const tfZh = t => t >= 60 && t % 60 === 0 ? (t / 60) + T(' 小时', '-hour') : t + T(' 分钟', '-minute');
+  const WHY = {中断: T('两浪之间两条线都穿过零轴，这个周期的背离不成立。', 'Both lines crossed zero between the two waves, so this divergence does not count.'), 强势: T('两浪之间价格回到过 52 线附近。', 'Price came back near the 52 line between the two waves.'), 潜在: T('两浪之间价格没有回到 52 线附近。', 'Price did not come back near the 52 line between the two waves.')};
+  const CLS = c => EN ? {中断: 'Void', 强势: 'Strong', 潜在: 'Potential'}[c] || c : c;           // 判定用中文原值，只换显示
+  const sideTxt = d => d > 0 ? T('▲底', '▲ Bull') : T('▼顶', '▼ Bear');
 
   async function fetchBars(g, key){
     const url = `https://api.twelvedata.com/time_series?symbol=XAU%2FUSD&interval=${g.interval}&outputsize=${g.size}&timezone=UTC&apikey=${encodeURIComponent(key)}`;
     const j = await (await fetch(url)).json();
     if (j.status === 'error' || !Array.isArray(j.values)){
       if (j.code === 429) pauseUntil = Date.now() + (/day/i.test(j.message || '') ? 3600000 : 70000);
-      throw new Error(j.code === 429 ? '超过 Twelve Data 的次数限制，等一下再扫。' : j.code === 401 ? 'API key 不对，请重新填。' : 'Twelve Data 读取失败：' + String(j.message || '').slice(0, 140));
+      throw new Error(j.code === 429 ? T('超过 Twelve Data 的次数限制，等一下再扫。', 'Twelve Data rate limit reached. Try again later.') : j.code === 401 ? T('API key 不对，请重新填。', 'Wrong API key. Enter it again.') : T('Twelve Data 读取失败：', 'Twelve Data error: ') + String(j.message || '').slice(0, 140));
     }
     const now = Date.now() / 1000;
     return j.values.map(v => ({t: Date.parse(v.datetime.replace(' ', 'T') + 'Z') / 1000, o: +v.open, h: +v.high, l: +v.low, c: +v.close}))
@@ -1356,15 +1847,15 @@ loadNews(); setInterval(loadNews, 10 * 60000); setInterval(() => { if (!document
     if (busy) return;
     const key = rawKey();
     if (!key){ if (force) openKey(); draw(); return; }
-    if (Date.now() < pauseUntil){ if (force) toast('次数限制中，等一下再试'); return; }
+    if (Date.now() < pauseUntil){ if (force) toast(T('次数限制中，等一下再试', 'Rate limited. Try again soon')); return; }
     const due = GROUPS.filter(g => { const d = DATA[g.base]; if (!d) return true; const age = Date.now() - d.at; return force ? age > 60000 : age >= g.every - 5000; });
-    if (!due.length){ if (force){ toast('刚刚读过，1 分钟后再试'); spinOnce(); } return; }
+    if (!due.length){ if (force){ toast(T('刚刚读过，1 分钟后再试', 'Just updated. Try again in 1 minute')); spinOnce(); } return; }
     busy = true; draw();
     const t0 = Date.now();
     try {
       for (const g of due) DATA[g.base] = {bars: await fetchBars(g, key), at: Date.now()};
       lastErr = ''; store.set('ml_scancache', DATA);
-    } catch (e) { lastErr = e instanceof TypeError ? '连不上 Twelve Data，请检查网络。' : e.message; }
+    } catch (e) { lastErr = e instanceof TypeError ? T('连不上 Twelve Data，请检查网络。', 'Cannot reach Twelve Data. Check your connection.') : e.message; }
     if (force && !calm) await new Promise(r => setTimeout(r, Math.max(0, 1100 - (Date.now() - t0))));
     busy = false; draw();
     if (force){ if (lastErr) FX.bad(); else FX.good(); }
@@ -1380,7 +1871,7 @@ loadNews(); setInterval(loadNews, 10 * 60000); setInterval(() => { if (!document
         if (bars.length < 150){ out[tf] = {short: true}; continue; }
         const ev = MTDiv.divergences(bars).map(x => ({...x, tf, ago: bars.length - 1 - x.i, closeAt: (x.t + tf * 60) * 1000}));
         const last = ev[ev.length - 1] || null;
-        out[tf] = {last, fresh: last && last.ago < RECENT ? last : null};
+        out[tf] = {last, fresh: last && last.ago < RECENT ? last : null, recent: ev.slice(-5)};
       }
     }
     return out;
@@ -1389,39 +1880,47 @@ loadNews(); setInterval(loadNews, 10 * 60000); setInterval(() => { if (!document
   let sig = '';
   function draw(){
     RES = analyse();
-    $('#autobtn').innerHTML = `<b>自动扫描：${auto ? '开' : '关'}</b><small>${auto ? '页面开着就更新' : '要自己按'}</small>`; $('#autobtn').className = auto ? 'on' : '';
+    $('#autobtn').innerHTML = `<b>${T('自动扫描：', 'Auto scan: ')}${auto ? T('开', 'On') : T('关', 'Off')}</b><small>${auto ? T('页面开着就更新', 'Updates while open') : T('要自己按', 'Manual only')}</small>`; $('#autobtn').className = auto ? 'on' : '';
     const have = GROUPS.filter(g => DATA[g.base]), fresh = ALL.map(t => RES[t] && RES[t].fresh).filter(Boolean), live = fresh.filter(x => x.cls !== '中断');
     const radar = $('#radar'); radar.classList.toggle('busy', busy); radar.classList.toggle('found', !busy && live.length > 0);
     $('#rcount').textContent = busy ? '…' : have.length ? String(live.length) : '–';
-    $('#rlabel').textContent = busy ? '扫描中' : have.length ? '点一下再扫' : '点这里扫描';
-    $('#scanhead').textContent = !rawKey() ? '先填 API key，就可以扫描' : !have.length ? 'XAUUSD 背离扫描' : live.length ? `${live.length} 个周期有新背离` : '现在没有新的背离';
+    $('#rlabel').textContent = busy ? T('扫描中', 'Scanning') : have.length ? T('点一下再扫', 'Scan again') : T('点这里扫描', 'Tap to scan');
+    $('#scanhead').textContent = !rawKey() ? T('先填 API key，就可以扫描', 'Add your API key to scan') : !have.length ? T('XAUUSD 背离扫描', 'XAUUSD divergence scan') : live.length ? T(`${live.length} 个周期有新背离`, `New divergence on ${live.length} timeframe${live.length > 1 ? 's' : ''}`) : T('现在没有新的背离', 'No new divergence now');
     const lastBar = DATA[5] && DATA[5].bars.length ? (DATA[5].bars[DATA[5].bars.length - 1].t + 300) * 1000 : 0;
-    $('#scanstate').innerHTML = lastErr ? `<span style="color:var(--alert);font-weight:700">${esc(lastErr)}</span>` : have.length ? `更新 ${hm12(Math.max(...have.map(g => DATA[g.base].at)))} · 数据到 ${lastBar ? dayZh(lastBar) + ' ' + hm12(lastBar) : '—'}${lastBar && Date.now() - lastBar > 30 * 60000 ? ' · <span style="color:var(--alert)">超过 30 分钟没更新（可能休市）</span>' : ''}` : '15 分钟到 8 小时，一共 13 个周期';
+    $('#scanstate').innerHTML = lastErr ? `<span style="color:var(--alert);font-weight:700">${esc(lastErr)}</span>` : have.length ? `${T('更新', 'Updated')} ${hm12(Math.max(...have.map(g => DATA[g.base].at)))} · ${T('数据到', 'data to')} ${lastBar ? dayZh(lastBar) + ' ' + hm12(lastBar) : '—'}${lastBar && Date.now() - lastBar > 30 * 60000 ? ` · <span style="color:var(--alert)">${T('超过 30 分钟没更新（可能休市）', 'no update for 30+ min (market may be closed)')}</span>` : ''}` : T('15 分钟到 8 小时，一共 13 个周期', '13 timeframes from 15 minutes to 8 hours');
     const key = JSON.stringify(ALL.map(t => { const r = RES[t]; return !r ? 0 : r.short ? 1 : r.fresh ? [r.fresh.d, r.fresh.cls, r.fresh.ago] : r.last ? [r.last.ago] : 2; }));
     if (key !== sig){
       sig = key;
       $('#tiles').innerHTML = ALL.map((t, i) => {
         const r = RES[t], f = r && r.fresh;
         const cls = !r || r.short ? 'na' : f ? (f.cls === '中断' ? 'dead' : f.d > 0 ? 'bull' : 'bear') : '';
-        const txt = !r ? '未扫描' : r.short ? '历史不够' : f ? `${f.d > 0 ? '▲底' : '▼顶'} ${f.cls}` : r.last ? `${r.last.ago} 根前` : '—';
-        return `<button class="tile ${cls}" style="animation-delay:${i * 28}ms" data-t="${t}"><b>${tfName(t)}</b><small>${txt}</small></button>`;
+        const txt = !r ? T('未扫描', 'Not scanned') : r.short ? T('历史不够', 'Short history') : f ? `${sideTxt(f.d)} ${CLS(f.cls)}` : r.last ? T(`${r.last.ago} 根前`, `${r.last.ago} bars ago`) : '—';
+        const x = r && (f || r.last);                   // 电脑版的卡片直接写出最近一次的详情
+        const more = x ? `${f ? '' : `<i>${T('上次', 'Last')} ${sideTxt(x.d)} ${CLS(x.cls)}</i>`}<i>${dayZh(x.closeAt)} ${hm12(x.closeAt)}</i><i>${T('收盘', 'Close')} ${x.price.toFixed(2)}${f ? ` · ${T(`${x.ago} 根前`, `${x.ago} bars ago`)}` : ''}</i>` : `<i>${!r ? T('等扫描', 'Waiting') : r.short ? T('没有判断', 'Not judged') : T('历史里没有', 'None in history')}</i>`;
+        return `<button class="tile ${cls}" style="animation-delay:${i * 28}ms" data-t="${t}"><b>${tfName(t)}</b><small>${txt}</small><span class="more">${more}</span></button>`;
       }).join('');
       $$('#tiles .tile').forEach(b => b.onclick = () => openTile(+b.dataset.t));
+      drawLog();
     }
     const ids = live.map(x => `${x.tf}|${x.t}|${x.d}`);
     badge('scan', live.length ? String(live.length) : '');
-    if (have.length){ if (seen && ids.some(i => !seen.has(i))){ toast('黄金出现新的背离'); FX.good(); } seen = new Set(ids); }
+    if (have.length){ if (seen && ids.some(i => !seen.has(i))){ toast(T('黄金出现新的背离', 'New gold divergence')); FX.good(); } seen = new Set(ids); }
+  }
+  /* 电脑版：全部周期最近的背离按时间排在一起 */
+  function drawLog(){
+    const list = ALL.flatMap(t => (RES[t] && RES[t].recent) || []).sort((a, b) => b.closeAt - a.closeAt).slice(0, 30);
+    $('#scanlog').innerHTML = `<div class="loghead"><b>${T('最近的背离记录', 'Recent divergences')}</b><small>${T('新的在上面', 'Newest first')}</small></div>${list.length ? `<table><thead><tr>${(EN ? ['Time', 'TF', 'Side', 'Strength', 'Close price', 'Bars ago'] : ['出现时间', '周期', '方向', '强弱', '当时收盘价', '距今']).map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${list.map(x => `<tr class="${x.cls === '中断' ? 'dead' : ''}"><td>${dayZh(x.closeAt)} ${hm12(x.closeAt)}</td><td>${tfName(x.tf)}</td><td class="${x.d > 0 ? 'up' : ''}">${x.d > 0 ? T('▲ 底背离', '▲ Bullish') : T('▼ 顶背离', '▼ Bearish')}</td><td>${CLS(x.cls)}</td><td>${x.price.toFixed(2)}</td><td>${x.ago}${T(' 根', '')}</td></tr>`).join('')}</tbody></table>` : `<p class="fine">${T('扫描后，这里会列出各周期最近出现过的背离。', 'After a scan, recent divergences from every timeframe are listed here.')}</p>`}`;
   }
   function openTile(t){
     const r = RES[t], x = r && (r.fresh || r.last);
-    Sheet.open(`XAUUSD · ${tfZh(t)}`, !x ? `<p class="fine center">${!r ? '还没扫描。' : r.short ? '下载到的历史不够，这个周期没有判断。' : '下载到的历史里没有背离。'}</p>` :
-      `<div class="padval">${x.d > 0 ? '▲ 底背离' : '▼ 顶背离'}</div><div class="padsub">${r.fresh ? '最近 10 根内' : '较早的，只供回看'}</div>
-       <div class="pfields"><div class="pf"><span>强弱</span><b>${x.cls}</b></div><div class="pf"><span>出现时间</span><b style="font-size:19px">${dayZh(x.closeAt)} ${hm12(x.closeAt)}</b></div><div class="pf"><span>当时收盘价</span><b>${x.price.toFixed(2)}</b></div><div class="pf"><span>距离现在</span><b>${x.ago} 根</b></div></div><p class="fine">${WHY[x.cls]} 进场前回 MT5 看图确认。</p>`);
+    Sheet.open(`XAUUSD · ${tfZh(t)}`, !x ? `<p class="fine center">${!r ? T('还没扫描。', 'Not scanned yet.') : r.short ? T('下载到的历史不够，这个周期没有判断。', 'Not enough history to judge this timeframe.') : T('下载到的历史里没有背离。', 'No divergence in the downloaded history.')}</p>` :
+      `<div class="padval">${x.d > 0 ? T('▲ 底背离', '▲ Bullish') : T('▼ 顶背离', '▼ Bearish')}</div><div class="padsub">${r.fresh ? T('最近 10 根内', 'Within the last 10 bars') : T('较早的，只供回看', 'Older, for review only')}</div>
+       <div class="pfields"><div class="pf"><span>${T('强弱', 'Strength')}</span><b>${CLS(x.cls)}</b></div><div class="pf"><span>${T('出现时间', 'Time')}</span><b style="font-size:19px">${dayZh(x.closeAt)} ${hm12(x.closeAt)}</b></div><div class="pf"><span>${T('当时收盘价', 'Close price')}</span><b>${x.price.toFixed(2)}</b></div><div class="pf"><span>${T('距离现在', 'Bars ago')}</span><b>${x.ago}${T(' 根', '')}</b></div></div><p class="fine">${WHY[x.cls]} ${T('进场前回 MT5 看图确认。', 'Check your MT5 chart before you enter.')}</p>`);
   }
   function openKey(){
-    Sheet.open('数据设置（Twelve Data）', `<p class="fine" style="margin-top:0">API key 只存在这部设备的浏览器里，不会写进网页文件。换设备要再填一次。</p><input id="tdkey" type="password" autocomplete="off" placeholder="${rawKey() ? '这部设备已经有 key，要换才填' : '贴上你的 API key'}"><button class="primary" id="savekey">保存并扫描</button><div class="stepnav"><button id="clearkey" style="grid-column:1/-1">清除这部设备上的 key</button></div>`, el => {
-      el.querySelector('#savekey').onclick = () => { const v = el.querySelector('#tdkey').value.trim(); if (!v){ FX.bad(); return toast('请先填 key'); } try { localStorage.setItem(KEY, v); } catch (e) { return toast('这个浏览器存不了'); } Sheet.close(); pauseUntil = 0; lastErr = ''; for (const k of Object.keys(DATA)) delete DATA[k]; store.set('ml_scancache', null); sig = ''; seen = null; toast('已保存在这部设备'); scan(true); };
-      el.querySelector('#clearkey').onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} Sheet.close(); toast('已清除'); draw(); };
+    Sheet.open(T('数据设置（Twelve Data）', 'Data setup (Twelve Data)'), `<p class="fine" style="margin-top:0">${T('API key 只存在这部设备的浏览器里，不会写进网页文件。换设备要再填一次。', 'Your API key is stored only in this browser, never in the website files. Enter it again on a new device.')}</p><input id="tdkey" type="password" autocomplete="off" placeholder="${rawKey() ? T('这部设备已经有 key，要换才填', 'A key is saved. Fill only to replace it') : T('贴上你的 API key', 'Paste your API key')}"><button class="primary" id="savekey">${T('保存并扫描', 'Save and scan')}</button><div class="stepnav"><button id="clearkey" style="grid-column:1/-1">${T('清除这部设备上的 key', 'Remove the key from this device')}</button></div>`, el => {
+      el.querySelector('#savekey').onclick = () => { const v = el.querySelector('#tdkey').value.trim(); if (!v){ FX.bad(); return toast(T('请先填 key', 'Enter a key first')); } try { localStorage.setItem(KEY, v); } catch (e) { return toast(T('这个浏览器存不了', 'This browser cannot save it')); } Sheet.close(); pauseUntil = 0; lastErr = ''; for (const k of Object.keys(DATA)) delete DATA[k]; store.set('ml_scancache', null); sig = ''; seen = null; toast(T('已保存在这部设备', 'Saved on this device')); scan(true); };
+      el.querySelector('#clearkey').onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} Sheet.close(); toast(T('已清除', 'Removed')); draw(); };
     });
   }
   $('[data-open="key"]').onclick = openKey;
