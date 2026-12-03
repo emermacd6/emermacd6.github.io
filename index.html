@@ -650,6 +650,18 @@ body.en.wide .tabbar button{font-size:14.5px}
 body.en .bcol .opt{font-size:12.5px}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 合约大小 */
+.hcs{position:relative;align-self:center;text-align:center;margin:6px auto 0;font-size:12.5px;color:var(--sub)}
+.hcs b{color:var(--white);font-size:15px;font-variant-numeric:tabular-nums}
+.rail button i{display:block;font-style:normal;font-family:Arimo,"PingFang SC","Microsoft YaHei",sans-serif;font-size:10.5px;letter-spacing:0;line-height:1.2;opacity:.75;white-space:nowrap}
+body:not(.wide) .rail button{height:46px;line-height:1.15}
+.chips button small{display:block;font-size:10.5px;opacity:.7;font-weight:400}
+.matrix .cs{display:block;font-size:10.5px;color:var(--sub);white-space:nowrap}
+body.wide .hcs{position:absolute;left:0;right:0;top:21px;margin:0;pointer-events:none}
+body.wide .rail button[data-s]{position:relative}
+body.wide .rail button i{position:absolute;right:7px;bottom:5px;font-size:10px}
+body.wide .rail button.on i{opacity:.9}
 </style>
 </head>
 <body>
@@ -675,6 +687,7 @@ body.en .bcol .opt{font-size:12.5px}
       <div class="htop"><span class="px" id="h-sym">XAUUSD</span><span class="px" id="h-acc">25K</span></div>
       <button id="h-lots" class="bignum" aria-label="复制手数"><span id="h-num"></span></button>
       <div class="hunit px"><span>LOTS</span><i></i><span id="h-hint">点数字复制</span></div>
+      <div class="hcs" id="h-cs"></div>
       <div class="hmeta">
         <div><small id="h-l1">打到止损亏</small><b id="h-loss">$0</b></div>
         <div><small id="h-l2">占账号</small><b id="h-pct">0%</b></div>
@@ -809,7 +822,9 @@ const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {get(k, d){ try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
 /* ---------- 语言：中文 / English ---------- */
-const EN = store.get('ml_lang', 'zh') === 'en';
+/* 网址里的 ?lang= 优先：有些地方（直接打开文件、App 内置浏览器、无痕模式）存不了设定，只靠 localStorage 会切不过去 */
+const urlLang = new URLSearchParams(location.search).get('lang');
+const EN = (urlLang === 'en' || urlLang === 'zh' ? urlLang : store.get('ml_lang', 'zh')) === 'en';
 const T = (zh, en) => EN ? en : zh;
 /* 写在 index.html 里的固定文字：[位置, 英文, 属性名(没有就换内容)] */
 const STATIC_EN = [
@@ -837,7 +852,7 @@ if (EN){
   document.body.classList.add('en');
   for (const [sel, text, attr] of STATIC_EN){ const e = $(sel); if (!e) continue; if (attr) e.setAttribute(attr, text); else e.innerHTML = text; }
 }
-$('#lang').onclick = () => { dispatchEvent(new Event('ml:beforelang')); store.set('ml_lang', EN ? 'zh' : 'en'); location.reload(); };
+$('#lang').onclick = () => { dispatchEvent(new Event('ml:beforelang')); const next = EN ? 'zh' : 'en', u = new URL(location.href); store.set('ml_lang', next); u.searchParams.set('lang', next); location.replace(u.href); };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const WIDE = matchMedia('(min-width:1100px)');     // 电脑版：一页一个功能，整个屏幕重新排版
 
@@ -1007,12 +1022,13 @@ addEventListener('DOMContentLoaded', () => { const h = location.hash.slice(1) ||
 
 /* FundedElite MT5 合约规格（2026-12-01 读取）：[代号, 短名, 合约大小, 最小一档, 单笔最大, 小数位, 报价货币, 默认止损, 快捷止损, 尺子每格, 尺子最小, 尺子最大] */
 const FXP = (s, d) => [s, s, 100000, .01, 50, s.endsWith('JPY') ? 3 : 5, s.slice(3), d || 20, [10, 20, 30, 50], 1, 3, 150];
-const MAIN = [
-  ['XAUUSD', 'XAUUSD', 100, .01, 20, 2, 'USD', 5, [3, 5, 10, 20], .5, 1, 60],
+const MAIN = [                                                    // 置顶：NAS100、SPX500、XAUUSD
   ['NAS100', 'NAS100', 10, .01, 50, 2, 'USD', 100, [50, 100, 150, 200], 5, 10, 600],
-  ['US30', 'US30', 1, .01, 50, 0, 'USD', 200, [100, 200, 300, 500], 10, 20, 1200],
   ['SPX500', 'SPX500', 10, .1, 50, 1, 'USD', 20, [10, 20, 50, 100], 1, 3, 200],
+  ['XAUUSD', 'XAUUSD', 100, .01, 20, 2, 'USD', 5, [3, 5, 10, 20], .5, 1, 60],
+  ['US30', 'US30', 1, .01, 50, 0, 'USD', 200, [100, 200, 300, 500], 10, 20, 1200],
   ['WTI', 'WTI', 100, .01, 50, 2, 'USD', .5, [.3, .5, 1, 1.5], .05, .1, 5],
+  ['AUS200', 'AUS200', 1, .01, 50, 0, 'AUD', 50, [20, 30, 50, 100], 2, 4, 400],
   FXP('GBPCAD'), FXP('NZDUSD'), FXP('AUDCHF'), FXP('GBPJPY', 30)];
 const MORE = [
   ['XAGUSD', 'XAGUSD', 5000, .01, 50, 3, 'USD', .3, [.2, .3, .5, 1], .05, .05, 3],
@@ -1025,6 +1041,7 @@ const MORE = [
 const SPEC = {};
 [...MAIN, ...MORE].forEach(r => SPEC[r[0]] = {id: r[0], name: r[1], size: r[2], step: r[3], max: r[4], digits: r[5], ccy: r[6], def: r[7], quick: r[8], tick: r[9], lo: r[10], hi: r[11]});
 const isPip = id => SPEC[id].size === 100000;
+const sizeText = id => SPEC[id].size.toLocaleString('en-US');          // 合约大小：1 手是多少
 const pip = id => id.endsWith('JPY') ? .01 : .0001;
 const unitName = id => isPip(id) ? 'pip' : (['XAUUSD', 'XAGUSD', 'WTI', 'BRENT'].includes(id) ? T('美元价差', 'USD move') : T('点', 'points'));
 
@@ -1079,6 +1096,7 @@ function drawHero(quiet){
   const labels = isMoney() ? [T('手数', 'Lots'), T('占账号', 'Of account'), T(`每动 1 ${one}`, `Per 1 ${one}`)] : [T('打到止损亏', 'Loss at stop'), T('占账号', 'Of account'), T('高一档会亏', 'One step up')];
   ['#h-l1', '#h-l2', '#h-l3'].forEach((e, i) => $(e).textContent = labels[i]);
   $('#h-acc').textContent = T(`$${kfmt(L.acc)} 账户`, `$${kfmt(L.acc)} account`);
+  $('#h-cs').innerHTML = T(`合约大小 <b>${sizeText(L.sym)}</b>`, `Contract size <b>${sizeText(L.sym)}</b>`) + (s.ccy !== 'USD' ? ` · ${s.ccy}${T(' 报价', ' quoted')} · 1 USD = ${+rate(s.ccy).toFixed(4)}` : '');
   hero.classList.toggle('lotsmode', isMoney());
   $('#h-sym').textContent = d ? `${s.name} · ${d} ${unitName(L.sym)}` : s.name;
   $('.hunit span').textContent = isMoney() ? T('打到止损亏', 'Loss at stop') : 'LOTS';
@@ -1135,7 +1153,7 @@ function drawHero(quiet){
   const redline = T(`红线 ${capPct}% = ${money(L.acc * capPct / 100)}（同品种合计）`, `Limit ${capPct}% = ${money(L.acc * capPct / 100)} (same symbol total)`);
   $('#mleft').textContent = T(`这单 ${+shown.toFixed(2)}%`, `This trade ${+shown.toFixed(2)}%`); $('#mright').textContent = L.cap ? redline : T('funded 提醒已关', 'Funded warning off');
   $('#perlot').textContent = [r && !r.tooSmall ? T(`高一档 ${r.next} 手会亏 ${money(r.nextLoss)}`, `One step up (${r.next} lots) loses ${money(r.nextLoss)}`) : '', L.cap ? redline : '', per ? T(`1 手打到止损亏 ${money(per)}`, `1 lot loses ${money(per)} at stop`) : '',
-    T(`合约 ${s.size.toLocaleString('en-US')}`, `Contract ${s.size.toLocaleString('en-US')}`), T(`最小 ${s.step} 手`, `Min ${s.step} lot`), r ? T(`精确值 ${r.exact.toFixed(3)}`, `Exact ${r.exact.toFixed(3)}`) : '', s.ccy !== 'USD' ? `1 USD = ${+rate(s.ccy).toFixed(4)} ${s.ccy}` : ''].filter(Boolean).join(' · ');
+    T(`最小 ${s.step} 手`, `Min ${s.step} lot`), r ? T(`精确值 ${r.exact.toFixed(3)}`, `Exact ${r.exact.toFixed(3)}`) : ''].filter(Boolean).join(' · ');
 }
 const sweep = () => { const e = $('#hero .sheen'); e.classList.remove('go'); e.offsetWidth; e.classList.add('go'); };
 
@@ -1189,7 +1207,7 @@ function drawControls(){
 }
 function drawRail(){
   const ids = [...MAIN.map(m => m[0])]; if (!ids.includes(L.sym)) ids.unshift(L.sym);
-  $('#rail').innerHTML = ids.map(id => `<button role="option" aria-selected="${id === L.sym}" class="${id === L.sym ? 'on' : ''}" data-s="${id}">${id}<em></em></button>`).join('') + `<button data-s="more">${T('更多 +', 'More +')}</button>`;
+  $('#rail').innerHTML = ids.map(id => `<button role="option" aria-selected="${id === L.sym}" class="${id === L.sym ? 'on' : ''}" data-s="${id}">${id}<i>${T('合约', 'Size')} ${sizeText(id)}</i><em></em></button>`).join('') + `<button data-s="more">${T('更多 +', 'More +')}</button>`;
   $$('#rail button').forEach(b => b.onclick = () => b.dataset.s === 'more' ? openMore() : setSym(b.dataset.s));
   drawRailLots();
   const on = $('#rail .on'), rail = $('#rail'); if (on && !WIDE.matches) rail.scrollTo({left: on.offsetLeft - rail.clientWidth / 2 + on.offsetWidth / 2, behavior: calm ? 'auto' : 'smooth'});
@@ -1267,7 +1285,7 @@ const Ruler = (() => {
 
 /* ---------- 面板：更多品种 / 价格 / 速查表 / 设置 ---------- */
 function openMore(){
-  Sheet.open(T('更多品种', 'More symbols'), `<div class="chips">${[...MAIN, ...MORE].map(m => `<button class="${m[0] === L.sym ? 'on' : ''}" data-s="${m[0]}">${m[0]}</button>`).join('')}</div>`, el => el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { Sheet.close(); setSym(b.dataset.s); }));
+  Sheet.open(T('更多品种', 'More symbols'), `<div class="chips">${[...MAIN, ...MORE].map(m => `<button class="${m[0] === L.sym ? 'on' : ''}" data-s="${m[0]}">${m[0]}<small>${T('合约', 'Size')} ${sizeText(m[0])}</small></button>`).join('')}</div>`, el => el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { Sheet.close(); setSym(b.dataset.s); }));
 }
 function priceDist(){
   const {entry, stop} = L.prices;
@@ -1277,7 +1295,7 @@ function priceDist(){
 function openTable(){
   const html = `<div class="padsub">${T(`风险 ${L.risk}% · 点手数 = 选这个品种和账号 · 点止损可以改`, `Risk ${L.risk}% · tap a lot size to select it · tap a stop to edit`)}</div><table class="matrix"><tr><th>${T('品种 / 止损', 'Symbol / Stop')}</th>${L.accs.map(a => `<th>${kfmt(a)}</th>`).join('')}</tr>${MAIN.map(m => {
     const id = m[0], d = distOf(id);
-    return `<tr class="${id === L.sym ? 'sel' : ''}"><td><span class="n">${id}</span><br><button class="d" data-d="${id}">${d} ${isPip(id) ? 'pip' : ''}</button></td>${L.accs.map(a => { const r = calcLot(id, d, a, L.risk); return `<td><button class="v ${r.tooSmall ? 'no' : r.overCap || r.overMax ? 'over' : ''}" data-s="${id}" data-a="${a}">${r.tooSmall ? T('太小', 'Small') : r.lots.toFixed(r.dec)}</button></td>`; }).join('')}</tr>`; }).join('')}</table>`;
+    return `<tr class="${id === L.sym ? 'sel' : ''}"><td><span class="n">${id}</span><span class="cs">${T('合约', 'Size')} ${sizeText(id)}</span><br><button class="d" data-d="${id}">${d} ${isPip(id) ? 'pip' : ''}</button></td>${L.accs.map(a => { const r = calcLot(id, d, a, L.risk); return `<td><button class="v ${r.tooSmall ? 'no' : r.overCap || r.overMax ? 'over' : ''}" data-s="${id}" data-a="${a}">${r.tooSmall ? T('太小', 'Small') : r.lots.toFixed(r.dec)}</button></td>`; }).join('')}</tr>`; }).join('')}</table>`;
   Sheet.open(T('全部品种速查表', 'Lot size table'), html, el => {
     el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { L.acc = +b.dataset.a; store.set('ml_acc', L.acc); Sheet.close(); setSym(b.dataset.s); scrollTo({top: 0}); });
     el.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const id = b.dataset.d; Sheet.setBack(openTable); askNumber({title: T(`${id} 止损距离（${unitName(id)}）`, `${id} stop distance (${unitName(id)})`), value: distOf(id), done: v => { L.dists[id] = v; store.set('ml_dists', L.dists); Sheet.setBack(null); openTable(); drawLot(true); }}); });
