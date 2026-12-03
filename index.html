@@ -662,7 +662,101 @@ body.wide .hcs{position:absolute;left:0;right:0;top:21px;margin:0;pointer-events
 body.wide .rail button[data-s]{position:relative}
 body.wide .rail button i{position:absolute;right:7px;bottom:5px;font-size:10px}
 body.wide .rail button.on i{opacity:.9}
-</style>
+
+/* 手机快速模式：整个画面，按钮集中在拇指够得到的下半部 */
+#quick-mode,#qk-open{display:none}
+@media(max-width:700px){
+#qk-open{display:block;width:100%;min-height:44px;margin:0 0 10px;border:1px solid var(--cyan);color:var(--cyan);font-weight:700;font-size:14px;background:#5CE1E614}
+body.quick-on{overflow:hidden}
+body.quick-on #quick-mode{display:flex}
+body.quick-on #toast{bottom:auto;top:calc(var(--st) + 52px)}
+#quick-mode{position:fixed;inset:0;z-index:46;flex-direction:column;gap:8px;padding:calc(var(--st) + 8px) 12px calc(var(--sb) + 8px);background:var(--bg);color:var(--text);touch-action:manipulation;-webkit-user-select:none;user-select:none;overflow-y:auto}
+#quick-mode button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.qk-top{display:flex;justify-content:space-between;align-items:center;flex:none}
+.qk-top b{font-size:15px}
+.qk-full{min-height:38px;padding:0 14px;border:1px solid var(--line);background:#FFFFFF0A;font-size:13px}
+.qk-box{flex:none;border:1px solid #FFFFFF33;background:#0A1118;padding:0 8px 8px}
+.qk-box h3,.ghead{display:flex;align-items:center;gap:7px;margin:0;font-size:13px;font-weight:700;color:var(--cyan)}
+.qk-box h3{padding:6px 0 5px}
+.qk-box h3 i,.ghead i{display:inline-grid;place-items:center;width:19px;height:19px;background:var(--cyan);color:var(--night);font-style:normal;font-size:12px}
+.qk-box h3 em{margin-left:auto;font-style:normal;font-weight:400;font-size:12px;color:var(--text)}
+.qk-syms{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.qk-syms::-webkit-scrollbar{display:none}
+.qk-syms button{flex:none;height:38px;padding:0 13px;border:1px solid var(--line);background:#FFFFFF08;color:var(--sub);font-family:Anton,sans-serif;font-size:15px;letter-spacing:.04em}
+.qk-syms button.on{background:var(--cyan);color:var(--night);border-color:transparent}
+.qk-row{display:flex;gap:6px;align-items:center}
+.qk-row+.qk-row{margin-top:6px}
+.qk-row span{font-size:12px;color:var(--sub);width:32px;flex:none}
+.qk-row button{flex:1;min-width:0;height:38px;border:1px solid var(--line);background:#FFFFFF08;font-size:14px;font-weight:700}
+.qk-accs button{font-family:Anton,sans-serif;font-weight:400;font-size:17px}
+.qk-row button.on{background:var(--cyan);color:var(--night);border-color:transparent}
+.qk-out{border:2px solid var(--cyan);background:#5CE1E614;flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding-bottom:4px}
+.qk-out h3{justify-content:flex-start}
+.qk-out h3 em{color:var(--sub);font-size:11px}
+.qk-result{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;width:100%}
+.qk-result b{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(46px,8.4vh,88px);line-height:1.08;font-variant-numeric:tabular-nums;color:var(--white)}
+.qk-sub{font-size:12.5px;color:var(--text);text-align:center}
+.qk-warn:not(:empty){margin-top:3px;text-align:center;font-size:12px;line-height:1.3;color:var(--alert)}
+#quick-mode.danger .qk-out{border-color:var(--alert)}
+#quick-mode.danger .qk-result b{color:var(--alert)}
+.qk-pad{flex:none}
+.qk-fields{display:flex;gap:6px}
+.qk-field{flex:1;min-width:0;height:48px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 12px;border:1px solid var(--line);background:#FFFFFF08;text-align:left}
+.qk-field.on{border-color:var(--cyan);box-shadow:inset 0 -3px 0 var(--cyan)}
+.qk-field small{font-size:11px;color:var(--sub);white-space:nowrap}
+.qk-field b{font-family:Anton,sans-serif;font-weight:400;font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums}
+.qk-field b.fresh{color:var(--cyan)}
+.qk-swap{flex:none;width:76px;border:1px dashed var(--line);font-size:12.5px;color:var(--cyan)}
+.qk-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.qk-keys button{height:clamp(40px,5.8vh,56px);border:1px solid #FFFFFF1C;background:#FFFFFF0D;font-family:Anton,sans-serif;font-size:22px;color:var(--white)}
+.qk-keys button:active{background:var(--cyan);color:var(--night)}
+
+/* 完整版：四个分区。同一区的几块拼成一个框 */
+body:not(.wide) #s-lot.screen.on{display:flex;flex-direction:column}
+#s-lot>*{flex:none}
+#qk-open{order:0}#gh1{order:1}#s-lot>#rail{order:2}#gh2{order:3}#s-lot>#accs{order:4}#s-lot>#riskpanel{order:5}#gh3{order:6}#s-lot>#modepanel{order:7}#gh4{order:8}#s-lot>#hero{order:9}#s-lot>#lottools{order:10}#s-lot>#lotmore{order:11}
+#s-lot>#dh-acc,#s-lot>#dh-sym{display:none}
+body:not(.wide) #s-lot>.ghead{display:flex;margin-top:22px;padding:10px 12px;border:1px solid #FFFFFF38;border-bottom:0;background:#0F1B24;font-size:15px}
+body:not(.wide) #s-lot>#gh1{margin-top:0}
+body:not(.wide) #s-lot>#rail,body:not(.wide) #s-lot>#accs,body:not(.wide) #s-lot>#riskpanel,body:not(.wide) #s-lot>#modepanel{margin:0;border:1px solid #FFFFFF38;border-top:0;background:#0A1118}
+body:not(.wide) #s-lot>#rail{padding:6px 10px 10px}
+body:not(.wide) #s-lot>#accs{padding:8px 10px 0;border-bottom:0}
+body:not(.wide) #s-lot>#accs em,body:not(.wide) #s-lot>#accs b,body:not(.wide) #s-lot>#accs u{display:none}
+body:not(.wide) #s-lot>#accs small{margin:0;padding:8px 2px}
+body:not(.wide) #s-lot>#accs button{padding:0}
+body:not(.wide) #s-lot>#gh4{color:var(--night);background:var(--cyan);border-color:var(--cyan)}
+body:not(.wide) #s-lot>#hero{margin:0;border:2px solid var(--cyan);border-top:0;clip-path:none}
+}
+.ghead{display:none}
+@media(min-width:1100px){#s-lot>#dh-sym,#s-lot>#dh-acc{display:flex}}
+
+/* 风险：自己填金额，下面直接看手数和会亏多少 */
+.riskcash{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:40px;margin-top:8px;padding:0 12px;border:1px dashed var(--cyan);background:#5CE1E60F}
+.riskcash span{font-size:12.5px;color:var(--sub)}
+.riskcash b{font-size:15px;color:var(--cyan);font-variant-numeric:tabular-nums}
+.riskcash.on{border-style:solid;background:var(--cyan)}
+.riskcash.on span,.riskcash.on b{color:var(--night)}
+.riskout{display:flex;gap:8px;margin-top:8px}
+.riskout>div{flex:1;min-width:0;padding:6px 10px;border:1px solid #FFFFFF24;background:#030507B3}
+.riskout small{display:block;font-size:11.5px;color:var(--sub)}
+.riskout b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
+.riskout>span{font-size:12.5px;color:var(--sub)}
+body.wide .riskcash{min-height:34px;margin-top:6px}
+body.wide .riskout{margin-top:6px}
+body.wide .riskout b{font-size:21px}
+
+/* 矮屏幕的电脑：品种格子和风险区压紧，底部按钮才放得下 */
+@media(min-width:1100px) and (max-height:860px){
+body.wide .rail{gap:5px}
+body.wide .rail button,body.wide .rail button[data-s]{height:43px;gap:0}
+body.wide .rail em{font-size:18px;line-height:1.1}
+body.wide #riskpanel{padding:7px 10px}
+body.wide #riskpanel .seg button{min-height:28px}
+body.wide .riskcash{min-height:30px;margin-top:5px}
+body.wide .riskout{margin-top:5px}
+body.wide .riskout>div{padding:3px 8px}
+body.wide .riskout b{font-size:18px}
+}</style>
 </head>
 <body>
 <div class="sky" aria-hidden="true"><i class="a"></i><i class="b"></i><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjEwMDAiIHZpZXdCb3g9IjAgMCAxNjAwIDEwMDAiPgogIDxkZWZzPgogICAgPHBhdHRlcm4gaWQ9ImciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTQwIDBIMFY0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUNFMUU2IiBzdHJva2Utb3BhY2l0eT0iMC4wNyIvPjwvcGF0dGVybj4KICAgIDxwYXRoIGlkPSJtIiBkPSJNMTk0IDk0MUgyOTBRMzI4IDk0MSAzMjggOTAzVjgwOUg0ODVWOTAzUTQ4NSA5NDEgNTIzIDk0MUg1NTVRNTkzIDk0MSA1OTMgOTAzVjgwOUg3NDlWOTAzUTc0OSA5NDEgNzg3IDk0MUg4ODFWMTA5N0g3MjRWMTAwM1E3MjQgOTY2IDY4NiA5NjZINjUzUTYxNiA5NjYgNjE2IDEwMDNWMTA5N0g0NTlWMTAwM1E0NTkgOTY2IDQyMSA5NjZIMzg4UTM1MSA5NjYgMzUxIDEwMDNWMTA5N0gxOTRaIi8+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjEwMDAiIGZpbGw9InVybCgjZykiLz4KICA8cGF0aCBkPSJNOTAgMFYxMDAwTTM1OCAwVjEwMDBNNDA0IDBWMTAwME02MjAgMFYxMDAwTTY3MiAwVjEwMDBNODg4IDBWMTAwME05MzQgMFYxMDAwTTExNTAgMFYxMDAwTTEyMDAgMFYxMDAwTTE0NjQgMFYxMDAwTTAgMTMwSDE2MDBNMCAzMThIMTYwME0wIDM5NEgxNjAwTTAgNDQ0SDE2MDBNMCA1MThIMTYwME0wIDcwNkgxNjAwTTAgOTU2SDE2MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0VDRThFMSIgc3Ryb2tlLW9wYWNpdHk9IjAuMDciIHN0cm9rZS1kYXNoYXJyYXk9IjQgNiIvPgogIDxnIGZpbGw9Im5vbmUiPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTAgMTMwKSBzY2FsZSgyKSB0cmFuc2xhdGUoLTE5NCAtODA5KSI+CiAgICAgIDx1c2UgaHJlZj0iI20iIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC4wMyIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iMC4yIiBzdHJva2Utd2lkdGg9IjAuOCIvPgogICAgICA8dXNlIGhyZWY9IiNtIiB4PSIyMyIgeT0iMjUiIHN0cm9rZT0iIzVDRTFFNiIgc3Ryb2tlLW9wYWNpdHk9IjAuMjYiIHN0cm9rZS13aWR0aD0iMC45Ii8+CiAgICAgIDx1c2UgaHJlZj0iI20iIHg9IjQ2IiB5PSI1MCIgc3Ryb2tlPSIjNUNFMUU2IiBzdHJva2Utb3BhY2l0eT0iMC4xMyIgc3Ryb2tlLXdpZHRoPSIwLjciLz4KICAgIDwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMTAgNjkwKSBzY2FsZSgxLjQpIHRyYW5zbGF0ZSgtMTk0IC04MDkpIj4KICAgICAgPHVzZSBocmVmPSIjbSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iMC4xNiIgc3Ryb2tlLXdpZHRoPSIxLjEiLz4KICAgICAgPHVzZSBocmVmPSIjbSIgeD0iMjMiIHk9IjI1IiBzdHJva2U9IiM1Q0UxRTYiIHN0cm9rZS1vcGFjaXR5PSIwLjI0IiBzdHJva2Utd2lkdGg9IjEuMiIvPgogICAgPC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTI1MCAtNzApIHNjYWxlKDAuOCkgdHJhbnNsYXRlKC0xOTQgLTgwOSkiPgogICAgICA8dXNlIGhyZWY9IiNtIiBzdHJva2U9IiM1Q0UxRTYiIHN0cm9rZS1vcGFjaXR5PSIwLjIyIiBzdHJva2Utd2lkdGg9IjEuOCIvPgogICAgICA8dXNlIGhyZWY9IiNtIiB4PSIyMyIgeT0iMjUiIHN0cm9rZT0iIzVDRTFFNiIgc3Ryb2tlLW9wYWNpdHk9IjAuMTIiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgICA8L2c+CiAgICA8ZyBzdHJva2U9IiM1Q0UxRTYiIHN0cm9rZS13aWR0aD0iMS41Ij4KICAgICAgPHBhdGggaWQ9InMiIHN0cm9rZS1vcGFjaXR5PSIwLjI0IiBkPSJNMCA4OTBIMTIwUTE1MCA4OTAgMTUwIDg2MFY4MTBIMzAwVjg2MFEzMDAgODkwIDMzMCA4OTBIMzgwUTQxMCA4OTAgNDEwIDg2MFY4MTBINTYwVjg2MFE1NjAgODkwIDU5MCA4OTBIOTAwUTkzMCA4OTAgOTMwIDkyMFY5NzBIMTA4MFY5MjBRMTA4MCA4OTAgMTExMCA4OTBIMTYwMCIvPgogICAgICA8cGF0aCBzdHJva2Utb3BhY2l0eT0iMC4xNCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTggMjApIiBkPSJNLTIwIDg5MEgxMjBRMTUwIDg5MCAxNTAgODYwVjgxMEgzMDBWODYwUTMwMCA4OTAgMzMwIDg5MEgzODBRNDEwIDg5MCA0MTAgODYwVjgxMEg1NjBWODYwUTU2MCA4OTAgNTkwIDg5MEg5MDBROTMwIDg5MCA5MzAgOTIwVjk3MEgxMDgwVjkyMFExMDgwIDg5MCAxMTEwIDg5MEgxNjAwIi8+CiAgICAgIDxwYXRoIHN0cm9rZS1vcGFjaXR5PSIwLjA3IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNiA0MCkiIGQ9Ik0tNDAgODkwSDEyMFExNTAgODkwIDE1MCA4NjBWODEwSDMwMFY4NjBRMzAwIDg5MCAzMzAgODkwSDM4MFE0MTAgODkwIDQxMCA4NjBWODEwSDU2MFY4NjBRNTYwIDg5MCA1OTAgODkwSDkwMFE5MzAgODkwIDkzMCA5MjBWOTcwSDEwODBWOTIwUTEwODAgODkwIDExMTAgODkwSDE2MDAiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPgo=" alt=""></div>
@@ -726,6 +820,8 @@ body.wide .rail button.on i{opacity:.9}
     <div class="panel" id="riskpanel">
       <div class="phead"><span class="px cy" id="risktitle">Risk</span><b class="rusd" id="riskusd">$250</b></div>
       <div class="seg" id="risks"></div>
+      <button class="riskcash" id="riskcash"></button>
+      <div class="riskout" id="riskout" aria-live="polite"></div>
       <div class="meter" id="meter"><i id="mfill"></i><u id="mcap"></u></div>
       <div class="mlab"><span id="mleft"></span><span id="mright"></span></div>
     </div>
@@ -1054,6 +1150,16 @@ const L = {
   dists: store.get('ml_dists', {}), mode: store.get('ml_mode', 'dist'), lotsIn: store.get('ml_lotsin', {}), daily: store.get('ml_daily', 3), cap: store.get('ml_cap', true),
   fx: store.get('ml_fx', FX_FALLBACK), manual: store.get('ml_fxmanual', {}), prices: {entry: null, stop: null}};
 if (!SPEC[L.sym]) L.sym = 'XAUUSD';
+/* 风险两种填法：百分比，或直接填“最多亏多少钱”（riskUsd > 0 时用金额） */
+L.riskUsd = +store.get('ml_riskusd', 0) > 0 ? +store.get('ml_riskusd', 0) : 0;
+const riskFor = account => L.riskUsd ? L.riskUsd / account * 100 : L.risk;      // 换算成这个账号的百分比
+const riskText = () => L.riskUsd ? money(L.riskUsd) : L.risk + '%';
+function setRisk(pct, usd){ if (pct != null){ L.risk = pct; store.set('ml_risk', pct); } L.riskUsd = usd || 0; store.set('ml_riskusd', L.riskUsd); drawLot(true); }
+function askRiskUsd(){
+  askNumber({title: T('这一单最多亏多少钱（USD）', 'Max loss for this trade (USD)'), value: L.riskUsd || '', placeholder: '200',
+    hint: v => v > 0 ? T(`${kfmt(L.acc)} 账号的 ${+(v / L.acc * 100).toFixed(2)}%`, `${+(v / L.acc * 100).toFixed(2)}% of the ${kfmt(L.acc)} account`) : '',
+    done: v => { if (v > L.acc * .1){ FX.bad(); return toast(T(`最多 ${money(L.acc * .1)}（账号的 10%）`, `Maximum ${money(L.acc * .1)} (10% of account)`)); } Sheet.close(); setRisk(null, +v); }});
+}
 if (!['dist', 'price', 'lots'].includes(L.mode)) L.mode = 'dist';
 if (!L.accs.includes(L.acc)) L.acc = L.accs.includes(25000) ? 25000 : L.accs[0];
 /* 换语言会重新载入页面：填到一半的进场价和 CL 先记住 */
@@ -1113,7 +1219,7 @@ function drawHero(quiet){
     if (x.overMax) warns.push(T(`超过单笔最大 ${s.max} 手，要分单。`, `Above the ${s.max}-lot max per order. Split it.`));
     if (x.overCap) warns.push(T(`超过单一品种提醒线 ${money(x.capUsd)}（funded）。`, `Above the funded one-symbol line ${money(x.capUsd)}.`));
   } else {
-    r = calcLot(L.sym, d, L.acc, L.risk);
+    r = calcLot(L.sym, d, L.acc, riskFor(L.acc));
     if (r.tooSmall){ num.className = 'msg'; num.dataset.shape = ''; num.textContent = T('不到最小手数', 'Below minimum lot'); num.setAttribute('aria-label', num.textContent); $('#h-hint').textContent = ''; warns.push(T(`最小 ${s.step} 手会亏 ${money(r.minLoss)}，比你设的多。缩小风险或换账号。`, `The ${s.step}-lot minimum loses ${money(r.minLoss)}, more than your risk. Use a tighter stop, more risk or a bigger account.`)); }
     else { rollTo(num, lotText(r)); $('#h-hint').textContent = T('点数字复制', 'Tap to copy'); }
     if (r.overMax) warns.push(T(`超过单笔最大 ${r.max} 手，要分单（算出来是 ${r.lots.toFixed(r.dec)}）。`, `Above the ${r.max}-lot max per order (result is ${r.lots.toFixed(r.dec)}). Split it.`));
@@ -1136,17 +1242,24 @@ function drawHero(quiet){
   $$('#accs button').forEach(b => {
     const a = +b.dataset.a; let text = '—', sub = '', over = false;
     if (d && isMoney()){ const x = lossOf(L.sym, d, lotsOf(L.sym), a); text = x.pct.toFixed(2) + '%'; over = x.overCap || x.overMax; sub = T(`亏 ${money(x.loss)}`, `Loss ${money(x.loss)}`) + (over ? T(' · 超线', ' · over') : ''); }
-    else if (d){ const x = calcLot(L.sym, d, a, L.risk); text = lotText(x); over = x.overCap || x.tooSmall || x.overMax; sub = x.tooSmall ? T('不到最小手数', 'Below min lot') : T(`亏 ${money(x.real)}`, `Loss ${money(x.real)}`) + (x.overMax ? T(' · 要分单', ' · split') : x.overCap ? T(' · 超线', ' · over') : ''); }
+    else if (d){ const x = calcLot(L.sym, d, a, riskFor(a)); text = lotText(x); over = x.overCap || x.tooSmall || x.overMax; sub = x.tooSmall ? T('不到最小手数', 'Below min lot') : T(`亏 ${money(x.real)}`, `Loss ${money(x.real)}`) + (x.overMax ? T(' · 要分单', ' · split') : x.overCap ? T(' · 超线', ' · over') : ''); }
     b.querySelector('em').textContent = sub; b.querySelector('b').textContent = text; b.querySelector('u').textContent = isMoney() ? T('占账户', 'of acct') : T('手', 'lots'); b.className = (a === L.acc ? 'on ' : '') + (over ? 'over' : '');
   });
 
   const ln = lotsOf(L.sym).toFixed(decOf(L.sym));
-  $('#dh-accsub').textContent = isMoney() ? T(`开 ${ln} 手占账号几 %`, `% of account at ${ln} lots`) : T(`风险 ${L.risk}%`, `Risk ${L.risk}%`);
+  $('#dh-accsub').textContent = isMoney() ? T(`开 ${ln} 手占账号几 %`, `% of account at ${ln} lots`) : T(`风险 ${riskText()}`, `Risk ${riskText()}`);
   drawRailLots();
-  const capPct = L.daily / 2, shown = isMoney() ? pctNow : L.risk, scale = Math.max(2, capPct * 1.34, Math.min(shown, 10) * 1.1);
+  const capPct = L.daily / 2, shown = isMoney() ? pctNow : riskFor(L.acc), scale = Math.max(2, capPct * 1.34, Math.min(shown, 10) * 1.1);
   $('#risktitle').textContent = isMoney() ? T('Risk 结果', 'Risk result') : 'Risk';
   $('#risks').style.display = isMoney() ? 'none' : '';
-  $('#riskusd').textContent = isMoney() ? (d ? money(lossOf(L.sym, d, lotsOf(L.sym), L.acc).loss) : '—') : money(L.acc * L.risk / 100);
+  $('#riskusd').textContent = isMoney() ? (d ? money(lossOf(L.sym, d, lotsOf(L.sym), L.acc).loss) : '—') : money(L.acc * riskFor(L.acc) / 100);
+  /* 风险下面：这样开几手、打到止损实际亏多少 */
+  const cash = $('#riskcash'), out = $('#riskout');
+  cash.style.display = out.style.display = isMoney() ? 'none' : '';
+  cash.classList.toggle('on', !!L.riskUsd);
+  cash.innerHTML = `<span>${T('自己填亏多少钱', 'Type a money amount')}</span><b>${L.riskUsd ? money(L.riskUsd) : T('点这里填 $', 'Tap to enter $')}</b>`;
+  out.innerHTML = !r ? `<span>${T('先填止损，才算得出手数', 'Enter the stop first')}</span>` : r.tooSmall ? `<span>${T(`不到最小手数（最小 ${s.step} 手会亏 ${money(r.minLoss)}）`, `Below minimum (${s.step} lot loses ${money(r.minLoss)})`)}</span>`
+    : `<div><small>${T('开手数', 'Lot size')}</small><b>${lotText(r)}</b></div><div><small>${T('打到止损会亏', 'Loss at stop')}</small><b>${money(Math.min(r.lots, r.max) * r.per)}</b></div>`;
   $('#mfill').style.width = Math.min(100, shown / scale * 100) + '%'; $('#mcap').style.left = (capPct / scale * 100) + '%'; $('#mcap').style.display = L.cap ? '' : 'none';
   $('#meter').classList.toggle('over', L.cap && shown > capPct + 1e-9);
   $('#riskpanel').classList.toggle('near', L.cap && shown > capPct + 1e-9);       // 红线的长条只在超过时才出现
@@ -1182,8 +1295,8 @@ function askPrice(k){
   askNumber({title: `${L.sym} ${k === 'entry' ? T('进场价', 'entry price') : T('CL 止损价', 'stop loss')}`, value: L.prices[k], hint: v => {
       const e = k === 'entry' ? v : L.prices.entry, c = k === 'stop' ? v : L.prices.stop;
       if (!(e > 0 && c > 0) || e === c) return '';
-      const dist = +(Math.abs(e - c) / (isPip(L.sym) ? pip(L.sym) : 1)).toFixed(isPip(L.sym) ? 1 : Math.max(2, SPEC[L.sym].digits)), r = calcLot(L.sym, dist, L.acc, L.risk);
-      return `${c < e ? 'BUY' : 'SELL'} · ${T('距离', 'distance')} ${dist} → ${kfmt(L.acc)} · ${L.risk}% = ${r.tooSmall ? T('不到最小手数', 'below min lot') : lotText(r) + T(' 手', ' lots')}`;
+      const dist = +(Math.abs(e - c) / (isPip(L.sym) ? pip(L.sym) : 1)).toFixed(isPip(L.sym) ? 1 : Math.max(2, SPEC[L.sym].digits)), r = calcLot(L.sym, dist, L.acc, riskFor(L.acc));
+      return `${c < e ? 'BUY' : 'SELL'} · ${T('距离', 'distance')} ${dist} → ${kfmt(L.acc)} · ${riskText()} = ${r.tooSmall ? T('不到最小手数', 'below min lot') : lotText(r) + T(' 手', ' lots')}`;
     }, done: v => {
       setPrice(k, v);
       const other = k === 'entry' ? 'stop' : 'entry';
@@ -1198,11 +1311,11 @@ function drawControls(){
   $('#distnum').textContent = d; $('#distunit').textContent = unitName(L.sym);
   $('#quick').innerHTML = s.quick.map(v => `<button class="${v === d ? 'on' : ''}" data-q="${v}">${v}</button>`).join('');
   $$('#quick button').forEach(b => b.onclick = () => { setDist(+b.dataset.q); sweep(); });
-  const opts = [.25, .5, 1], own = !opts.includes(L.risk);
-  $('#risks').innerHTML = opts.map(v => `<button class="${L.risk === v ? 'on' : ''}" data-r="${v}">${v}%</button>`).join('') + `<button class="${own ? 'on' : ''}" data-r="own">${own ? L.risk + '%' : T('自填', 'Custom')}</button>`;
+  const opts = [.25, .5, 1], own = !L.riskUsd && !opts.includes(L.risk);
+  $('#risks').innerHTML = opts.map(v => `<button class="${!L.riskUsd && L.risk === v ? 'on' : ''}" data-r="${v}">${v}%</button>`).join('') + `<button class="${own ? 'on' : ''}" data-r="own">${own ? L.risk + '%' : T('自填', 'Custom')}</button>`;
   $$('#risks button').forEach(b => b.onclick = () => {
-    if (b.dataset.r !== 'own'){ L.risk = +b.dataset.r; store.set('ml_risk', L.risk); drawLot(); return; }
-    askNumber({title: T('每单风险 %', 'Risk per trade %'), value: own ? L.risk : '', placeholder: '0.75', hint: v => v > 0 ? T(`${kfmt(L.acc)} 账号 = ${money(L.acc * v / 100)}`, `${kfmt(L.acc)} account = ${money(L.acc * v / 100)}`) : '', done: v => { if (v > 10){ FX.bad(); return toast(T('最多 10%', '10% maximum')); } L.risk = v; store.set('ml_risk', v); Sheet.close(); drawLot(); }});
+    if (b.dataset.r !== 'own'){ setRisk(+b.dataset.r, 0); return; }
+    askNumber({title: T('每单风险 %', 'Risk per trade %'), value: own ? L.risk : '', placeholder: '0.75', hint: v => v > 0 ? T(`${kfmt(L.acc)} 账号 = ${money(L.acc * v / 100)}`, `${kfmt(L.acc)} account = ${money(L.acc * v / 100)}`) : '', done: v => { if (v > 10){ FX.bad(); return toast(T('最多 10%', '10% maximum')); } Sheet.close(); setRisk(v, 0); }});
   });
 }
 function drawRail(){
@@ -1217,7 +1330,7 @@ function drawRailLots(){
   $('#dh-symsub').textContent = L.mode === 'lots' ? '' : T(`${kfmt(L.acc)} 手数`, `${kfmt(L.acc)} lots`);
   $$('#rail button[data-s]').forEach(b => {
     const id = b.dataset.s, e = b.querySelector('em'); if (!e) return;
-    const d = L.mode === 'price' && id === L.sym ? priceDist() : distOf(id), r = L.mode !== 'lots' && d ? calcLot(id, d, L.acc, L.risk) : null;
+    const d = L.mode === 'price' && id === L.sym ? priceDist() : distOf(id), r = L.mode !== 'lots' && d ? calcLot(id, d, L.acc, riskFor(L.acc)) : null;
     e.textContent = r ? lotText(r) : '';
   });
 }
@@ -1293,9 +1406,9 @@ function priceDist(){
   return +(Math.abs(entry - stop) / (isPip(L.sym) ? pip(L.sym) : 1)).toFixed(isPip(L.sym) ? 1 : Math.max(2, SPEC[L.sym].digits));
 }
 function openTable(){
-  const html = `<div class="padsub">${T(`风险 ${L.risk}% · 点手数 = 选这个品种和账号 · 点止损可以改`, `Risk ${L.risk}% · tap a lot size to select it · tap a stop to edit`)}</div><table class="matrix"><tr><th>${T('品种 / 止损', 'Symbol / Stop')}</th>${L.accs.map(a => `<th>${kfmt(a)}</th>`).join('')}</tr>${MAIN.map(m => {
+  const html = `<div class="padsub">${T(`风险 ${riskText()} · 点手数 = 选这个品种和账号 · 点止损可以改`, `Risk ${riskText()} · tap a lot size to select it · tap a stop to edit`)}</div><table class="matrix"><tr><th>${T('品种 / 止损', 'Symbol / Stop')}</th>${L.accs.map(a => `<th>${kfmt(a)}</th>`).join('')}</tr>${MAIN.map(m => {
     const id = m[0], d = distOf(id);
-    return `<tr class="${id === L.sym ? 'sel' : ''}"><td><span class="n">${id}</span><span class="cs">${T('合约', 'Size')} ${sizeText(id)}</span><br><button class="d" data-d="${id}">${d} ${isPip(id) ? 'pip' : ''}</button></td>${L.accs.map(a => { const r = calcLot(id, d, a, L.risk); return `<td><button class="v ${r.tooSmall ? 'no' : r.overCap || r.overMax ? 'over' : ''}" data-s="${id}" data-a="${a}">${r.tooSmall ? T('太小', 'Small') : r.lots.toFixed(r.dec)}</button></td>`; }).join('')}</tr>`; }).join('')}</table>`;
+    return `<tr class="${id === L.sym ? 'sel' : ''}"><td><span class="n">${id}</span><span class="cs">${T('合约', 'Size')} ${sizeText(id)}</span><br><button class="d" data-d="${id}">${d} ${isPip(id) ? 'pip' : ''}</button></td>${L.accs.map(a => { const r = calcLot(id, d, a, riskFor(a)); return `<td><button class="v ${r.tooSmall ? 'no' : r.overCap || r.overMax ? 'over' : ''}" data-s="${id}" data-a="${a}">${r.tooSmall ? T('太小', 'Small') : r.lots.toFixed(r.dec)}</button></td>`; }).join('')}</tr>`; }).join('')}</table>`;
   Sheet.open(T('全部品种速查表', 'Lot size table'), html, el => {
     el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { L.acc = +b.dataset.a; store.set('ml_acc', L.acc); Sheet.close(); setSym(b.dataset.s); scrollTo({top: 0}); });
     el.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const id = b.dataset.d; Sheet.setBack(openTable); askNumber({title: T(`${id} 止损距离（${unitName(id)}）`, `${id} stop distance (${unitName(id)})`), value: distOf(id), done: v => { L.dists[id] = v; store.set('ml_dists', L.dists); Sheet.setBack(null); openTable(); drawLot(true); }}); });
@@ -1317,20 +1430,21 @@ function openSet(){
   });
 }
 $$('[data-open]').forEach(b => { const f = {table: openTable, set: openSet}[b.dataset.open]; if (f) b.onclick = f; });
-$('#distval').onclick = () => askNumber({title: T(`止损距离（${unitName(L.sym)}）`, `Stop distance (${unitName(L.sym)})`), value: distOf(L.sym), hint: v => { if (!(v > 0)) return ''; const r = calcLot(L.sym, v, L.acc, L.risk); return `${kfmt(L.acc)} · ${L.risk}% → ${r.tooSmall ? T('不到最小手数', 'below min lot') : lotText(r) + T(' 手', ' lots')}`; }, done: v => { Sheet.close(); setDist(v); sweep(); }});
+$('#distval').onclick = () => askNumber({title: T(`止损距离（${unitName(L.sym)}）`, `Stop distance (${unitName(L.sym)})`), value: distOf(L.sym), hint: v => { if (!(v > 0)) return ''; const r = calcLot(L.sym, v, L.acc, riskFor(L.acc)); return `${kfmt(L.acc)} · ${riskText()} → ${r.tooSmall ? T('不到最小手数', 'below min lot') : lotText(r) + T(' 手', ' lots')}`; }, done: v => { Sheet.close(); setDist(v); sweep(); }});
 
 $('#h-lots').onclick = async e => {
   const d = L.mode === 'price' ? priceDist() : distOf(L.sym);
   if (!d){ askPrice(L.prices.entry == null ? 'entry' : 'stop'); return; }
   let t, msg, over = false;
   if (isMoney()){ const x = lossOf(L.sym, d, lotsOf(L.sym), L.acc); t = x.loss.toFixed(2); msg = T(`已复制 $${t}`, `Copied $${t}`); over = x.overCap; }
-  else { const r = calcLot(L.sym, d, L.acc, L.risk); if (r.tooSmall){ FX.bad(); return; } t = lotText(r); msg = T(`已复制 ${t} 手`, `Copied ${t} lots`); over = r.overCap; }
+  else { const r = calcLot(L.sym, d, L.acc, riskFor(L.acc)); if (r.tooSmall){ FX.bad(); return; } t = lotText(r); msg = T(`已复制 ${t} 手`, `Copied ${t} lots`); over = r.overCap; }
   if (await copyText(t, msg)){
     FX.good(); const h = $('#hero'); h.classList.remove('copied'); h.offsetWidth; h.classList.add('copied');
     const box = $('#h-lots').getBoundingClientRect(); FX.burst(e.clientX || box.x + box.width / 2, e.clientY || box.y + box.height / 2, over ? '#FF5C6C' : '#5CE1E6'); sweep();
   }
 };
 
+$('#riskcash').onclick = askRiskUsd;
 $$('#modes button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
 $('#b-entry').onclick = () => askPrice('entry');
 $('#b-stop').onclick = () => askPrice('stop');
@@ -1363,6 +1477,157 @@ async function loadFxRates(force){
 onTab.lot = () => { drawRail(); Ruler.paint(); };
 drawRail(); drawLot(true); loadFxRates(false);
 if (document.fonts) document.fonts.ready.then(() => Ruler.paint());
+</script>
+<script>
+/* 手机快速模式：一个画面、单手操作。按「快速模式」进入，下面是数字键盘，按止损点数，手数马上出来。
+   算法和完整版共用（lot.js 的 calcLot / SPEC / L），这里只管画面和输入。 */
+'use strict';
+const Quick = (() => {
+  const PHONE = matchMedia('(max-width:700px)');
+  const el = document.createElement('div');
+  el.id = 'quick-mode'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', T('快速模式', 'Quick mode'));
+  el.innerHTML = `
+    <div class="qk-top"><b>${T('快速手数', 'Quick lot')}</b><button class="qk-full" data-act="full">${T('完整版', 'Full view')}</button></div>
+    <section class="qk-box">
+      <h3><i>1</i>${T('货币 / 品种', 'Symbol')}<em id="qk-info"></em></h3>
+      <div class="qk-syms" id="qk-syms"></div>
+    </section>
+    <section class="qk-box">
+      <h3><i>2</i>${T('账户和风险 Risk', 'Account & risk')}<em id="qk-riskusd"></em></h3>
+      <div class="qk-row qk-accs" id="qk-accs"></div>
+      <div class="qk-row qk-risks" id="qk-risks"></div>
+    </section>
+    <section class="qk-box">
+      <h3><i>3</i>${T('止损 Stop loss', 'Stop loss')}</h3>
+      <div class="qk-fields" id="qk-fields"></div>
+    </section>
+    <section class="qk-box qk-out">
+      <h3>${T('手数 Lot size', 'Lot size')}<em>${T('点数字复制', 'Tap number to copy')}</em></h3>
+      <button class="qk-result" id="qk-result" data-act="copy">
+        <b id="qk-lots">—</b>
+        <span class="qk-sub" id="qk-sub"></span>
+      </button>
+      <div class="qk-warn" id="qk-warn" role="alert"></div>
+    </section>
+    <div class="qk-pad">
+      <div class="qk-keys" id="qk-keys">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'del'].map(k => `<button data-k="${k}" ${k === 'del' ? `aria-label="${T('删除', 'Delete')}"` : ''}>${k === 'del' ? '⌫' : k}</button>`).join('')}</div>
+    </div>`;
+  document.body.appendChild(el);
+
+  const q = s => el.querySelector(s);
+  let on = false, sym = null, mode = 'dist', field = 'dist', fresh = true;
+  const buf = {dist: '', entry: '', stop: ''};
+
+  /* 换品种：止损用这个品种记住的距离，价格清掉 */
+  function reset(){
+    sym = L.sym; buf.dist = String(distOf(sym)); buf.entry = ''; buf.stop = ''; field = mode === 'dist' ? 'dist' : 'entry'; fresh = true;
+  }
+  function distance(){
+    if (mode === 'dist') return +buf.dist > 0 ? +buf.dist : null;
+    const e = +buf.entry, s = +buf.stop;
+    if (!(e > 0 && s > 0) || e === s) return null;
+    return +(Math.abs(e - s) / (isPip(sym) ? pip(sym) : 1)).toFixed(isPip(sym) ? 1 : Math.max(2, SPEC[sym].digits));
+  }
+  function draw(){
+    if (!on) return;
+    if (sym !== L.sym) reset();
+    const s = SPEC[sym], d = distance(), unit = unitName(sym);
+
+    const ids = MAIN.map(m => m[0]); if (!ids.includes(sym)) ids.unshift(sym);
+    const rail = q('#qk-syms'), railKey = ids.join() + sym;
+    if (rail.dataset.key !== railKey){
+      rail.dataset.key = railKey;
+      rail.innerHTML = ids.map(id => `<button class="${id === sym ? 'on' : ''}" data-s="${id}">${id}</button>`).join('') + `<button data-act="more">${T('更多 +', 'More +')}</button>`;
+      const cur = rail.querySelector('.on'); if (cur) rail.scrollLeft = cur.offsetLeft - rail.clientWidth / 2 + cur.offsetWidth / 2;
+    }
+
+    q('#qk-info').textContent = `${s.name} · ${T('合约', 'Size')} ${sizeText(sym)}${s.ccy !== 'USD' ? ` · ${s.ccy}` : ''}`;
+    q('#qk-riskusd').textContent = T(`最多亏 ${money(L.acc * riskFor(L.acc) / 100)}`, `Max loss ${money(L.acc * riskFor(L.acc) / 100)}`);
+    const r = d ? calcLot(sym, d, L.acc, riskFor(L.acc)) : null, warns = [];
+    const big = q('#qk-lots');
+    if (!r){ big.textContent = '—'; q('#qk-sub').textContent = mode === 'dist' ? T('按下面的数字输入止损', 'Type the stop distance below') : T('填进场价和 CL', 'Enter price and SL'); }
+    else if (r.tooSmall){ big.textContent = '—'; q('#qk-sub').textContent = T('不到最小手数', 'Below minimum lot'); warns.push(T(`最小 ${s.step} 手会亏 ${money(r.minLoss)}，比你设的多。`, `The ${s.step}-lot minimum loses ${money(r.minLoss)}, more than your risk.`)); }
+    else { big.textContent = lotText(r); q('#qk-sub').textContent = T(`手 · 止损 ${d} ${unit} · 打到亏 ${money(r.real)}（${(r.real / L.acc * 100).toFixed(2)}%）`, `lots · stop ${d} ${unit} · loses ${money(r.real)} (${(r.real / L.acc * 100).toFixed(2)}%)`); }
+    if (r && r.overMax) warns.push(T(`超过单笔最大 ${r.max} 手，要分单。`, `Above the ${r.max}-lot max per order. Split it.`));
+    if (r && r.overCap && !r.tooSmall) warns.push(T(`超过单一品种提醒线 ${money(r.capUsd)}（funded）。`, `Above the funded one-symbol line ${money(r.capUsd)}.`));
+    if (mode === 'price' && d && Math.abs(+buf.entry - +buf.stop) / +buf.entry > .1) warns.push(T('进场价和 CL 差超过 10%，请检查。', 'Entry and SL are more than 10% apart. Check.'));
+    q('#qk-warn').textContent = warns.join(' ');
+    el.classList.toggle('danger', !!warns.length);
+
+    q('#qk-accs').innerHTML = `<span>${T('账户', 'Acct')}</span>` + L.accs.map(a => `<button class="${a === L.acc ? 'on' : ''}" data-a="${a}">$${kfmt(a)}</button>`).join('');
+    const opts = [.25, .5, 1]; if (!L.riskUsd && !opts.includes(L.risk)) opts.push(L.risk);
+    q('#qk-risks').innerHTML = `<span>${T('风险', 'Risk')}</span>` + opts.map(v => `<button class="${!L.riskUsd && v === L.risk ? 'on' : ''}" data-r="${v}">${v}%</button>`).join('')
+      + `<button class="${L.riskUsd ? 'on' : ''}" data-act="cash">${L.riskUsd ? money(L.riskUsd) : T('填 $', 'Enter $')}</button>`;
+
+    const box = (f, label, val) => `<button class="qk-field ${field === f ? 'on' : ''}" data-f="${f}"><small>${label}</small><b class="${field === f && fresh && val ? 'fresh' : ''}">${val || '—'}</b></button>`;
+    q('#qk-fields').innerHTML = (mode === 'dist' ? box('dist', `${T(`止损距离（${unit}）`, `Stop distance (${unit})`)}`, buf.dist)
+      : box('entry', T('进场价', 'Entry'), buf.entry) + box('stop', T('CL 止损价', 'Stop loss'), buf.stop))
+      + `<button class="qk-swap" data-act="swap">${mode === 'dist' ? T('用价格', 'Use prices') : T('用点数', 'Use distance')}</button>`;
+  }
+
+  /* 数字键：刚选中的那一格，第一下按键直接换掉旧数字 */
+  function press(k){
+    let v = fresh ? '' : buf[field];
+    if (k === 'del') v = fresh ? '' : v.slice(0, -1);
+    else if (k === '.'){ if (v.includes('.')) return; v = (v || '0') + '.'; }
+    else { if (v.replace('.', '').length >= 8) return; v = v === '0' ? k : v + k; }
+    fresh = false; buf[field] = v; FX.tick();
+    if (mode === 'dist'){ if (+v > 0){ L.dists[sym] = +v; store.set('ml_dists', L.dists); L.prices = {entry: null, stop: null}; drawLot(true); return; } }
+    else { const e = +buf.entry, s = +buf.stop; L.prices = {entry: e > 0 ? e : null, stop: s > 0 ? s : null}; }
+    draw();
+  }
+
+  async function copy(){
+    const d = distance(), r = d ? calcLot(sym, d, L.acc, riskFor(L.acc)) : null;
+    if (!r || r.tooSmall){ FX.bad(); return; }
+    if (await copyText(lotText(r), T(`已复制 ${lotText(r)} 手`, `Copied ${lotText(r)} lots`))) FX.good();
+  }
+
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const {k, s, a, r, f, act} = b.dataset;
+    if (k) return press(k);
+    if (s){ setSym(s); return; }
+    if (a){ L.acc = +a; store.set('ml_acc', L.acc); drawLot(true); return; }
+    if (r){ setRisk(+r, 0); return; }
+    if (act === 'cash') return askRiskUsd();
+    if (f){ field = f; fresh = true; draw(); return; }
+    if (act === 'swap'){ mode = mode === 'dist' ? 'price' : 'dist'; field = mode === 'dist' ? 'dist' : 'entry'; fresh = true; draw(); return; }
+    if (act === 'copy') return copy();
+    if (act === 'more') return openMore();
+    if (act === 'full'){ store.set('ml_view', 'full'); return close(); }
+  });
+
+  function open(){
+    on = true; sym = null;
+    if (location.hash && location.hash !== '#lot') goTab('lot');
+    document.body.classList.add('quick-on'); draw();
+  }
+  function close(){
+    on = false; document.body.classList.remove('quick-on');
+    drawRail(); drawLot(true);
+  }
+
+  /* 手机完整版：加四个大标题，顺序由 CSS 排成 品种 → 账户风险 → 止损 → 手数 */
+  [['gh1', '1', T('货币 / 品种', 'Symbol')], ['gh2', '2', T('账户和风险 Risk', 'Account & risk')], ['gh3', '3', T('止损 Stop loss', 'Stop loss')], ['gh4', '', T('手数 Lot size', 'Lot size')]].forEach(([id, n, text]) => {
+    const h = document.createElement('h3'); h.className = 'ghead'; h.id = id; h.innerHTML = (n ? `<i>${n}</i>` : '') + text; $('#s-lot').appendChild(h);
+  });
+
+  /* 完整版里的入口 */
+  const back = document.createElement('button');
+  back.id = 'qk-open'; back.textContent = T('快速模式', 'Quick mode');
+  back.onclick = () => { store.set('ml_view', 'quick'); open(); };
+  $('#s-lot').prepend(back);
+
+  /* 完整版重画的时候，这里跟着重画 */
+  const drawFull = drawLot;
+  drawLot = function(quiet){ drawFull(quiet); draw(); };
+
+  PHONE.addEventListener('change', () => { if (!PHONE.matches && on) close(); });
+  /* 每次打开照上一次选的：快速版或完整版（第一次是完整版） */
+  addEventListener('DOMContentLoaded', () => { const h = location.hash.slice(1); if (PHONE.matches && store.get('ml_view', 'full') === 'quick' && (!h || h === 'lot')) open(); });
+  return {open, close};
+})();
 </script>
 <script>
 /* 市场：24 小时表盘、纳指 / 黄金开收市倒数、伦敦 / 美股开盘、新闻时间线。全部显示马来西亚时间。 */
