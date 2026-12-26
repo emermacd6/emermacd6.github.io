@@ -4,8 +4,8 @@
     "div:GBPCAD:6H": "bullish",
     "div:NZDUSD:6H": "bullish",
     "div:AUDCHF:90M": "bearish",
-    "div:EURUSD:23M": "bullish",
-    "div:NZDUSD:90M": "bullish",
+    "div:EURUSD:23M": "bearish",
+    "div:NZDUSD:90M": "bearish",
     "div:NZDUSD:2H": "bullish",
     "div:GBPJPY:5M": "bearish",
     "div:GBPCHF:7M": "bullish",
@@ -21,7 +21,7 @@
     "mega:EURUSD:1H+30M": "bearish",
     "mega:EURUSD:3H+6H": "bearish",
     "div:GBPJPY:23M": "bearish",
-    "div:GBPCAD:30M": "bullish",
+    "div:GBPCAD:30M": "bearish",
     "div:GBPCAD:45M": "bullish",
     "div:AUDUSD:45M": "bearish",
     "div:AUDUSD:1H": "bearish",
@@ -29,9 +29,9 @@
     "div:NZDUSD:10M": "bearish",
     "div:EURUSD:45M": "bearish",
     "div:GBPJPY:7M": "bearish",
-    "div:GBPCAD:5M": "bearish",
+    "div:GBPCAD:5M": "bullish",
     "div:GBPCAD:10M": "bearish",
-    "div:GBPCAD:20M": "bullish",
+    "div:GBPCAD:20M": "bearish",
     "div:GBPCAD:40M": "bullish",
     "div:GBPCAD:2H": "bullish",
     "mega:GBPCAD:10M+5M": "bearish",
@@ -42,7 +42,7 @@
     "div:AUDUSD:40M": "bearish",
     "div:AUDCHF:23M": "bullish",
     "div:NZDUSD:5M": "bullish",
-    "div:NZDUSD:12M": "bearish",
+    "div:NZDUSD:12M": "bullish",
     "mega:NZDUSD:10M+5M": "bullish",
     "div:EURUSD:7M": "bullish",
     "mega:EURUSD:15M+30M": "bearish",
@@ -54,37 +54,37 @@
     "div:GBPJPY:2H": "bullish",
     "div:GBPJPY:4H": "bullish",
     "mega:GBPJPY:2H+4H": "bullish",
-    "div:GBPCAD:23M": "bullish",
+    "div:GBPCAD:23M": "bearish",
     "div:GBPCHF:5M": "bullish",
     "div:GBPCHF:20M": "bullish",
     "div:GBPCHF:30M": "bullish",
     "div:GBPCHF:40M": "bullish",
     "div:GBPCHF:1H": "bearish",
     "div:GBPCHF:90M": "bullish",
-    "div:GBPCHF:2H": "bearish",
+    "div:GBPCHF:2H": "bullish",
     "div:GBPCHF:4H": "bearish",
     "mega:GBPCHF:10M+20M": "bullish",
     "mega:GBPCHF:20M+40M": "bearish",
     "mega:GBPCHF:1H+30M": "bullish",
     "mega:GBPCHF:2H+4H": "bearish",
-    "div:AUDUSD:7M": "bullish",
+    "div:AUDUSD:7M": "bearish",
     "div:AUDUSD:12M": "bearish",
     "div:AUDCHF:12M": "bearish",
-    "div:AUDCHF:15M": "bearish",
+    "div:AUDCHF:15M": "bullish",
     "div:AUDCHF:1H": "bullish",
     "div:AUDCHF:4H": "bearish",
     "div:NZDUSD:45M": "bearish",
     "div:NZDUSD:1H": "bearish",
     "mega:NZDUSD:45M+90M": "bearish",
-    "div:GBPJPY:40M": "bullish",
+    "div:GBPJPY:40M": "bearish",
     "div:GBPJPY:45M": "bullish",
     "div:GBPCAD:3M": "bearish",
-    "div:GBPCAD:7M": "bearish",
+    "div:GBPCAD:7M": "bullish",
     "div:GBPCAD:90M": "bullish",
     "div:GBPCAD:4H": "bullish",
     "mega:GBPCAD:45M+90M": "bullish",
     "div:AUDUSD:3M": "bearish",
-    "div:AUDUSD:23M": "bearish",
+    "div:AUDUSD:23M": "bullish",
     "div:AUDCHF:20M": "bullish",
     "div:AUDCHF:45M": "bearish",
     "mega:NZDUSD:1H+2H": "bullish",
@@ -99,7 +99,7 @@
     "div:NZDUSD:23M": "bearish",
     "mega:EURUSD:1H+2H": "bullish",
     "mega:EURUSD:3H+90M": "bearish",
-    "div:GBPJPY:30M": "bullish",
+    "div:GBPJPY:30M": "bearish",
     "div:GBPCAD:12M": "bearish",
     "div:GBPCAD:15M": "bullish",
     "div:GBPCHF:3M": "bearish",
@@ -111,14 +111,14 @@
     "div:GBPJPY:12M": "bullish",
     "div:GBPCHF:12M": "bearish",
     "div:GBPCHF:15M": "bullish",
-    "div:AUDUSD:15M": "bearish",
+    "div:AUDUSD:15M": "bullish",
     "div:AUDUSD:3H": "bullish",
     "mega:AUDUSD:3H+90M": "bearish",
     "div:AUDCHF:10M": "bearish",
     "div:EURUSD:40M": "bearish",
     "div:AUDUSD:20M": "bearish",
     "div:AUDUSD:6H": "bullish",
-    "div:EURUSD:20M": "bullish",
+    "div:EURUSD:20M": "bearish",
     "div:EURUSD:4H": "bullish",
     "mega:EURUSD:2H+4H": "bullish",
     "div:GBPCAD:1H": "bullish",
@@ -127,7 +127,7 @@
     "mega:GBPCAD:1H+2H": "bearish",
     "mega:GBPCAD:2H+4H": "bearish",
     "div:GBPCHF:45M": "bullish",
-    "mega:GBPCHF:45M+90M": "bearish",
+    "mega:GBPCHF:45M+90M": "bullish",
     "mega:AUDUSD:15M+30M": "bearish",
     "div:NZDUSD:30M": "bearish",
     "div:NZDUSD:40M": "bearish",
@@ -139,7 +139,7 @@
     "mega:GBPCAD:15M+30M": "bullish",
     "div:GBPCHF:3H": "bearish",
     "mega:AUDUSD:1H+30M": "bearish",
-    "div:NZDUSD:15M": "bearish",
+    "div:NZDUSD:15M": "bullish",
     "mega:AUDUSD:45M+90M": "bearish",
     "mega:AUDCHF:1H+2H": "bullish",
     "mega:EURUSD:10M+5M": "bearish",
@@ -150,7 +150,7 @@
     "mega:NZDUSD:15M+30M": "bearish",
     "div:GBPJPY:10M": "bearish",
     "div:AUDCHF:30M": "bullish",
-    "mega:AUDCHF:15M+30M": "bearish",
+    "mega:AUDCHF:15M+30M": "bullish",
     "mega:AUDCHF:1H+30M": "bullish",
     "mega:NZDUSD:10M+20M": "bearish",
     "mega:EURUSD:10M+20M": "bearish",
@@ -182,16 +182,16 @@
     "div:NZDUSD:4H": "bullish",
     "div:XAUUSD:20M": "bearish",
     "mega:GBPJPY:10M+5M": "bearish",
-    "div:XAUUSD:5M": "bearish",
+    "div:XAUUSD:5M": "bullish",
     "mega:EURUSD:20M+40M": "bearish",
     "mega:XAUUSD:10M+5M": "bearish",
     "mega:XAUUSD:10M+20M": "bearish",
     "div:XAUUSD:7M": "bearish",
-    "div:XAUUSD:15M": "bearish",
+    "div:XAUUSD:15M": "bullish",
     "div:XAUUSD:30M": "bullish",
     "div:XAUUSD:6H": "bearish",
     "mega:XAUUSD:15M+30M": "bullish",
-    "div:XAUUSD:3M": "bearish",
+    "div:XAUUSD:3M": "bullish",
     "div:XAUUSD:45M": "bullish",
     "div:XAUUSD:1H": "bullish",
     "div:XAUUSD:2H": "bearish",
@@ -216,47 +216,56 @@
   "currentSignals": {
     "XAUUSD": {
       "3M": {
-        "type": "bearish",
+        "type": "bullish",
         "p2": {
-          "idx": 1623,
-          "type": "peak",
-          "value": 0.025711576124194835,
+          "idx": 1657,
+          "type": "valley",
+          "value": -0.004653764230624802,
           "confirmed": true
         },
         "confirmed": true
       },
-      "5M": null,
-      "7M": null,
-      "10M": {
+      "5M": {
+        "type": "bullish",
+        "p2": {
+          "idx": 944,
+          "type": "valley",
+          "value": -0.011725902356374718,
+          "confirmed": true
+        },
+        "confirmed": true
+      },
+      "7M": {
         "type": "bearish",
         "p2": {
-          "idx": 495,
+          "idx": 712,
           "type": "peak",
-          "value": 0.021023704476192506,
-          "confirmed": true
+          "value": 0.020584394650086324,
+          "confirmed": false
         },
         "confirmed": false
       },
-      "12M": {
-        "type": "bearish",
+      "10M": null,
+      "12M": null,
+      "15M": {
+        "type": "bullish",
         "p2": {
-          "idx": 395,
-          "type": "peak",
-          "value": 0.08492277443065177,
+          "idx": 1995,
+          "type": "valley",
+          "value": -0.005543540959934035,
           "confirmed": true
         },
         "confirmed": true
       },
-      "15M": null,
       "20M": null,
       "23M": null,
       "30M": null,
       "40M": {
         "type": "bearish",
         "p2": {
-          "idx": 111,
+          "idx": 104,
           "type": "peak",
-          "value": 1.0623770191750737,
+          "value": 0.20396311227295882,
           "confirmed": true
         },
         "confirmed": false
@@ -264,7 +273,7 @@
       "45M": {
         "type": "bearish",
         "p2": {
-          "idx": 1984,
+          "idx": 1953,
           "type": "peak",
           "value": 1.6601228935674044,
           "confirmed": true
@@ -275,7 +284,7 @@
       "90M": {
         "type": "bullish",
         "p2": {
-          "idx": 969,
+          "idx": 953,
           "type": "valley",
           "value": -7.406203664239911,
           "confirmed": true
@@ -285,7 +294,7 @@
       "2H": {
         "type": "bullish",
         "p2": {
-          "idx": 1476,
+          "idx": 1464,
           "type": "valley",
           "value": -10.82925423980305,
           "confirmed": true
@@ -295,7 +304,7 @@
       "3H": {
         "type": "bullish",
         "p2": {
-          "idx": 644,
+          "idx": 636,
           "type": "valley",
           "value": -16.92731457908667,
           "confirmed": true
@@ -305,7 +314,7 @@
       "4H": {
         "type": "bullish",
         "p2": {
-          "idx": 1182,
+          "idx": 1176,
           "type": "valley",
           "value": -18.523483403198043,
           "confirmed": true
@@ -315,7 +324,7 @@
       "6H": {
         "type": "bullish",
         "p2": {
-          "idx": 474,
+          "idx": 470,
           "type": "valley",
           "value": -15.712242476143729,
           "confirmed": true
@@ -324,85 +333,85 @@
       }
     },
     "EURUSD": {
-      "3M": {
-        "type": "bearish",
-        "p2": {
-          "idx": 1663,
-          "type": "peak",
-          "value": 0.00004916098560592275,
-          "confirmed": true
-        },
-        "confirmed": false
-      },
-      "5M": {
-        "type": "bearish",
-        "p2": {
-          "idx": 997,
-          "type": "peak",
-          "value": 0.000019700431264757512,
-          "confirmed": false
-        },
-        "confirmed": false
-      },
+      "3M": null,
+      "5M": null,
       "7M": {
         "type": "bearish",
         "p2": {
-          "idx": 712,
+          "idx": 709,
           "type": "peak",
-          "value": 0.00006752967632173146,
-          "confirmed": false
+          "value": 0.00022035034226064454,
+          "confirmed": true
         },
         "confirmed": false
       },
       "10M": {
         "type": "bearish",
         "p2": {
-          "idx": 493,
+          "idx": 499,
           "type": "peak",
-          "value": 0.00006062357422420561,
-          "confirmed": true
-        },
-        "confirmed": false
-      },
-      "12M": null,
-      "15M": {
-        "type": "bearish",
-        "p2": {
-          "idx": 1994,
-          "type": "peak",
-          "value": 0.00003400468123215816,
-          "confirmed": true
-        },
-        "confirmed": false
-      },
-      "20M": null,
-      "23M": null,
-      "30M": {
-        "type": "bearish",
-        "p2": {
-          "idx": 1993,
-          "type": "peak",
-          "value": 0.00008369951984077417,
-          "confirmed": true
-        },
-        "confirmed": true
-      },
-      "40M": {
-        "type": "bearish",
-        "p2": {
-          "idx": 122,
-          "type": "peak",
-          "value": 0.0001735955469333028,
+          "value": 0.00016514537021738995,
           "confirmed": false
         },
         "confirmed": false
       },
-      "45M": null,
-      "1H": null,
+      "12M": {
+        "type": "bearish",
+        "p2": {
+          "idx": 416,
+          "type": "peak",
+          "value": 0.0000895735513861684,
+          "confirmed": false
+        },
+        "confirmed": false
+      },
+      "15M": null,
+      "20M": {
+        "type": "bearish",
+        "p2": {
+          "idx": 192,
+          "type": "peak",
+          "value": 0.0000638643395525218,
+          "confirmed": true
+        },
+        "confirmed": true
+      },
+      "23M": {
+        "type": "bearish",
+        "p2": {
+          "idx": 174,
+          "type": "peak",
+          "value": 0.000029191220222379854,
+          "confirmed": true
+        },
+        "confirmed": true
+      },
+      "30M": null,
+      "40M": null,
+      "45M": {
+        "type": "bearish",
+        "p2": {
+          "idx": 1982,
+          "type": "peak",
+          "value": 0.0005899708110113089,
+          "confirmed": true
+        },
+        "confirmed": true
+      },
+      "1H": {
+        "type": "bearish",
+        "p2": {
+          "idx": 1986,
+          "type": "peak",
+          "value": 0.000569042710155454,
+          "confirmed": true
+        },
+        "confirmed": true
+      },
       "90M": {
         "type": "bearish",
         "p2": {
-          "idx": 956,
+          "idx": 940,
           "type": "peak",
           "value": 0.0004146647306872975,
           "confirmed": true
@@ -412,7 +421,7 @@
       "2H": {
         "type": "bearish",
         "p2": {
-          "idx": 1466,
+          "idx": 1454,
           "type": "peak",
           "value": 0.00045460430321409007,
           "confirmed": true
@@ -422,7 +431,7 @@
       "3H": {
         "type": "bullish",
         "p2": {
-          "idx": 618,
+          "idx": 610,
           "type": "valley",
           "value": -0.0016561072289149603,
           "confirmed": true
@@ -432,7 +441,7 @@
       "4H": {
         "type": "bullish",
         "p2": {
-          "idx": 1162,
+          "idx": 1156,
           "type": "valley",
           "value": -0.0019822883124946955,
           "confirmed": true
@@ -442,7 +451,7 @@
       "6H": {
         "type": "bullish",
         "p2": {
-          "idx": 493,
+          "idx": 489,
           "type": "valley",
           "value": -0.0009767338289432548,
           "confirmed": true
@@ -455,9 +464,9 @@
       "5M": {
         "type": "bearish",
         "p2": {
-          "idx": 980,
+          "idx": 938,
           "type": "peak",
-          "value": 0.00969860649348675,
+          "value": 0.01207944484502832,
           "confirmed": true
         },
         "confirmed": true
@@ -465,40 +474,31 @@
       "7M": {
         "type": "bearish",
         "p2": {
-          "idx": 692,
+          "idx": 670,
           "type": "peak",
-          "value": 0.03298596038277424,
-          "confirmed": true
-        },
-        "confirmed": true
-      },
-      "10M": null,
-      "12M": {
-        "type": "bullish",
-        "p2": {
-          "idx": 373,
-          "type": "valley",
-          "value": -0.05408458710581954,
-          "confirmed": true
-        },
-        "confirmed": true
-      },
-      "15M": {
-        "type": "bearish",
-        "p2": {
-          "idx": 1996,
-          "type": "peak",
-          "value": 0.038255130711860375,
+          "value": 0.0370437375759991,
           "confirmed": true
         },
         "confirmed": false
       },
+      "10M": {
+        "type": "bullish",
+        "p2": {
+          "idx": 492,
+          "type": "valley",
+          "value": -0.024102245236434783,
+          "confirmed": true
+        },
+        "confirmed": false
+      },
+      "12M": null,
+      "15M": null,
       "20M": {
         "type": "bearish",
         "p2": {
-          "idx": 208,
+          "idx": 238,
           "type": "peak",
-          "value": 0.03183922948690565,
+          "value": 0.04015310242598957,
           "confirmed": true
         },
         "confirmed": true
@@ -506,60 +506,87 @@
       "23M": {
         "type": "bearish",
         "p2": {
-          "idx": 180,
+          "idx": 201,
           "type": "peak",
-          "value": 0.053456314792072135,
+          "value": 0.04064410718856948,
+          "confirmed": true
+        },
+        "confirmed": false
+      },
+      "30M": {
+        "type": "bearish",
+        "p2": {
+          "idx": 1987,
+          "type": "peak",
+          "value": 0.04616298815651021,
           "confirmed": true
         },
         "confirmed": true
       },
-      "30M": null,
       "40M": {
         "type": "bearish",
         "p2": {
-          "idx": 122,
+          "idx": 96,
           "type": "peak",
-          "value": 0.051037955945105296,
-          "confirmed": false
+          "value": 0.04619644719451799,
+          "confirmed": true
         },
-        "confirmed": false
+        "confirmed": true
       },
-      "45M": null,
-      "1H": {
+      "45M": {
         "type": "bearish",
         "p2": {
-          "idx": 1996,
+          "idx": 1994,
           "type": "peak",
-          "value": 0.08418871881622181,
+          "value": 0.07175953383796241,
           "confirmed": true
         },
         "confirmed": false
       },
-      "90M": null,
+      "1H": {
+        "type": "bearish",
+        "p2": {
+          "idx": 1988,
+          "type": "peak",
+          "value": 0.06110390652875708,
+          "confirmed": true
+        },
+        "confirmed": false
+      },
+      "90M": {
+        "type": "bearish",
+        "p2": {
+          "idx": 992,
+          "type": "peak",
+          "value": 0.1266168043913467,
+          "confirmed": true
+        },
+        "confirmed": false
+      },
       "2H": {
         "type": "bearish",
         "p2": {
-          "idx": 1497,
+          "idx": 1493,
           "type": "peak",
-          "value": 0.15406623984895873,
-          "confirmed": false
+          "value": 0.13160650370932103,
+          "confirmed": true
         },
         "confirmed": false
       },
       "3H": {
-        "type": "bullish",
+        "type": "bearish",
         "p2": {
-          "idx": 641,
-          "type": "valley",
-          "value": -0.09169553104794659,
-          "confirmed": true
+          "idx": 665,
+          "type": "peak",
+          "value": 0.14942831367542908,
+          "confirmed": false
         },
-        "confirmed": true
+        "confirmed": false
       },
       "4H": {
         "type": "bullish",
         "p2": {
-          "idx": 1189,
+          "idx": 1183,
           "type": "valley",
           "value": -0.10594100038812826,
           "confirmed": true
@@ -571,42 +598,42 @@
     "GBPCAD": {
       "3M": null,
       "5M": {
-        "type": "bearish",
+        "type": "bullish",
         "p2": {
-          "idx": 991,
-          "type": "peak",
-          "value": 0.00011702247292100232,
+          "idx": 983,
+          "type": "valley",
+          "value": -0.00027137356429585147,
           "confirmed": true
         },
         "confirmed": true
       },
-      "7M": null,
-      "10M": {
-        "type": "bearish",
+      "7M": {
+        "type": "bullish",
         "p2": {
-          "idx": 493,
-          "type": "peak",
-          "value": 0.00031391299485505897,
+          "idx": 702,
+          "type": "valley",
+          "value": -0.0002922970438055117,
+          "confirmed": true
+        },
+        "confirmed": true
+      },
+      "10M": null,
+      "12M": {
+        "type": "bullish",
+        "p2": {
+          "idx": 410,
+          "type": "valley",
+          "value": -0.00029643333429096863,
           "confirmed": true
         },
         "confirmed": false
       },
-      "12M": {
-        "type": "bearish",
-        "p2": {
-          "idx": 343,
-          "type": "peak",
-          "value": 0.00002657104735082072,
-          "confirmed": true
-        },
-        "confirmed": true
-      },
       "15M": {
         "type": "bearish",
         "p2": {
-          "idx": 1996,
+          "idx": 1977,
           "type": "peak",
-          "value": 0.0004055496830082106,
+          "value": 0.0005846527563395654,
           "confirmed": true
         },
         "confirmed": false
@@ -614,59 +641,50 @@
       "20M": {
         "type": "bearish",
         "p2": {
-          "idx": 197,
+          "idx": 205,
           "type": "peak",
-          "value": 0.0006239351433865448,
+          "value": 0.00018472932598001535,
           "confirmed": true
         },
-        "confirmed": false
+        "confirmed": true
       },
       "23M": {
         "type": "bearish",
         "p2": {
-          "idx": 171,
+          "idx": 179,
           "type": "peak",
-          "value": 0.0006399799939038608,
+          "value": 0.0002753936619441788,
+          "confirmed": true
+        },
+        "confirmed": true
+      },
+      "30M": {
+        "type": "bearish",
+        "p2": {
+          "idx": 1970,
+          "type": "peak",
+          "value": 0.00026395325129136005,
+          "confirmed": true
+        },
+        "confirmed": true
+      },
+      "40M": null,
+      "45M": {
+        "type": "bearish",
+        "p2": {
+          "idx": 1979,
+          "type": "peak",
+          "value": 0.0003037754330168507,
           "confirmed": true
         },
         "confirmed": false
       },
-      "30M": null,
-      "40M": null,
-      "45M": {
-        "type": "bullish",
-        "p2": {
-          "idx": 1962,
-          "type": "valley",
-          "value": -0.000042496120532309334,
-          "confirmed": true
-        },
-        "confirmed": true
-      },
-      "1H": {
-        "type": "bullish",
-        "p2": {
-          "idx": 1959,
-          "type": "valley",
-          "value": -0.0009196911237259187,
-          "confirmed": true
-        },
-        "confirmed": true
-      },
-      "90M": {
-        "type": "bullish",
-        "p2": {
-          "idx": 972,
-          "type": "valley",
-          "value": -0.0012340496867657702,
-          "confirmed": true
-        },
-        "confirmed": true
-      },
+      "1H": null,
+      "90M": null,
       "2H": {
         "type": "bullish",
         "p2": {
-          "idx": 1495,
+          "idx": 1483,
           "type": "valley",
           "value": -0.00036059625910866977,
           "confirmed": true
@@ -676,17 +694,17 @@
       "3H": {
         "type": "bullish",
         "p2": {
-          "idx": 653,
+          "idx": 645,
           "type": "valley",
           "value": -0.0023568977092334187,
           "confirmed": true
         },
-        "confirmed": false
+        "confirmed": true
       },
       "4H": {
         "type": "bullish",
         "p2": {
-          "idx": 1189,
+          "idx": 1183,
           "type": "valley",
           "value": -0.002884571691384563,
           "confirmed": true
@@ -699,9 +717,9 @@
       "3M": {
         "type": "bearish",
         "p2": {
-          "idx": 1647,
+          "idx": 1609,
           "type": "peak",
-          "value": 0.00020661338776628568,
+          "value": 0.00034264535134420626,
           "confirmed": true
         },
         "confirmed": true
@@ -709,20 +727,20 @@
       "5M": {
         "type": "bearish",
         "p2": {
-          "idx": 999,
+          "idx": 993,
           "type": "peak",
-          "value": 0.000195421735509127,
-          "confirmed": false
+          "value": 0.0002151151972102916,
+          "confirmed": true
         },
         "confirmed": false
       },
       "7M": {
         "type": "bearish",
         "p2": {
-          "idx": 713,
+          "idx": 711,
           "type": "peak",
-          "value": 0.0002577176682707627,
-          "confirmed": false
+          "value": 0.000290625085000773,
+          "confirmed": true
         },
         "confirmed": false
       },
@@ -731,57 +749,57 @@
         "p2": {
           "idx": 499,
           "type": "peak",
-          "value": 0.0003599868042671872,
+          "value": 0.00017143879454128985,
           "confirmed": false
         },
         "confirmed": false
       },
-      "12M": null,
-      "15M": null,
+      "12M": {
+        "type": "bearish",
+        "p2": {
+          "idx": 416,
+          "type": "peak",
+          "value": 0.00018775655231428878,
+          "confirmed": false
+        },
+        "confirmed": false
+      },
+      "15M": {
+        "type": "bullish",
+        "p2": {
+          "idx": 1980,
+          "type": "valley",
+          "value": -0.0005566138978412294,
+          "confirmed": true
+        },
+        "confirmed": true
+      },
       "20M": {
         "type": "bullish",
         "p2": {
-          "idx": 230,
+          "idx": 229,
           "type": "valley",
-          "value": -0.00017321708067941088,
+          "value": -0.0007246708391097645,
           "confirmed": true
         },
-        "confirmed": false
+        "confirmed": true
       },
       "23M": {
         "type": "bullish",
         "p2": {
-          "idx": 139,
+          "idx": 205,
           "type": "valley",
-          "value": -0.00014978583865699058,
+          "value": -0.0007883485922297595,
           "confirmed": true
         },
-        "confirmed": true
+        "confirmed": false
       },
-      "30M": {
-        "type": "bullish",
-        "p2": {
-          "idx": 1939,
-          "type": "valley",
-          "value": -0.00022020399572908467,
-          "confirmed": true
-        },
-        "confirmed": true
-      },
-      "40M": {
-        "type": "bullish",
-        "p2": {
-          "idx": 71,
-          "type": "valley",
-          "value": -0.0004978833119464454,
-          "confirmed": true
-        },
-        "confirmed": true
-      },
+      "30M": null,
+      "40M": null,
       "45M": {
         "type": "bullish",
         "p2": {
-          "idx": 1951,
+          "idx": 1920,
           "type": "valley",
           "value": -0.0005409902035118375,
           "confirmed": true
@@ -791,7 +809,7 @@
       "1H": {
         "type": "bullish",
         "p2": {
-          "idx": 1990,
+          "idx": 1966,
           "type": "valley",
           "value": -0.0003221984221508656,
           "confirmed": true
@@ -801,125 +819,116 @@
       "90M": {
         "type": "bullish",
         "p2": {
-          "idx": 995,
+          "idx": 979,
           "type": "valley",
           "value": -0.00040806639976076475,
           "confirmed": true
         },
-        "confirmed": false
+        "confirmed": true
       },
       "2H": {
         "type": "bullish",
         "p2": {
-          "idx": 1495,
+          "idx": 1483,
           "type": "valley",
           "value": -0.0006485909238853615,
           "confirmed": true
         },
-        "confirmed": false
+        "confirmed": true
       },
       "3H": {
         "type": "bullish",
         "p2": {
-          "idx": 656,
+          "idx": 666,
           "type": "valley",
-          "value": -0.0012985943573440295,
-          "confirmed": true
+          "value": -0.0007577892691861265,
+          "confirmed": false
         },
         "confirmed": false
       },
       "4H": {
         "type": "bullish",
         "p2": {
-          "idx": 1181,
+          "idx": 1199,
           "type": "valley",
-          "value": -0.0014213848734334622,
-          "confirmed": true
-        },
-        "confirmed": false
-      },
-      "6H": null
-    },
-    "AUDUSD": {
-      "3M": null,
-      "5M": null,
-      "7M": null,
-      "10M": {
-        "type": "bearish",
-        "p2": {
-          "idx": 498,
-          "type": "peak",
-          "value": 0.00003193002483381502,
+          "value": -0.001024181386614531,
           "confirmed": false
         },
         "confirmed": false
       },
-      "12M": {
-        "type": "bearish",
+      "6H": {
+        "type": "bullish",
         "p2": {
-          "idx": 412,
-          "type": "peak",
-          "value": 0.00005864755951801026,
-          "confirmed": true
+          "idx": 499,
+          "type": "valley",
+          "value": -0.0016151812690148315,
+          "confirmed": false
         },
         "confirmed": false
+      }
+    },
+    "AUDUSD": {
+      "3M": {
+        "type": "bearish",
+        "p2": {
+          "idx": 1604,
+          "type": "peak",
+          "value": 0.000015337724224351312,
+          "confirmed": true
+        },
+        "confirmed": true
       },
+      "5M": null,
+      "7M": {
+        "type": "bearish",
+        "p2": {
+          "idx": 693,
+          "type": "peak",
+          "value": 0.00003405521364385766,
+          "confirmed": true
+        },
+        "confirmed": true
+      },
+      "10M": null,
+      "12M": null,
       "15M": {
-        "type": "bearish",
+        "type": "bullish",
         "p2": {
-          "idx": 1994,
-          "type": "peak",
-          "value": 0.00004661854756060624,
-          "confirmed": true
-        },
-        "confirmed": false
-      },
-      "20M": {
-        "type": "bearish",
-        "p2": {
-          "idx": 185,
-          "type": "peak",
-          "value": 0.0004098142718126363,
+          "idx": 1978,
+          "type": "valley",
+          "value": -0.000038288253851548326,
           "confirmed": true
         },
         "confirmed": true
       },
+      "20M": null,
       "23M": {
-        "type": "bearish",
+        "type": "bullish",
         "p2": {
-          "idx": 161,
-          "type": "peak",
-          "value": 0.0004148822131432306,
+          "idx": 177,
+          "type": "valley",
+          "value": -0.00002579118239909306,
           "confirmed": true
         },
         "confirmed": true
       },
-      "30M": {
-        "type": "bearish",
-        "p2": {
-          "idx": 1970,
-          "type": "peak",
-          "value": 0.00007675285160668732,
-          "confirmed": true
-        },
-        "confirmed": true
-      },
+      "30M": null,
       "40M": {
         "type": "bearish",
         "p2": {
-          "idx": 104,
+          "idx": 102,
           "type": "peak",
-          "value": 0.00018217171813361688,
+          "value": 0.00001122788251317619,
           "confirmed": true
         },
         "confirmed": true
       },
       "45M": {
-        "type": "bearish",
+        "type": "bullish",
         "p2": {
-          "idx": 1998,
-          "type": "peak",
-          "value": 0.00006010117578503227,
+          "idx": 1999,
+          "type": "valley",
+          "value": -0.00008200872514174673,
           "confirmed": false
         },
         "confirmed": false
@@ -927,27 +936,27 @@
       "1H": {
         "type": "bearish",
         "p2": {
-          "idx": 1930,
+          "idx": 1994,
           "type": "peak",
-          "value": 0.0005634766995079588,
-          "confirmed": true
-        },
-        "confirmed": true
-      },
-      "90M": {
-        "type": "bearish",
-        "p2": {
-          "idx": 985,
-          "type": "peak",
-          "value": 0.0007755479135591603,
+          "value": 0.000026026907808396338,
           "confirmed": true
         },
         "confirmed": false
       },
+      "90M": {
+        "type": "bearish",
+        "p2": {
+          "idx": 969,
+          "type": "peak",
+          "value": 0.0007755479135591603,
+          "confirmed": true
+        },
+        "confirmed": true
+      },
       "2H": {
         "type": "bearish",
         "p2": {
-          "idx": 1487,
+          "idx": 1475,
           "type": "peak",
           "value": 0.0007983170069435497,
           "confirmed": true
@@ -957,7 +966,7 @@
       "3H": {
         "type": "bearish",
         "p2": {
-          "idx": 659,
+          "idx": 651,
           "type": "peak",
           "value": 0.0010862110264898694,
           "confirmed": true
@@ -967,73 +976,64 @@
       "4H": {
         "type": "bearish",
         "p2": {
-          "idx": 1195,
+          "idx": 1189,
           "type": "peak",
           "value": 0.0011674399752285014,
           "confirmed": true
         },
         "confirmed": false
       },
-      "6H": {
-        "type": "bullish",
-        "p2": {
-          "idx": 432,
-          "type": "valley",
-          "value": -0.0011205050385545423,
-          "confirmed": true
-        },
-        "confirmed": true
-      }
+      "6H": null
     },
     "AUDCHF": {
       "3M": {
         "type": "bearish",
         "p2": {
-          "idx": 1645,
+          "idx": 1663,
           "type": "peak",
-          "value": 0.00014653462552594032,
+          "value": 0.00005503339844992183,
           "confirmed": true
         },
-        "confirmed": true
+        "confirmed": false
       },
       "5M": {
         "type": "bearish",
         "p2": {
-          "idx": 998,
+          "idx": 997,
           "type": "peak",
-          "value": 0.00017931755607081268,
+          "value": 0.00009251168338875182,
           "confirmed": false
         },
         "confirmed": false
       },
-      "7M": {
-        "type": "bearish",
+      "7M": null,
+      "10M": null,
+      "12M": {
+        "type": "bullish",
         "p2": {
-          "idx": 713,
-          "type": "peak",
-          "value": 0.00014447117075566673,
-          "confirmed": false
+          "idx": 392,
+          "type": "valley",
+          "value": -0.00025135139394927286,
+          "confirmed": true
         },
         "confirmed": false
       },
-      "10M": {
-        "type": "bearish",
+      "15M": {
+        "type": "bullish",
         "p2": {
-          "idx": 498,
-          "type": "peak",
-          "value": 0.0001878846416891733,
-          "confirmed": false
+          "idx": 1980,
+          "type": "valley",
+          "value": -0.0002740559161974465,
+          "confirmed": true
         },
-        "confirmed": false
+        "confirmed": true
       },
-      "12M": null,
-      "15M": null,
       "20M": {
         "type": "bullish",
         "p2": {
-          "idx": 232,
+          "idx": 228,
           "type": "valley",
-          "value": -0.00007115864197693167,
+          "value": -0.0004031853003563235,
           "confirmed": true
         },
         "confirmed": true
@@ -1041,9 +1041,9 @@
       "23M": {
         "type": "bullish",
         "p2": {
-          "idx": 197,
+          "idx": 205,
           "type": "valley",
-          "value": -0.00006912269652692427,
+          "value": -0.00044094194926358465,
           "confirmed": true
         },
         "confirmed": true
@@ -1051,7 +1051,7 @@
       "30M": {
         "type": "bullish",
         "p2": {
-          "idx": 1976,
+          "idx": 1929,
           "type": "valley",
           "value": -0.00014834488962811587,
           "confirmed": true
@@ -1060,11 +1060,20 @@
       },
       "40M": null,
       "45M": null,
-      "1H": null,
+      "1H": {
+        "type": "bullish",
+        "p2": {
+          "idx": 1999,
+          "type": "valley",
+          "value": -0.00027027718358163533,
+          "confirmed": false
+        },
+        "confirmed": false
+      },
       "90M": {
         "type": "bearish",
         "p2": {
-          "idx": 991,
+          "idx": 975,
           "type": "peak",
           "value": 0.00003732068888440132,
           "confirmed": true
@@ -1074,137 +1083,10 @@
       "2H": {
         "type": "bearish",
         "p2": {
-          "idx": 1499,
+          "idx": 1488,
           "type": "peak",
-          "value": 0.00010473024432855471,
-          "confirmed": false
-        },
-        "confirmed": false
-      },
-      "3H": {
-        "type": "bearish",
-        "p2": {
-          "idx": 657,
-          "type": "peak",
-          "value": 0.00042217848405146086,
+          "value": 0.0001733460447104207,
           "confirmed": true
-        },
-        "confirmed": false
-      },
-      "4H": {
-        "type": "bearish",
-        "p2": {
-          "idx": 1199,
-          "type": "peak",
-          "value": 0.00032084897968887027,
-          "confirmed": false
-        },
-        "confirmed": false
-      },
-      "6H": null
-    },
-    "NZDUSD": {
-      "3M": null,
-      "5M": {
-        "type": "bearish",
-        "p2": {
-          "idx": 998,
-          "type": "peak",
-          "value": 0.00003670772267949651,
-          "confirmed": false
-        },
-        "confirmed": false
-      },
-      "7M": {
-        "type": "bearish",
-        "p2": {
-          "idx": 709,
-          "type": "peak",
-          "value": 0.00009018603799204605,
-          "confirmed": true
-        },
-        "confirmed": false
-      },
-      "10M": null,
-      "12M": {
-        "type": "bullish",
-        "p2": {
-          "idx": 371,
-          "type": "valley",
-          "value": -0.000048213448057499164,
-          "confirmed": true
-        },
-        "confirmed": false
-      },
-      "15M": null,
-      "20M": null,
-      "23M": {
-        "type": "bearish",
-        "p2": {
-          "idx": 167,
-          "type": "peak",
-          "value": 0.00031266540091456907,
-          "confirmed": true
-        },
-        "confirmed": true
-      },
-      "30M": {
-        "type": "bearish",
-        "p2": {
-          "idx": 1959,
-          "type": "peak",
-          "value": 0.0003574645756072581,
-          "confirmed": true
-        },
-        "confirmed": true
-      },
-      "40M": {
-        "type": "bearish",
-        "p2": {
-          "idx": 121,
-          "type": "peak",
-          "value": 0.00021907863666292826,
-          "confirmed": true
-        },
-        "confirmed": false
-      },
-      "45M": {
-        "type": "bearish",
-        "p2": {
-          "idx": 1999,
-          "type": "peak",
-          "value": 0.0002052890262292939,
-          "confirmed": false
-        },
-        "confirmed": false
-      },
-      "1H": {
-        "type": "bearish",
-        "p2": {
-          "idx": 1999,
-          "type": "peak",
-          "value": 0.0002767179906636441,
-          "confirmed": false
-        },
-        "confirmed": false
-      },
-      "90M": {
-        "type": "bearish",
-        "p2": {
-          "idx": 999,
-          "type": "peak",
-          "value": 0.00037268138810164775,
-          "confirmed": false
-        },
-        "confirmed": false
-      },
-      "2H": {
-        "type": "bearish",
-        "p2": {
-          "idx": 1499,
-          "type": "peak",
-          "value": 0.0005075654646844452,
-          "confirmed": false
         },
         "confirmed": false
       },
@@ -1213,7 +1095,7 @@
         "p2": {
           "idx": 659,
           "type": "peak",
-          "value": 0.0006974909843151522,
+          "value": 0.00023686786478605004,
           "confirmed": true
         },
         "confirmed": false
@@ -1221,15 +1103,151 @@
       "4H": {
         "type": "bearish",
         "p2": {
-          "idx": 1199,
+          "idx": 1193,
           "type": "peak",
-          "value": 0.0008105095994330735,
+          "value": 0.0003144672133071902,
+          "confirmed": true
+        },
+        "confirmed": false
+      },
+      "6H": null
+    },
+    "NZDUSD": {
+      "3M": {
+        "type": "bullish",
+        "p2": {
+          "idx": 1658,
+          "type": "valley",
+          "value": -0.0000827344106678618,
+          "confirmed": true
+        },
+        "confirmed": false
+      },
+      "5M": {
+        "type": "bullish",
+        "p2": {
+          "idx": 994,
+          "type": "valley",
+          "value": -0.000219144327467391,
+          "confirmed": true
+        },
+        "confirmed": false
+      },
+      "7M": null,
+      "10M": null,
+      "12M": {
+        "type": "bullish",
+        "p2": {
+          "idx": 377,
+          "type": "valley",
+          "value": -0.0001437253716917164,
+          "confirmed": true
+        },
+        "confirmed": true
+      },
+      "15M": {
+        "type": "bullish",
+        "p2": {
+          "idx": 1978,
+          "type": "valley",
+          "value": -0.00007334367491396154,
+          "confirmed": true
+        },
+        "confirmed": true
+      },
+      "20M": {
+        "type": "bullish",
+        "p2": {
+          "idx": 237,
+          "type": "valley",
+          "value": -0.00006996465879993696,
+          "confirmed": true
+        },
+        "confirmed": false
+      },
+      "23M": {
+        "type": "bullish",
+        "p2": {
+          "idx": 215,
+          "type": "valley",
+          "value": -0.00014759091526794776,
           "confirmed": false
+        },
+        "confirmed": false
+      },
+      "30M": null,
+      "40M": {
+        "type": "bearish",
+        "p2": {
+          "idx": 86,
+          "type": "peak",
+          "value": 0.00021932701252047604,
+          "confirmed": true
+        },
+        "confirmed": true
+      },
+      "45M": {
+        "type": "bearish",
+        "p2": {
+          "idx": 1974,
+          "type": "peak",
+          "value": 0.00024830549226406706,
+          "confirmed": true
+        },
+        "confirmed": false
+      },
+      "1H": {
+        "type": "bearish",
+        "p2": {
+          "idx": 1979,
+          "type": "peak",
+          "value": 0.00028107659592491174,
+          "confirmed": true
+        },
+        "confirmed": true
+      },
+      "90M": {
+        "type": "bearish",
+        "p2": {
+          "idx": 986,
+          "type": "peak",
+          "value": 0.0004138371755995074,
+          "confirmed": true
+        },
+        "confirmed": true
+      },
+      "2H": {
+        "type": "bearish",
+        "p2": {
+          "idx": 1488,
+          "type": "peak",
+          "value": 0.0005060671360621605,
+          "confirmed": true
+        },
+        "confirmed": false
+      },
+      "3H": {
+        "type": "bearish",
+        "p2": {
+          "idx": 659,
+          "type": "peak",
+          "value": 0.0006640798958532645,
+          "confirmed": true
+        },
+        "confirmed": false
+      },
+      "4H": {
+        "type": "bearish",
+        "p2": {
+          "idx": 1193,
+          "type": "peak",
+          "value": 0.0008089141578375703,
+          "confirmed": true
         },
         "confirmed": false
       },
       "6H": null
     }
   },
-  "snapshotSentDate": "2026-12-25"
+  "snapshotSentDate": "2026-12-26"
 }
